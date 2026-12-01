@@ -49,7 +49,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Requested { get => _explicitNullValueRequested; set { _explicitNullValueRequested = value; AdditionalData?.Remove("requested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requested"); else _explicitNullProperties?.Remove("requested"); } }
         private string _explicitNullValueRequested = default!;
 #endif
-        /// <summary>The indexed tag served: the matching tag or, when unverified, the newest stable release of the requested line that is newer than the request. The requested version when the source id pins it. Null when current documentation was served instead.</summary>
+        /// <summary>The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor&apos;s newest tag; else the newest stable release of the requested line that is newer than the request. The requested version when the source id pins it. Null when current documentation was served instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Served { get => _explicitNullValueServed; set { _explicitNullValueServed = value; AdditionalData?.Remove("served"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("served"); else _explicitNullProperties?.Remove("served"); } }

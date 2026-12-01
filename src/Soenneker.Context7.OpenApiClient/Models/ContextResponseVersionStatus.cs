@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
-    /// <summary>verified when the served tag matches the requested version (`15` served by v15.1.11); unverified when another release or current documentation was served.</summary>
+    /// <summary>verified when the served tag matches the requested version (`15` served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a tag of the requested minor (v16.2.9 for 16.2.10); unverified when another release or current documentation was served.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ContextResponseVersionStatus
     {

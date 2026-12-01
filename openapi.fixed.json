@@ -135,7 +135,7 @@
           {
             "name": "version",
             "in": "query",
-            "description": "Optional version preference. \u0060latest\u0060 (any case) is the same as no version. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version; a value with no version (\u0060any\u0060) is a 400 \u0060Invalid version\u0060. Without a library value, the version applies when the question names one product; when it names several, the version is ignored. With one library, verified matching documentation is preferred; if unavailable, the smallest indexed stable release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), for an old major newer than all its indexed releases that major\u0027s newest one, or else current documentation is returned, and the response says so (X-Context7-Search-Status: partial with reason versionUnverified, X-Context7-Search-Version, and the version field of JSON responses). A prerelease tag serves only a request for that prerelease. With multiple libraries, the version is a preference and each returned library reports what it served. A version-like tag on a library value (/vercel/next.js@15) is the same request scoped to that library. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered.",
+            "description": "Optional version preference. \u0060latest\u0060 (any case) is the same as no version. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version; a value with no version (\u0060any\u0060) is a 400 \u0060Invalid version\u0060. Without a library value, the version applies when the question names one product; when it names several, the version is ignored. With one library, verified matching documentation is preferred; if unavailable, for a patch newer than every indexed tag of its own minor that minor\u0027s newest tag (v16.2.9 for 16.2.10), else the smallest indexed stable release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), for an old major newer than all its indexed releases that major\u0027s newest one, or else current documentation is returned, and the response says so (X-Context7-Search-Status: partial with reason versionUnverified, X-Context7-Search-Version, and the version field of JSON responses). A prerelease tag serves only a request for that prerelease. With multiple libraries, the version is a preference and each returned library reports what it served. A version-like tag on a library value (/vercel/next.js@15) is the same request scoped to that library. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered.",
             "schema": {
               "pattern": "^([Ll][Aa][Tt][Ee][Ss][Tt]|(.*[^A-Za-z0-9._])?[Vv]?[0-9].*)$",
               "type": "string"
@@ -187,7 +187,7 @@
                 }
               },
               "X-Context7-Search-Reason": {
-                "description": "Reason for partial results. Present with X-Context7-Search-Status. partialSearchFailure: an operational failure or reranker fallback. versionUnverified: no returned library has documentation indexed for the requested version, so the newest stable release of that line or current documentation is served. When at least one returned library serves the requested version, the search is complete; X-Context7-Search-Version and the version field still report each library that fell back.",
+                "description": "Reason for partial results. Present with X-Context7-Search-Status. partialSearchFailure: an operational failure or reranker fallback. versionUnverified: no returned library has documentation indexed for the requested version, so the newest stable release of that line or current documentation is served. On a library whose versions Context7 maintains (one version per minor line), a tag of the requested minor counts as the requested version and does not make the search partial. When at least one returned library serves the requested version, the search is complete; X-Context7-Search-Version and the version field still report each library that fell back.",
                 "schema": {
                   "enum": [
                     "partialSearchFailure",
@@ -664,7 +664,7 @@
           "Context"
         ],
         "summary": "Get documentation context",
-        "description": "Retrieve intelligent, LLM-reranked documentation context for natural language queries. Returns the most relevant code snippets and documentation for your specific question. The text response lists them in relevance order across code and documentation; in JSON, \u0060rank\u0060 gives that order. A version in the library ID that is not indexed is not an error: a ready tag that matches the requested numbers is served (\u006015\u0060 serves v15.1.8); otherwise the newest stable release of the requested line when it is newer than the request (v2.3.1 for 2.0.0; below 1.0, the same minor), or else the library\u0027s current documentation. A prerelease tag serves only a request for that prerelease. The text response then starts with a version note when the served documentation is not the requested version, and the JSON response carries a \u0060version\u0060 object. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered. A branch or channel name that is not indexed (\u0060/owner/repo/canary\u0060), or a version with nothing ready to serve, still returns 404 \u0060version_not_found\u0060. When the requested library has moved to another library ID, the response serves the new library (up to three moves, keeping the requested version): the text output starts with a one-line note that names the old and new IDs, and the JSON output\u0027s \u0060libraryId\u0060 is the new ID.",
+        "description": "Retrieve intelligent, LLM-reranked documentation context for natural language queries. Returns the most relevant code snippets and documentation for your specific question. The text response lists them in relevance order across code and documentation; in JSON, \u0060rank\u0060 gives that order. A version in the library ID that is not indexed is not an error: a ready tag that matches the requested numbers is served (\u006015\u0060 serves v15.1.8); otherwise, for a patch newer than every indexed tag of its own minor, that minor\u0027s newest tag (v16.2.9 for 16.2.10); otherwise the newest stable release of the requested line when it is newer than the request (v2.3.1 for 2.0.0; below 1.0, the same minor), or else the library\u0027s current documentation. A prerelease tag serves only a request for that prerelease. On a library whose versions Context7 maintains (one version per minor line), a tag of the requested minor counts as the requested version. The text response then starts with a version note when the served documentation is not the requested version (on a library whose versions Context7 maintains, a tag of the requested minor counts as the requested version and gets no note), and the JSON response carries a \u0060version\u0060 object. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered. A branch or channel name that is not indexed (\u0060/owner/repo/canary\u0060), or a version with nothing ready to serve, still returns 404 \u0060version_not_found\u0060. When the requested library has moved to another library ID, the response serves the new library (up to three moves, keeping the requested version): the text output starts with a one-line note that names the old and new IDs, and the JSON output\u0027s \u0060libraryId\u0060 is the new ID.",
         "operationId": "GetContext",
         "parameters": [
           {
@@ -16358,7 +16358,7 @@
           },
           "served": {
             "type": "string",
-            "description": "The indexed tag served: the matching tag or, when unverified, the newest stable release of the requested line that is newer than the request. Null when current documentation was served instead.",
+            "description": "The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor\u0027s newest tag; else the newest stable release of the requested line that is newer than the request. Null when current documentation was served instead.",
             "nullable": true,
             "example": "v15.1.11"
           },
@@ -17949,7 +17949,7 @@
           },
           "served": {
             "type": "string",
-            "description": "The indexed tag served: the matching tag or, when unverified, the newest stable release of the requested line that is newer than the request. The requested version when the source id pins it. Null when current documentation was served instead.",
+            "description": "The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor\u0027s newest tag; else the newest stable release of the requested line that is newer than the request. The requested version when the source id pins it. Null when current documentation was served instead.",
             "nullable": true,
             "example": "v15.1.11"
           },
@@ -19726,7 +19726,7 @@
           },
           "served": {
             "type": "string",
-            "description": "The indexed tag served: the matching tag or, when unverified, the newest stable release of the requested line that is newer than the request. Null when current documentation was served instead.",
+            "description": "The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor\u0027s newest tag; else the newest stable release of the requested line that is newer than the request. Null when current documentation was served instead.",
             "nullable": true,
             "example": "v15.1.11"
           }
@@ -21938,7 +21938,7 @@
           "unverified"
         ],
         "type": "string",
-        "description": "verified when the served tag matches the requested version (\u006015\u0060 served by v15.1.11); unverified when another release or current documentation was served.",
+        "description": "verified when the served tag matches the requested version (\u006015\u0060 served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a tag of the requested minor (v16.2.9 for 16.2.10); unverified when another release or current documentation was served.",
         "x-ms-enum": {
           "name": "ContextResponseVersionStatus",
           "modelAsString": false,
@@ -24366,7 +24366,7 @@
       "ContextVersionParam": {
         "name": "version",
         "in": "query",
-        "description": "Optional version of the library the caller\u0027s project uses, such as \u006015.4.3\u0060. It wins over a version in \u0060libraryId\u0060. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version. \u0060latest\u0060 (any case) is the same as no version; any other value with no version (\u0060any\u0060) is a 400 \u0060validation_error\u0060 with the message \u0060Invalid version\u0060, as on \u0060/v3/search\u0060. A version with indexed documentation is served as is. Otherwise the smallest indexed version above it in its major serves it (versions are tagged at the newest release of a group of releases whose docs barely differ, so that version covers the releases below it); for an old major newer than all its indexed versions, that major\u0027s newest version; else the current documentation. The response then names the version served (a Version note in text, the version field in JSON).",
+        "description": "Optional version of the library the caller\u0027s project uses, such as \u006015.4.3\u0060. It wins over a version in \u0060libraryId\u0060. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version. \u0060latest\u0060 (any case) is the same as no version; any other value with no version (\u0060any\u0060) is a 400 \u0060validation_error\u0060 with the message \u0060Invalid version\u0060, as on \u0060/v3/search\u0060. A version with indexed documentation is served as is. Otherwise a patch newer than every indexed version of its own minor gets that minor\u0027s newest version (v16.2.9 for 16.2.10); else the smallest indexed version above it in its major serves it (versions are tagged at the newest release of a group of releases whose docs barely differ, so that version covers the releases below it); for an old major newer than all its indexed versions, that major\u0027s newest version; else the current documentation. The response then names the version served (a Version note in text, the version field in JSON), except on a library whose versions Context7 maintains (one version per minor line), where a version of the requested minor counts as the requested version and gets no note.",
         "schema": {
           "pattern": "^([Ll][Aa][Tt][Ee][Ss][Tt]|(.*[^A-Za-z0-9._])?[Vv]?[0-9].*)$",
           "type": "string"
