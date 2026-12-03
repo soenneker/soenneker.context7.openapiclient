@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Context7.OpenApiClient.Models;
+using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Members.Add;
 using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Members.Item;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +19,11 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Members
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MembersRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The add property</summary>
+        public global::Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Members.Add.AddRequestBuilder Add
+        {
+            get => new global::Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Members.Add.AddRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.Context7.OpenApiClient.v2.teamspaces.item.members.item collection</summary>
         /// <param name="position">Member id (`members[].id` from the member list).</param>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Members.Item.WithMemberItemRequestBuilder"/></returns>

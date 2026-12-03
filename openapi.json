@@ -1400,13 +1400,16 @@
             "$ref": "#/components/responses/NotFoundError"
           },
           "409": {
-            "$ref": "#/components/responses/DuplicateError"
+            "$ref": "#/components/responses/PrivateRepoConflictError"
           },
           "429": {
             "$ref": "#/components/responses/RateLimitError"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/RepositoryCheckFailedError"
           },
           "504": {
             "$ref": "#/components/responses/GatewayTimeoutError"
@@ -1457,13 +1460,16 @@
             "$ref": "#/components/responses/NotFoundError"
           },
           "409": {
-            "$ref": "#/components/responses/DuplicateError"
+            "$ref": "#/components/responses/PrivateRepoConflictError"
           },
           "429": {
             "$ref": "#/components/responses/RateLimitError"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/RepositoryCheckFailedError"
           },
           "504": {
             "$ref": "#/components/responses/GatewayTimeoutError"
@@ -1514,13 +1520,16 @@
             "$ref": "#/components/responses/NotFoundError"
           },
           "409": {
-            "$ref": "#/components/responses/DuplicateError"
+            "$ref": "#/components/responses/PrivateRepoConflictError"
           },
           "429": {
             "$ref": "#/components/responses/RateLimitError"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/RepositoryCheckFailedError"
           },
           "504": {
             "$ref": "#/components/responses/GatewayTimeoutError"
@@ -2627,6 +2636,114 @@
             }
           }
         }
+      }
+    },
+    "/v2/teamspaces/{teamspaceId}/members/add": {
+      "parameters": [
+        {
+          "name": "teamspaceId",
+          "in": "path",
+          "required": true,
+          "description": "Teamspace id (from `GET /v2/teamspaces`).",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Add a member",
+        "description": "Adds a member who signs in through your enterprise SSO, without an invitation email or a click from them. The API key's user must have signed in to Context7 through an active SSO connection whose domain covers the email; otherwise the request is refused with 403 `sso_connection_required`. The entry is bound to that connection. When the person has already signed in through it with this email, they join at once (`status: added`). Otherwise the entry waits in the invitation list and they join on their first sign-in through that connection (`status: pending`). Someone who signs in with that email any other way is not added automatically; to them the entry is an ordinary invitation they can accept. Owners and admins only. Refused when the teamspace is full (counting pending invitations), when the email is already a member or invited, and on Vercel Marketplace teamspaces (409 `marketplace_managed`).",
+        "operationId": "addTeamspaceSsoMember",
+        "tags": [
+          "Teamspace Admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "role"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "developer"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Member added, or waiting for their first SSO sign-in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "added",
+                            "pending"
+                          ]
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "admin",
+                            "developer"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          },
+          "409": {
+            "$ref": "#/components/responses/DuplicateError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/v2/teamspaces/{teamspaceId}/members/{memberId}": {
@@ -13322,7 +13439,7 @@
           },
           "versions": {
             "type": "array",
-            "description": "Available version tags",
+            "description": "Available versions: release tags, and branches by their name (`4.7`), each as a library ID or version parameter accepts it",
             "items": {
               "type": "string"
             },
@@ -19986,6 +20103,44 @@
             "example": {
               "error": "duplicate_repo",
               "message": "This private repository is already in your team"
+            }
+          }
+        }
+      },
+      "PrivateRepoConflictError": {
+        "description": "Conflict. `duplicate_repo`: the teamspace already has this private repository. `repository_mismatch`: another teamspace has a private library at this URL, and the repository there now does not hold the commit that library was indexed at (the repository was replaced, or its history was rewritten).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "duplicateRepo": {
+                "value": {
+                  "error": "duplicate_repo",
+                  "message": "This private repository is already in your team"
+                }
+              },
+              "repositoryMismatch": {
+                "value": {
+                  "error": "repository_mismatch",
+                  "message": "This repository could not be matched to the library already indexed at this URL. If the repository was renamed or its history was rewritten, refresh the library from a teamspace that has it, or contact support at https://context7.com/contact"
+                }
+              }
+            }
+          }
+        }
+      },
+      "RepositoryCheckFailedError": {
+        "description": "Bad Gateway. Another teamspace has a private library at this URL, and the check that the repository still holds its indexed commit could not be completed (the Git host or our storage did not answer). Nothing was added; retry in a few minutes.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "repository_check_failed",
+              "message": "Could not verify the repository. Please try again in a few minutes."
             }
           }
         }

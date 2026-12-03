@@ -1477,13 +1477,16 @@
             "$ref": "#/components/responses/NotFoundError"
           },
           "409": {
-            "$ref": "#/components/responses/DuplicateError"
+            "$ref": "#/components/responses/PrivateRepoConflictError"
           },
           "429": {
             "$ref": "#/components/responses/RateLimitError"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/RepositoryCheckFailedError"
           },
           "504": {
             "$ref": "#/components/responses/GatewayTimeoutError"
@@ -1534,13 +1537,16 @@
             "$ref": "#/components/responses/NotFoundError"
           },
           "409": {
-            "$ref": "#/components/responses/DuplicateError"
+            "$ref": "#/components/responses/PrivateRepoConflictError"
           },
           "429": {
             "$ref": "#/components/responses/RateLimitError"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/RepositoryCheckFailedError"
           },
           "504": {
             "$ref": "#/components/responses/GatewayTimeoutError"
@@ -1591,13 +1597,16 @@
             "$ref": "#/components/responses/NotFoundError"
           },
           "409": {
-            "$ref": "#/components/responses/DuplicateError"
+            "$ref": "#/components/responses/PrivateRepoConflictError"
           },
           "429": {
             "$ref": "#/components/responses/RateLimitError"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/RepositoryCheckFailedError"
           },
           "504": {
             "$ref": "#/components/responses/GatewayTimeoutError"
@@ -2341,6 +2350,70 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TeamspaceInviteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          },
+          "409": {
+            "$ref": "#/components/responses/DuplicateError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "teamspaceId",
+          "in": "path",
+          "description": "Teamspace id (from \u0060GET /v2/teamspaces\u0060).",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ]
+    },
+    "/v2/teamspaces/{teamspaceId}/members/add": {
+      "post": {
+        "tags": [
+          "Teamspace Admin"
+        ],
+        "summary": "Add a member",
+        "description": "Adds a member who signs in through your enterprise SSO, without an invitation email or a click from them. The API key\u0027s user must have signed in to Context7 through an active SSO connection whose domain covers the email; otherwise the request is refused with 403 \u0060sso_connection_required\u0060. The entry is bound to that connection. When the person has already signed in through it with this email, they join at once (\u0060status: added\u0060). Otherwise the entry waits in the invitation list and they join on their first sign-in through that connection (\u0060status: pending\u0060). Someone who signs in with that email any other way is not added automatically; to them the entry is an ordinary invitation they can accept. Owners and admins only. Refused when the teamspace is full (counting pending invitations), when the email is already a member or invited, and on Vercel Marketplace teamspaces (409 \u0060marketplace_managed\u0060).",
+        "operationId": "AddTeamspaceSsoMember",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddTeamspaceSsoMemberRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Member added, or waiting for their first SSO sign-in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddTeamspaceSsoMember200Response"
                 }
               }
             }
@@ -11951,7 +12024,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Available version tags",
+            "description": "Available versions: release tags, and branches by their name (\u00604.7\u0060), each as a library ID or version parameter accepts it",
             "example": [
               "v15.1.8",
               "v14.3.0"
@@ -18456,6 +18529,33 @@
           }
         }
       },
+      "AddTeamspaceSsoMemberRequest": {
+        "required": [
+          "email",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "x-client-original-format": "email"
+          },
+          "role": {
+            "$ref": "#/components/schemas/AddTeamspaceSsoMemberRequestRole"
+          }
+        }
+      },
+      "AddTeamspaceSsoMember200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AddTeamspaceSsoMember200ResponseData"
+          }
+        }
+      },
       "UpdateTeamspaceMemberRoleRequest": {
         "required": [
           "role"
@@ -19784,6 +19884,20 @@
           "type": "integer"
         },
         "description": "Requests per client."
+      },
+      "AddTeamspaceSsoMember200ResponseData": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/AddTeamspaceSsoMember200ResponseDataStatus"
+          },
+          "email": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/AddTeamspaceSsoMember200ResponseDataRole"
+          }
+        }
       },
       "RemoveTeamspaceMember200ResponseData": {
         "type": "object",
@@ -22971,6 +23085,27 @@
           ]
         }
       },
+      "AddTeamspaceSsoMemberRequestRole": {
+        "enum": [
+          "admin",
+          "developer"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AddTeamspaceSsoMemberRequestRole",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "developer",
+              "name": "Developer"
+            }
+          ]
+        }
+      },
       "UpdateTeamspaceMemberRoleRequestRole": {
         "enum": [
           "admin",
@@ -23143,6 +23278,48 @@
           true
         ],
         "type": "boolean"
+      },
+      "AddTeamspaceSsoMember200ResponseDataStatus": {
+        "enum": [
+          "added",
+          "pending"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AddTeamspaceSsoMember200ResponseDataStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "added",
+              "name": "Added"
+            },
+            {
+              "value": "pending",
+              "name": "Pending"
+            }
+          ]
+        }
+      },
+      "AddTeamspaceSsoMember200ResponseDataRole": {
+        "enum": [
+          "admin",
+          "developer"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AddTeamspaceSsoMember200ResponseDataRole",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "developer",
+              "name": "Developer"
+            }
+          ]
+        }
       },
       "DeleteDocsSite200ResponseDataDeleted": {
         "enum": [
@@ -24192,6 +24369,44 @@
             "example": {
               "error": "duplicate_repo",
               "message": "This private repository is already in your team"
+            }
+          }
+        }
+      },
+      "PrivateRepoConflictError": {
+        "description": "Conflict. \u0060duplicate_repo\u0060: the teamspace already has this private repository. \u0060repository_mismatch\u0060: another teamspace has a private library at this URL, and the repository there now does not hold the commit that library was indexed at (the repository was replaced, or its history was rewritten).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "duplicateRepo": {
+                "value": {
+                  "error": "duplicate_repo",
+                  "message": "This private repository is already in your team"
+                }
+              },
+              "repositoryMismatch": {
+                "value": {
+                  "error": "repository_mismatch",
+                  "message": "This repository could not be matched to the library already indexed at this URL. If the repository was renamed or its history was rewritten, refresh the library from a teamspace that has it, or contact support at https://context7.com/contact"
+                }
+              }
+            }
+          }
+        }
+      },
+      "RepositoryCheckFailedError": {
+        "description": "Bad Gateway. Another teamspace has a private library at this URL, and the check that the repository still holds its indexed commit could not be completed (the Git host or our storage did not answer). Nothing was added; retry in a few minutes.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "repository_check_failed",
+              "message": "Could not verify the repository. Please try again in a few minutes."
             }
           }
         }

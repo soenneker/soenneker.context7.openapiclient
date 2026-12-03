@@ -107,7 +107,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>Source reputation score (0-10)</summary>
         public double? TrustScore { get => _explicitNullValueTrustScore; set { _explicitNullValueTrustScore = value; AdditionalData?.Remove("trustScore"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trustScore"); else _explicitNullProperties?.Remove("trustScore"); } }
         private double? _explicitNullValueTrustScore = default!;
-        /// <summary>Available version tags</summary>
+        /// <summary>Available versions: release tags, and branches by their name (`4.7`), each as a library ID or version parameter accepts it</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Versions { get => _explicitNullValueVersions; set { _explicitNullValueVersions = value; AdditionalData?.Remove("versions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("versions"); else _explicitNullProperties?.Remove("versions"); } }
