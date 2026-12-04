@@ -22,6 +22,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
             else if (parseNode.GetChildNode("baseUrl") is { } nullNodeBaseUrl && nullNodeBaseUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BaseUrl = null;
             if (parseNode.GetChildNode("branch") is null) { _explicitNullValueBranch = default!; _explicitNullProperties?.Remove("branch"); }
             else if (parseNode.GetChildNode("branch") is { } nullNodeBranch && nullNodeBranch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Branch = null;
+            if (parseNode.GetChildNode("codeTools") is null) { _explicitNullValueCodeTools = default!; _explicitNullProperties?.Remove("codeTools"); }
+            else if (parseNode.GetChildNode("codeTools") is { } nullNodeCodeTools && nullNodeCodeTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CodeTools = null;
             if (parseNode.GetChildNode("configSource") is null) { _explicitNullValueConfigSource = default!; _explicitNullProperties?.Remove("configSource"); }
             else if (parseNode.GetChildNode("configSource") is { } nullNodeConfigSource && nullNodeConfigSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfigSource = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
@@ -74,6 +76,9 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Branch { get => _explicitNullValueBranch; set { _explicitNullValueBranch = value; AdditionalData?.Remove("branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch"); else _explicitNullProperties?.Remove("branch"); } }
         private string _explicitNullValueBranch = default!;
 #endif
+        /// <summary>Let callers who can read the library use the code tools on its source (private repositories). The main version is indexed at each refresh.</summary>
+        public bool? CodeTools { get => _explicitNullValueCodeTools; set { _explicitNullValueCodeTools = value; AdditionalData?.Remove("codeTools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("codeTools"); else _explicitNullProperties?.Remove("codeTools"); } }
+        private bool? _explicitNullValueCodeTools = default!;
         /// <summary>Where the parser reads settings from: these settings, or the repository&apos;s `context7.json` (claimed repositories).</summary>
         public global::Soenneker.Context7.OpenApiClient.Models.TeamspaceLibraryConfigUpdateConfigSource? ConfigSource { get => _explicitNullValueConfigSource; set { _explicitNullValueConfigSource = value; AdditionalData?.Remove("configSource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("configSource"); else _explicitNullProperties?.Remove("configSource"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.TeamspaceLibraryConfigUpdateConfigSource? _explicitNullValueConfigSource = default!;
@@ -202,10 +207,11 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "baseUrl", n => { BaseUrl = n.GetStringValue(); } },
                 { "branch", n => { Branch = n.GetStringValue(); } },
+                { "codeTools", n => { CodeTools = n.GetBoolValue(); } },
                 { "configSource", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.TeamspaceLibraryConfigUpdateConfigSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueConfigSource = default; _explicitNullProperties?.Remove("configSource"); AdditionalData["configSource"] = unknown; } else { ConfigSource = parsed; AdditionalData.Remove("configSource"); } } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "disallow", n => { Disallow = n.GetBoolValue(); } },
@@ -231,6 +237,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("baseUrl", BaseUrl);
             writer.WriteStringValue("branch", Branch);
+            writer.WriteBoolValue("codeTools", CodeTools);
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.TeamspaceLibraryConfigUpdateConfigSource>("configSource", ConfigSource);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("disallow", Disallow);

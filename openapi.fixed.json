@@ -14031,6 +14031,10 @@
             "type": "boolean",
             "description": "Generate docs from the source code on each refresh with new commits (private repositories). Each run is billed as parsing."
           },
+          "codeTools": {
+            "type": "boolean",
+            "description": "Let callers who can read the library use the code tools on its source (private repositories). The main version is indexed at each refresh."
+          },
           "configSource": {
             "$ref": "#/components/schemas/TeamspaceLibraryConfigUpdateConfigSource"
           }
@@ -14117,6 +14121,11 @@
           "generateDocs": {
             "type": "boolean",
             "description": "Null for public repositories.",
+            "nullable": true
+          },
+          "codeTools": {
+            "type": "boolean",
+            "description": "Whether the code tools serve the source. Null for public repositories, which always have them.",
             "nullable": true
           },
           "configSource": {
@@ -16331,6 +16340,11 @@
           "generateDocs": {
             "type": "boolean",
             "description": "Null for public repositories.",
+            "nullable": true
+          },
+          "codeTools": {
+            "type": "boolean",
+            "description": "Whether the code tools serve the source. Null for public repositories, which always have them.",
             "nullable": true
           },
           "configSource": {
