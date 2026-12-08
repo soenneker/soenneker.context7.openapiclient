@@ -664,7 +664,7 @@
           "Context"
         ],
         "summary": "Get documentation context",
-        "description": "Retrieve intelligent, LLM-reranked documentation context for natural language queries. Returns the most relevant code snippets and documentation for your specific question. The text response lists them in relevance order across code and documentation; in JSON, \u0060rank\u0060 gives that order. A version in the library ID that is not indexed is not an error: a ready tag that matches the requested numbers is served (\u006015\u0060 serves v15.1.8); otherwise, for a patch newer than every indexed tag of its own minor, that minor\u0027s newest tag (v16.2.9 for 16.2.10); otherwise the newest stable release of the requested line when it is newer than the request (v2.3.1 for 2.0.0; below 1.0, the same minor), or else the library\u0027s current documentation. A prerelease tag serves only a request for that prerelease. On a library whose versions Context7 maintains (one version per minor line), a tag of the requested minor counts as the requested version. The text response then starts with a version note when the served documentation is not the requested version (on a library whose versions Context7 maintains, a tag of the requested minor counts as the requested version and gets no note), and the JSON response carries a \u0060version\u0060 object. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered. A branch or channel name that is not indexed (\u0060/owner/repo/canary\u0060), or a version with nothing ready to serve, still returns 404 \u0060version_not_found\u0060. When the requested library has moved to another library ID, the response serves the new library (up to three moves, keeping the requested version): the text output starts with a one-line note that names the old and new IDs, and the JSON output\u0027s \u0060libraryId\u0060 is the new ID.",
+        "description": "Retrieve intelligent, LLM-reranked documentation context for natural language queries. Returns the most relevant code snippets and documentation for your specific question. The text response lists them in relevance order across code and documentation; in JSON, \u0060rank\u0060 gives that order. A version in the library ID that is not indexed is not an error: a ready tag that matches the requested numbers is served (\u006015\u0060 serves v15.1.8); otherwise, for a patch newer than every indexed tag of its own minor, that minor\u0027s newest tag (v16.2.9 for 16.2.10); otherwise the newest stable release of the requested line when it is newer than the request (v2.3.1 for 2.0.0; below 1.0, the same minor), or else the library\u0027s current documentation. A prerelease tag serves only a request for that prerelease. On a library whose versions Context7 maintains (one version per minor line), a tag of the requested minor counts as the requested version. The text response then starts with a version note when the served documentation is not the requested version (on a library whose versions Context7 maintains, a tag of the requested minor counts as the requested version and gets no note), and the JSON response carries a \u0060version\u0060 object. With a library ID that has no version, a version the question names is used when it is an older line than the current documentation: its indexed tag is served as the requested version. When no tag matches and the question writes the version next to the product\u0027s name (\u0060Vite 6.0.7\u0060), the fallback above applies: the JSON response carries the \u0060version\u0060 object, and the text response starts with the version note when the served documentation is not the requested version. A bare number with no tag of its line (\u0060Next.js 12\u0060) is answered with the current documentation and reports nothing, since it may be a count; with a \u0060v\u0060 or a minor (\u0060Next.js v12\u0060, \u0060MySQL 5.7\u0060) it is reported. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered. A branch or channel name that is not indexed (\u0060/owner/repo/canary\u0060), or a version with nothing ready to serve, still returns 404 \u0060version_not_found\u0060. When the requested library has moved to another library ID, the response serves the new library (up to three moves, keeping the requested version): the text output starts with a one-line note that names the old and new IDs, and the JSON output\u0027s \u0060libraryId\u0060 is the new ID.",
         "operationId": "GetContext",
         "parameters": [
           {
@@ -4500,7 +4500,7 @@
           "Teamspace Libraries"
         ],
         "summary": "Add a version",
-        "description": "Parse a tag or branch of a repository, or a docs URL of a website, as a version of its own. Context7 adds the versions of the most popular public libraries itself, and one of them answers 403 \u0060versions_added_by_context7\u0060. The call returns once the parse has started; poll the library details.",
+        "description": "Parse a tag or branch of a repository, or a docs URL of a website, as a version of its own. Context7 adds the versions of the most popular public libraries itself: one of them answers 403 \u0060versions_added_by_context7\u0060 unless this teamspace owns it, and takes at most 10 versions a day from its owners (then 429 \u0060version_limit_reached\u0060). The call returns once the parse has started; poll the library details.",
         "operationId": "AddTeamspaceLibraryVersion",
         "requestBody": {
           "content": {
@@ -4572,6 +4572,20 @@
                 "example": {
                   "error": "token_not_found",
                   "message": "Authentication token not found for private repository. Please connect your GitHub or GitLab account."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The owners of a library Context7 fills added 10 versions of it today",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "version_limit_reached",
+                  "message": "Context7 fills this library\u0027s versions, so its owners add at most 10 a day. Try again tomorrow."
                 }
               }
             }

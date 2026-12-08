@@ -47,7 +47,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
         {
         }
         /// <summary>
-        /// Parse a tag or branch of a repository, or a docs URL of a website, as a version of its own. Context7 adds the versions of the most popular public libraries itself, and one of them answers 403 `versions_added_by_context7`. The call returns once the parse has started; poll the library details.
+        /// Parse a tag or branch of a repository, or a docs URL of a website, as a version of its own. Context7 adds the versions of the most popular public libraries itself: one of them answers 403 `versions_added_by_context7` unless this teamspace owns it, and takes at most 10 versions a day from its owners (then 429 `version_limit_reached`). The call returns once the parse has started; poll the library details.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.AddTeamspaceLibraryVersion200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -58,6 +58,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 504 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -78,6 +79,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
                 { "403", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "409", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "504", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -86,7 +88,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.AddTeamspaceLibraryVersion200Response>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.AddTeamspaceLibraryVersion200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Parse a tag or branch of a repository, or a docs URL of a website, as a version of its own. Context7 adds the versions of the most popular public libraries itself, and one of them answers 403 `versions_added_by_context7`. The call returns once the parse has started; poll the library details.
+        /// Parse a tag or branch of a repository, or a docs URL of a website, as a version of its own. Context7 adds the versions of the most popular public libraries itself: one of them answers 403 `versions_added_by_context7` unless this teamspace owns it, and takes at most 10 versions a day from its owners (then 429 `version_limit_reached`). The call returns once the parse has started; poll the library details.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
