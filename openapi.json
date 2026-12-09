@@ -6204,7 +6204,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Invalid body or settings (`invalid_payload`, `invalid_custom_domain`, `docs_path_missing`, `docs_config_missing`, `invalid_code_repository`, `github_access_required`)",
+            "description": "Invalid body or settings (`invalid_payload`, `invalid_custom_domain`, `docs_path_missing`, `docs_config_missing`, `invalid_code_repository`, `github_access_required`). `agent_retired` when the request turns on Build Fix, PR Review, Code Watch or Example Check, which are retired at the Library Owners launch; turning them off still works.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17469,10 +17469,16 @@
             ]
           },
           "pullRequestReview": {
-            "$ref": "#/components/schemas/Docs7PullRequestReview"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Docs7PullRequestReview"
+              }
+            ],
+            "description": "Settings of the PR Review Agent. Retired at the Library Owners launch, after which only `enabled: false` is accepted."
           },
           "codeWatch": {
             "type": "object",
+            "description": "Settings of the Code Watch Agent. Retired at the Library Owners launch, after which only `enabled: false` is accepted.",
             "required": [
               "enabled",
               "repositories"
@@ -17500,7 +17506,7 @@
               "daily",
               "weekly"
             ],
-            "description": "When the Build Fix Agent fixes the issues of the latest production build (hosted sites)."
+            "description": "When the Build Fix Agent fixes the issues of the latest production build (hosted sites). Retired at the Library Owners launch, after which only `off` is accepted."
           },
           "snippetSchedule": {
             "type": "string",
@@ -17508,7 +17514,7 @@
               "off",
               "monthly"
             ],
-            "description": "Whether the Example Check Agent runs every code example of the docs once a month (Docs7 Pro)."
+            "description": "Whether the Example Check Agent runs every code example of the docs once a month (Docs7 Pro). Retired at the Library Owners launch, after which only `off` is accepted."
           }
         },
         "description": "Only the fields to change."

@@ -70,10 +70,10 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Branch { get => _explicitNullValueBranch; set { _explicitNullValueBranch = value; AdditionalData?.Remove("branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch"); else _explicitNullProperties?.Remove("branch"); } }
         private string _explicitNullValueBranch = default!;
 #endif
-        /// <summary>When the Build Fix Agent fixes the issues of the latest production build (hosted sites).</summary>
+        /// <summary>When the Build Fix Agent fixes the issues of the latest production build (hosted sites). Retired at the Library Owners launch, after which only `off` is accepted.</summary>
         public global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestBuildFixSchedule? BuildFixSchedule { get => _explicitNullValueBuildFixSchedule; set { _explicitNullValueBuildFixSchedule = value; AdditionalData?.Remove("buildFixSchedule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buildFixSchedule"); else _explicitNullProperties?.Remove("buildFixSchedule"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestBuildFixSchedule? _explicitNullValueBuildFixSchedule = default!;
-        /// <summary>The codeWatch property</summary>
+        /// <summary>Settings of the Code Watch Agent. Retired at the Library Owners launch, after which only `enabled: false` is accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestCodeWatch? CodeWatch { get => _explicitNullValueCodeWatch; set { _explicitNullValueCodeWatch = value; AdditionalData?.Remove("codeWatch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("codeWatch"); else _explicitNullProperties?.Remove("codeWatch"); } }
@@ -125,15 +125,15 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>The improveSchedule property</summary>
         public global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestImproveSchedule? ImproveSchedule { get => _explicitNullValueImproveSchedule; set { _explicitNullValueImproveSchedule = value; AdditionalData?.Remove("improveSchedule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("improveSchedule"); else _explicitNullProperties?.Remove("improveSchedule"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestImproveSchedule? _explicitNullValueImproveSchedule = default!;
-        /// <summary>PR Review Agent settings.</summary>
+        /// <summary>Settings of the PR Review Agent. Retired at the Library Owners launch, after which only `enabled: false` is accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Context7.OpenApiClient.Models.Docs7PullRequestReview? PullRequestReview { get => _explicitNullValuePullRequestReview; set { _explicitNullValuePullRequestReview = value; AdditionalData?.Remove("pullRequestReview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pullRequestReview"); else _explicitNullProperties?.Remove("pullRequestReview"); } }
-        private global::Soenneker.Context7.OpenApiClient.Models.Docs7PullRequestReview? _explicitNullValuePullRequestReview = default!;
+        public global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestPullRequestReview? PullRequestReview { get => _explicitNullValuePullRequestReview; set { _explicitNullValuePullRequestReview = value; AdditionalData?.Remove("pullRequestReview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pullRequestReview"); else _explicitNullProperties?.Remove("pullRequestReview"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestPullRequestReview? _explicitNullValuePullRequestReview = default!;
 #nullable restore
 #else
-        public global::Soenneker.Context7.OpenApiClient.Models.Docs7PullRequestReview PullRequestReview { get => _explicitNullValuePullRequestReview; set { _explicitNullValuePullRequestReview = value; AdditionalData?.Remove("pullRequestReview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pullRequestReview"); else _explicitNullProperties?.Remove("pullRequestReview"); } }
-        private global::Soenneker.Context7.OpenApiClient.Models.Docs7PullRequestReview _explicitNullValuePullRequestReview = default!;
+        public global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestPullRequestReview PullRequestReview { get => _explicitNullValuePullRequestReview; set { _explicitNullValuePullRequestReview = value; AdditionalData?.Remove("pullRequestReview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pullRequestReview"); else _explicitNullProperties?.Remove("pullRequestReview"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestPullRequestReview _explicitNullValuePullRequestReview = default!;
 #endif
         /// <summary>The slug property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -145,7 +145,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Slug { get => _explicitNullValueSlug; set { _explicitNullValueSlug = value; AdditionalData?.Remove("slug"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slug"); else _explicitNullProperties?.Remove("slug"); } }
         private string _explicitNullValueSlug = default!;
 #endif
-        /// <summary>Whether the Example Check Agent runs every code example of the docs once a month (Docs7 Pro).</summary>
+        /// <summary>Whether the Example Check Agent runs every code example of the docs once a month (Docs7 Pro). Retired at the Library Owners launch, after which only `off` is accepted.</summary>
         public global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestSnippetSchedule? SnippetSchedule { get => _explicitNullValueSnippetSchedule; set { _explicitNullValueSnippetSchedule = value; AdditionalData?.Remove("snippetSchedule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snippetSchedule"); else _explicitNullProperties?.Remove("snippetSchedule"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestSnippetSchedule? _explicitNullValueSnippetSchedule = default!;
         /// <summary>
@@ -184,7 +184,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
                 { "docsPath", n => { DocsPath = n.GetStringValue(); } },
                 { "hosting", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.OnHosting>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueHosting = default; _explicitNullProperties?.Remove("hosting"); AdditionalData["hosting"] = unknown; } else { Hosting = parsed; AdditionalData.Remove("hosting"); } } },
                 { "improveSchedule", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestImproveSchedule>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueImproveSchedule = default; _explicitNullProperties?.Remove("improveSchedule"); AdditionalData["improveSchedule"] = unknown; } else { ImproveSchedule = parsed; AdditionalData.Remove("improveSchedule"); } } },
-                { "pullRequestReview", n => { PullRequestReview = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.Docs7PullRequestReview>(global::Soenneker.Context7.OpenApiClient.Models.Docs7PullRequestReview.CreateFromDiscriminatorValue); } },
+                { "pullRequestReview", n => { PullRequestReview = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestPullRequestReview>(global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestPullRequestReview.CreateFromDiscriminatorValue); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
                 { "snippetSchedule", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestSnippetSchedule>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSnippetSchedule = default; _explicitNullProperties?.Remove("snippetSchedule"); AdditionalData["snippetSchedule"] = unknown; } else { SnippetSchedule = parsed; AdditionalData.Remove("snippetSchedule"); } } },
             };
@@ -207,7 +207,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteStringValue("docsPath", DocsPath);
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.OnHosting>("hosting", Hosting);
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestImproveSchedule>("improveSchedule", ImproveSchedule);
-            writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.Docs7PullRequestReview>("pullRequestReview", PullRequestReview);
+            writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestPullRequestReview>("pullRequestReview", PullRequestReview);
             writer.WriteStringValue("slug", Slug);
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.Docs7UpdateSiteRequestSnippetSchedule>("snippetSchedule", SnippetSchedule);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

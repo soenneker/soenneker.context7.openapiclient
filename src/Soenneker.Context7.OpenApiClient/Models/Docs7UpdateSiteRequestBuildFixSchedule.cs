@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
-    /// <summary>When the Build Fix Agent fixes the issues of the latest production build (hosted sites).</summary>
+    /// <summary>When the Build Fix Agent fixes the issues of the latest production build (hosted sites). Retired at the Library Owners launch, after which only `off` is accepted.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum Docs7UpdateSiteRequestBuildFixSchedule
     {

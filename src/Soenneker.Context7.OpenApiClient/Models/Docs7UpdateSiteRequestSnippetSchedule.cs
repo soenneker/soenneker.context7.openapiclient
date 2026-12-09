@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
-    /// <summary>Whether the Example Check Agent runs every code example of the docs once a month (Docs7 Pro).</summary>
+    /// <summary>Whether the Example Check Agent runs every code example of the docs once a month (Docs7 Pro). Retired at the Library Owners launch, after which only `off` is accepted.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum Docs7UpdateSiteRequestSnippetSchedule
     {

@@ -5501,7 +5501,7 @@
         },
         "responses": {
           "400": {
-            "description": "Invalid body or settings (\u0060invalid_payload\u0060, \u0060invalid_custom_domain\u0060, \u0060docs_path_missing\u0060, \u0060docs_config_missing\u0060, \u0060invalid_code_repository\u0060, \u0060github_access_required\u0060)",
+            "description": "Invalid body or settings (\u0060invalid_payload\u0060, \u0060invalid_custom_domain\u0060, \u0060docs_path_missing\u0060, \u0060docs_config_missing\u0060, \u0060invalid_code_repository\u0060, \u0060github_access_required\u0060). \u0060agent_retired\u0060 when the request turns on Build Fix, PR Review, Code Watch or Example Check, which are retired at the Library Owners launch; turning them off still works.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14699,7 +14699,7 @@
             "$ref": "#/components/schemas/Docs7UpdateSiteRequestImproveSchedule"
           },
           "pullRequestReview": {
-            "$ref": "#/components/schemas/Docs7PullRequestReview"
+            "$ref": "#/components/schemas/Docs7UpdateSiteRequestPullRequestReview"
           },
           "codeWatch": {
             "$ref": "#/components/schemas/Docs7UpdateSiteRequestCodeWatch"
@@ -16247,6 +16247,22 @@
         },
         "description": "Cumulative request counts."
       },
+      "Docs7UpdateSiteRequestPullRequestReview": {
+        "required": [
+          "enabled",
+          "response"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "response": {
+            "$ref": "#/components/schemas/Docs7PullRequestReviewResponse"
+          }
+        },
+        "description": "Settings of the PR Review Agent. Retired at the Library Owners launch, after which only \u0060enabled: false\u0060 is accepted."
+      },
       "TeamspaceLibraryDetailAllOf2Task": {
         "required": [
           "lockState",
@@ -16894,7 +16910,8 @@
             },
             "description": "GitHub repository URLs. Each new one is checked against the site\u0027s GitHub App installation and the caller\u0027s GitHub access."
           }
-        }
+        },
+        "description": "Settings of the Code Watch Agent. Retired at the Library Owners launch, after which only \u0060enabled: false\u0060 is accepted."
       },
       "Docs7DeploymentFailure": {
         "required": [
@@ -21498,7 +21515,7 @@
           "weekly"
         ],
         "type": "string",
-        "description": "When the Build Fix Agent fixes the issues of the latest production build (hosted sites).",
+        "description": "When the Build Fix Agent fixes the issues of the latest production build (hosted sites). Retired at the Library Owners launch, after which only \u0060off\u0060 is accepted.",
         "x-ms-enum": {
           "name": "Docs7UpdateSiteRequestBuildFixSchedule",
           "modelAsString": false,
@@ -21528,7 +21545,7 @@
           "monthly"
         ],
         "type": "string",
-        "description": "Whether the Example Check Agent runs every code example of the docs once a month (Docs7 Pro).",
+        "description": "Whether the Example Check Agent runs every code example of the docs once a month (Docs7 Pro). Retired at the Library Owners launch, after which only \u0060off\u0060 is accepted.",
         "x-ms-enum": {
           "name": "Docs7UpdateSiteRequestSnippetSchedule",
           "modelAsString": false,
