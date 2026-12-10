@@ -102,7 +102,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Sites.Item.Analyti
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class QueriesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Window in days, ending now. Docs7 Free reads at most 7 days, Docs7 Pro at most 90. A larger value is capped; an invalid one reads 7.</summary>
+            /// <summary>Window in days, ending now. Every plan reads at most 90 days. A larger value is capped; an invalid one reads 7.</summary>
             [QueryParameter("days")]
             public int? Days { get; set; }
             /// <summary>`1` adds the traffic of branch previews. Without it only the published site counts.</summary>

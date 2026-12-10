@@ -5192,7 +5192,7 @@
           "Docs7 Sites"
         ],
         "summary": "Add a Docs7 site",
-        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller\u0027s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 \u0060github_access_missing\u0060. \u0060hosting\u0060 chooses whether Docs7 publishes the docs (\u0060\u0022on\u0022\u0060, first build starts) or the site is added for the agents only (\u0060\u0022off\u0022\u0060); without it, a \u0060docsPath\u0060 with \u0060docs.json\u0060 or \u0060mint.json\u0060 is published and any other is added for the agents only. Developers can set only \u0060repoUrl\u0060, \u0060branch\u0060, \u0060docsPath\u0060, \u0060context7Index\u0060 and \u0060hosting\u0060. Docs7 Free includes 3 sites and public repositories only.",
+        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller\u0027s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 \u0060github_access_missing\u0060. \u0060hosting\u0060 chooses whether Docs7 publishes the docs (\u0060\u0022on\u0022\u0060, first build starts) or the site is added for the agents only (\u0060\u0022off\u0022\u0060); without it, a \u0060docsPath\u0060 with \u0060docs.json\u0060 or \u0060mint.json\u0060 is published and any other is added for the agents only. Developers can set only \u0060repoUrl\u0060, \u0060branch\u0060, \u0060docsPath\u0060, \u0060context7Index\u0060 and \u0060hosting\u0060. A teamspace can have 3 Docs7 sites, from public repositories; write to context7@upstash.com for more.",
         "operationId": "CreateDocsSite",
         "parameters": [
           {
@@ -5254,7 +5254,7 @@
                 },
                 "example": {
                   "error": "docs7_pro_required",
-                  "message": "Docs7 Free includes 3 sites. Upgrade to Docs7 Pro to add another."
+                  "message": "This teamspace has reached the limit of 3 Docs7 sites. Write to context7@upstash.com to add more."
                 }
               }
             }
@@ -7632,7 +7632,7 @@
           {
             "name": "days",
             "in": "query",
-            "description": "Window in days, ending now. Docs7 Free reads at most 7 days, Docs7 Pro at most 90. A larger value is capped; an invalid one reads 7.",
+            "description": "Window in days, ending now. Every plan reads at most 90 days. A larger value is capped; an invalid one reads 7.",
             "schema": {
               "maximum": 90,
               "minimum": 1,
@@ -7783,7 +7783,7 @@
           {
             "name": "days",
             "in": "query",
-            "description": "Window in days, ending now. Docs7 Free reads at most 7 days, Docs7 Pro at most 90. A larger value is capped; an invalid one reads 7.",
+            "description": "Window in days, ending now. Every plan reads at most 90 days. A larger value is capped; an invalid one reads 7.",
             "schema": {
               "maximum": 90,
               "minimum": 1,
@@ -7934,7 +7934,7 @@
           {
             "name": "days",
             "in": "query",
-            "description": "Window in days, ending now. Docs7 Free reads at most 7 days, Docs7 Pro at most 90. A larger value is capped; an invalid one reads 7.",
+            "description": "Window in days, ending now. Every plan reads at most 90 days. A larger value is capped; an invalid one reads 7.",
             "schema": {
               "maximum": 90,
               "minimum": 1,
@@ -8085,7 +8085,7 @@
           {
             "name": "days",
             "in": "query",
-            "description": "Window in days, ending now. Docs7 Free reads at most 7 days, Docs7 Pro at most 90. A larger value is capped; an invalid one reads 7.",
+            "description": "Window in days, ending now. Every plan reads at most 90 days. A larger value is capped; an invalid one reads 7.",
             "schema": {
               "maximum": 90,
               "minimum": 1,
@@ -8236,7 +8236,7 @@
           {
             "name": "days",
             "in": "query",
-            "description": "Window in days, ending now. Docs7 Free reads at most 7 days, Docs7 Pro at most 90. A larger value is capped; an invalid one reads 7.",
+            "description": "Window in days, ending now. Every plan reads at most 90 days. A larger value is capped; an invalid one reads 7.",
             "schema": {
               "maximum": 90,
               "minimum": 1,
@@ -8396,7 +8396,7 @@
           {
             "name": "days",
             "in": "query",
-            "description": "Window in days, ending now. Docs7 Free reads at most 7 days, Docs7 Pro at most 90. A larger value is capped; an invalid one reads 7.",
+            "description": "Window in days, ending now. Every plan reads at most 90 days. A larger value is capped; an invalid one reads 7.",
             "schema": {
               "maximum": 90,
               "minimum": 1,
@@ -24705,7 +24705,7 @@
     },
     {
       "name": "Docs7 Analytics",
-      "description": "Traffic of one Docs7 site: visitors, AI crawlers, searches, assistant questions and page feedback. Docs7 Free reads the last 7 days, Docs7 Pro the last 90. Every API key can read the visitor, crawler and path reports. Searches, questions, conversations, feedback and the raw records (\u0060explore\u0060) are personal data and need an API key created with **Write access** ticked, or the Context7 Admin MCP sign-in."
+      "description": "Traffic of one Docs7 site: visitors, AI crawlers, searches, assistant questions and page feedback. Every plan reads the last 90 days. Every API key can read the visitor, crawler and path reports. Searches, questions, conversations, feedback and the raw records (\u0060explore\u0060) are personal data and need an API key created with **Write access** ticked, or the Context7 Admin MCP sign-in."
     },
     {
       "name": "Ask Sites",
