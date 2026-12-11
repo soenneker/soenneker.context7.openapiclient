@@ -54,7 +54,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string GitToken { get => _explicitNullValueGitToken; set { _explicitNullValueGitToken = value; AdditionalData?.Remove("gitToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitToken"); else _explicitNullProperties?.Remove("gitToken"); } }
         private string _explicitNullValueGitToken = default!;
 #endif
-        /// <summary>Whether the repository is private</summary>
+        /// <summary>Whether the repository is private. A repository that is public on GitHub, GitLab or Bitbucket is refused with 400 `repository_not_private`: add it without this field.</summary>
         public bool? Private { get => _explicitNullValuePrivate; set { _explicitNullValuePrivate = value; AdditionalData?.Remove("private"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("private"); else _explicitNullProperties?.Remove("private"); } }
         private bool? _explicitNullValuePrivate = default!;
         /// <summary>Skip filtering out version-specific documentation pages</summary>

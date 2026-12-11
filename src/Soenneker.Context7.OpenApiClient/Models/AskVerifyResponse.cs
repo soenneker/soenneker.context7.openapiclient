@@ -19,6 +19,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("data") is null) { _explicitNullValueData = default!; _explicitNullProperties?.Remove("data"); }
             else if (parseNode.GetChildNode("data") is { } nullNodeData && nullNodeData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Data = null;
+            if (parseNode.GetChildNode("installCheck") is null) { _explicitNullValueInstallCheck = default!; _explicitNullProperties?.Remove("installCheck"); }
+            else if (parseNode.GetChildNode("installCheck") is { } nullNodeInstallCheck && nullNodeInstallCheck.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstallCheck = null;
             if (parseNode.GetChildNode("verified") is null) { _explicitNullValueVerified = default!; _explicitNullProperties?.Remove("verified"); }
             else if (parseNode.GetChildNode("verified") is { } nullNodeVerified && nullNodeVerified.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Verified = null;
         }
@@ -34,6 +36,16 @@ namespace Soenneker.Context7.OpenApiClient.Models
 #else
         public global::Soenneker.Context7.OpenApiClient.Models.AskSiteBody Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.AskSiteBody _explicitNullValueData = default!;
+#endif
+        /// <summary>Only for a site that was already verified: what this check found on its page. It never changes `verified`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponseInstallCheck? InstallCheck { get => _explicitNullValueInstallCheck; set { _explicitNullValueInstallCheck = value; AdditionalData?.Remove("installCheck"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("installCheck"); else _explicitNullProperties?.Remove("installCheck"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponseInstallCheck? _explicitNullValueInstallCheck = default!;
+#nullable restore
+#else
+        public global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponseInstallCheck InstallCheck { get => _explicitNullValueInstallCheck; set { _explicitNullValueInstallCheck = value; AdditionalData?.Remove("installCheck"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("installCheck"); else _explicitNullProperties?.Remove("installCheck"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponseInstallCheck _explicitNullValueInstallCheck = default!;
 #endif
         /// <summary>The verified property</summary>
         public bool? Verified { get => _explicitNullValueVerified; set { _explicitNullValueVerified = value; AdditionalData?.Remove("verified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("verified"); else _explicitNullProperties?.Remove("verified"); } }
@@ -64,6 +76,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.AskSiteBody>(global::Soenneker.Context7.OpenApiClient.Models.AskSiteBody.CreateFromDiscriminatorValue); } },
+                { "installCheck", n => { InstallCheck = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponseInstallCheck>(global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponseInstallCheck.CreateFromDiscriminatorValue); } },
                 { "verified", n => { Verified = n.GetBoolValue(); } },
             };
         }
@@ -75,6 +88,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.AskSiteBody>("data", Data);
+            writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponseInstallCheck>("installCheck", InstallCheck);
             writer.WriteBoolValue("verified", Verified);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

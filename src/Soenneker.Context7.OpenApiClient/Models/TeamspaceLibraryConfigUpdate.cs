@@ -66,7 +66,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string BaseUrl { get => _explicitNullValueBaseUrl; set { _explicitNullValueBaseUrl = value; AdditionalData?.Remove("baseUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("baseUrl"); else _explicitNullProperties?.Remove("baseUrl"); } }
         private string _explicitNullValueBaseUrl = default!;
 #endif
-        /// <summary>Branch to parse (repositories).</summary>
+        /// <summary>Branch to parse (repositories). `null` returns to the repository&apos;s default branch on the next refresh.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Branch { get => _explicitNullValueBranch; set { _explicitNullValueBranch = value; AdditionalData?.Remove("branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch"); else _explicitNullProperties?.Remove("branch"); } }
@@ -174,7 +174,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>Keep query parameters when crawling (websites).</summary>
         public bool? UseQueryParams { get => _explicitNullValueUseQueryParams; set { _explicitNullValueUseQueryParams = value; AdditionalData?.Remove("useQueryParams"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("useQueryParams"); else _explicitNullProperties?.Remove("useQueryParams"); } }
         private bool? _explicitNullValueUseQueryParams = default!;
-        /// <summary>Link shown on the library page (http or https).</summary>
+        /// <summary>Link shown on the library page (http or https). `null` removes it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WebUrl { get => _explicitNullValueWebUrl; set { _explicitNullValueWebUrl = value; AdditionalData?.Remove("webUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webUrl"); else _explicitNullProperties?.Remove("webUrl"); } }

@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.AskSites.Item.Veri
         {
         }
         /// <summary>
-        /// Fetch the site&apos;s URL and look for the verification tag in `&lt;head&gt;` and the note (with this site&apos;s endpoint) in `&lt;body&gt;`; both are required. A site that does not verify is not an error: the response is 200 with `verified: false` and the reason in `data.verification.reason`. A verified site stays verified. Verification starts indexing the site into Context7 in the background; read `data.indexStatus` (or get the site) to follow it. Calling verify again after a failed index starts a new one. Owner or admin.
+        /// Fetch the site&apos;s URL and look for the verification tag in `&lt;head&gt;` and the note (with this site&apos;s endpoint) in `&lt;body&gt;`; both are required. A site that does not verify is not an error: the response is 200 with `verified: false` and the reason in `data.verification.reason`. A verified site stays verified: its page is still read, and `installCheck` says whether the tag and the note are still there. Verification starts indexing the site into Context7 in the background; read `data.indexStatus` (or get the site) to follow it. Calling verify again after a failed index starts a new one. Owner or admin.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.AskSites.Item.Veri
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.AskVerifyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch the site&apos;s URL and look for the verification tag in `&lt;head&gt;` and the note (with this site&apos;s endpoint) in `&lt;body&gt;`; both are required. A site that does not verify is not an error: the response is 200 with `verified: false` and the reason in `data.verification.reason`. A verified site stays verified. Verification starts indexing the site into Context7 in the background; read `data.indexStatus` (or get the site) to follow it. Calling verify again after a failed index starts a new one. Owner or admin.
+        /// Fetch the site&apos;s URL and look for the verification tag in `&lt;head&gt;` and the note (with this site&apos;s endpoint) in `&lt;body&gt;`; both are required. A site that does not verify is not an error: the response is 200 with `verified: false` and the reason in `data.verification.reason`. A verified site stays verified: its page is still read, and `installCheck` says whether the tag and the note are still there. Verification starts indexing the site into Context7 in the background; read `data.indexStatus` (or get the site) to follow it. Calling verify again after a failed index starts a new one. Owner or admin.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

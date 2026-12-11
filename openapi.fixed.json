@@ -539,7 +539,7 @@
           "Metrics"
         ],
         "summary": "Get library usage metrics",
-        "description": "Retrieve full usage metrics for a library: cumulative and daily request counters broken down by surface (web page, text docs, MCP, CLI), MCP client daily unique-user breakdown, and lifetime topic and country distributions. The API key must belong to a member of the teamspace that owns the library \u2014 claim ownership from the library\u0027s admin page on context7.com.",
+        "description": "Retrieve full usage metrics for a library: cumulative and daily request counters broken down by surface (web page, text docs, MCP, CLI), MCP client daily unique-user breakdown, and lifetime topic and country distributions. The API key must belong to a member of the teamspace that owns the library \u2014 claim ownership from the library\u0027s page on context7.com.",
         "operationId": "GetLibraryMetrics",
         "parameters": [
           {
@@ -802,7 +802,7 @@
           {
             "name": "siteKey",
             "in": "query",
-            "description": "The site\u0027s public key, shown in the Context7 Ask dashboard.",
+            "description": "The site\u0027s public key, shown on the Ask tab of the site\u0027s library in Library Owners.",
             "required": true,
             "schema": {
               "type": "string",
@@ -1465,13 +1465,13 @@
             "$ref": "#/components/responses/AddLibrarySuccess"
           },
           "400": {
-            "$ref": "#/components/responses/BadRequestError"
+            "$ref": "#/components/responses/RepositoryNotPrivateError"
           },
           "401": {
             "$ref": "#/components/responses/UnauthorizedError"
           },
           "403": {
-            "$ref": "#/components/responses/ForbiddenError"
+            "$ref": "#/components/responses/PrivateRepositoryForbiddenError"
           },
           "404": {
             "$ref": "#/components/responses/NotFoundError"
@@ -1525,13 +1525,13 @@
             "$ref": "#/components/responses/AddLibrarySuccess"
           },
           "400": {
-            "$ref": "#/components/responses/BadRequestError"
+            "$ref": "#/components/responses/RepositoryNotPrivateError"
           },
           "401": {
             "$ref": "#/components/responses/UnauthorizedError"
           },
           "403": {
-            "$ref": "#/components/responses/ForbiddenError"
+            "$ref": "#/components/responses/PrivateRepositoryForbiddenError"
           },
           "404": {
             "$ref": "#/components/responses/NotFoundError"
@@ -1585,13 +1585,13 @@
             "$ref": "#/components/responses/AddLibrarySuccess"
           },
           "400": {
-            "$ref": "#/components/responses/BadRequestError"
+            "$ref": "#/components/responses/RepositoryNotPrivateError"
           },
           "401": {
             "$ref": "#/components/responses/UnauthorizedError"
           },
           "403": {
-            "$ref": "#/components/responses/ForbiddenError"
+            "$ref": "#/components/responses/PrivateRepositoryForbiddenError"
           },
           "404": {
             "$ref": "#/components/responses/NotFoundError"
@@ -1645,13 +1645,13 @@
             "$ref": "#/components/responses/AddLibrarySuccess"
           },
           "400": {
-            "$ref": "#/components/responses/BadRequestError"
+            "$ref": "#/components/responses/RepositoryNotPrivateError"
           },
           "401": {
             "$ref": "#/components/responses/UnauthorizedError"
           },
           "403": {
-            "$ref": "#/components/responses/ForbiddenError"
+            "$ref": "#/components/responses/PrivateRepositoryForbiddenError"
           },
           "404": {
             "$ref": "#/components/responses/NotFoundError"
@@ -1664,6 +1664,9 @@
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/RepositoryCheckFailedError"
           },
           "504": {
             "$ref": "#/components/responses/GatewayTimeoutError"
@@ -3822,7 +3825,7 @@
             }
           },
           "400": {
-            "description": "Invalid body, or an unsupported \u0060source\u0060",
+            "description": "Invalid body, an unsupported \u0060source\u0060, or \u0060repository_not_private\u0060: \u0060private: true\u0060 for a repository that is public on its Git host",
             "content": {
               "application/json": {
                 "schema": {
@@ -9188,7 +9191,7 @@
           "Ask Sites"
         ],
         "summary": "Verify an Ask site",
-        "description": "Fetch the site\u0027s URL and look for the verification tag in \u0060\u003Chead\u003E\u0060 and the note (with this site\u0027s endpoint) in \u0060\u003Cbody\u003E\u0060; both are required. A site that does not verify is not an error: the response is 200 with \u0060verified: false\u0060 and the reason in \u0060data.verification.reason\u0060. A verified site stays verified. Verification starts indexing the site into Context7 in the background; read \u0060data.indexStatus\u0060 (or get the site) to follow it. Calling verify again after a failed index starts a new one. Owner or admin.",
+        "description": "Fetch the site\u0027s URL and look for the verification tag in \u0060\u003Chead\u003E\u0060 and the note (with this site\u0027s endpoint) in \u0060\u003Cbody\u003E\u0060; both are required. A site that does not verify is not an error: the response is 200 with \u0060verified: false\u0060 and the reason in \u0060data.verification.reason\u0060. A verified site stays verified: its page is still read, and \u0060installCheck\u0060 says whether the tag and the note are still there. Verification starts indexing the site into Context7 in the background; read \u0060data.indexStatus\u0060 (or get the site) to follow it. Calling verify again after a failed index starts a new one. Owner or admin.",
         "operationId": "VerifyAskSite",
         "parameters": [
           {
@@ -11007,7 +11010,7 @@
           "Teamspace Libraries"
         ],
         "summary": "Set library visibility",
-        "description": "Makes a library the teamspace owns public or private, as the library admin page does.",
+        "description": "Makes a library the teamspace owns public or private, as the library\u0027s Settings tab in Library Owners does.",
         "operationId": "SetTeamspaceLibraryVisibility",
         "requestBody": {
           "content": {
@@ -12643,7 +12646,7 @@
           },
           "private": {
             "type": "boolean",
-            "description": "Whether the repository is private"
+            "description": "Whether the repository is private. A repository that is public on GitHub, GitLab or Bitbucket is refused with 400 \u0060repository_not_private\u0060: add it without this field."
           },
           "skipVersionFiltering": {
             "type": "boolean",
@@ -13970,12 +13973,14 @@
           "webUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "Link shown on the library page (http or https)."
+            "description": "Link shown on the library page (http or https). \u0060null\u0060 removes it.",
+            "nullable": true
           },
           "branch": {
             "maxLength": 100,
             "type": "string",
-            "description": "Branch to parse (repositories)."
+            "description": "Branch to parse (repositories). \u0060null\u0060 returns to the repository\u0027s default branch on the next refresh.",
+            "nullable": true
           },
           "folders": {
             "maxItems": 50,
@@ -14077,6 +14082,10 @@
           "branch": {
             "type": "string",
             "nullable": true
+          },
+          "customBranch": {
+            "type": "boolean",
+            "description": "True when the owner set the branch. False when the library follows the repository\u0027s default branch; \u0060branch\u0060 is then the name it was last read as."
           },
           "folders": {
             "type": "array",
@@ -15856,6 +15865,9 @@
           "verified": {
             "type": "boolean"
           },
+          "installCheck": {
+            "$ref": "#/components/schemas/AskVerifyResponseInstallCheck"
+          },
           "data": {
             "$ref": "#/components/schemas/AskSiteBody"
           }
@@ -16312,6 +16324,10 @@
           "branch": {
             "type": "string",
             "nullable": true
+          },
+          "customBranch": {
+            "type": "boolean",
+            "description": "True when the owner set the branch. False when the library follows the repository\u0027s default branch; \u0060branch\u0060 is then the name it was last read as."
           },
           "folders": {
             "type": "array",
@@ -17595,6 +17611,29 @@
           }
         }
       },
+      "AskVerifyResponseInstallCheck": {
+        "required": [
+          "reachable",
+          "tag",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "reachable": {
+            "type": "boolean",
+            "description": "Whether the page could be read. When false, \u0060tag\u0060 and \u0060note\u0060 are false."
+          },
+          "tag": {
+            "type": "boolean",
+            "description": "Whether the verification tag is in \u0060\u003Chead\u003E\u0060."
+          },
+          "note": {
+            "type": "boolean",
+            "description": "Whether the note with this site\u0027s endpoint is in \u0060\u003Cbody\u003E\u0060."
+          }
+        },
+        "description": "Only for a site that was already verified: what this check found on its page. It never changes \u0060verified\u0060."
+      },
       "AskAnalyticsSeriesItem": {
         "required": [
           "date",
@@ -18260,7 +18299,7 @@
           },
           "private": {
             "type": "boolean",
-            "description": "Whether the repository is private"
+            "description": "Whether the repository is private. A repository that is public on GitHub, GitLab or Bitbucket is refused with 400 \u0060repository_not_private\u0060: add it without this field."
           },
           "skipVersionFiltering": {
             "type": "boolean",
@@ -24442,8 +24481,81 @@
           }
         }
       },
+      "RepositoryNotPrivateError": {
+        "description": "Bad Request. Invalid input parameters, or \u0060repository_not_private\u0060: the request has \u0060private: true\u0060 and the repository is public on GitHub, GitLab or Bitbucket. Nothing was added; send the request without \u0060private\u0060.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "validationError": {
+                "summary": "Validation error",
+                "value": {
+                  "error": "validation_error",
+                  "message": "docsRepoUrl is required"
+                }
+              },
+              "repositoryNotPrivate": {
+                "summary": "A public repository sent as private",
+                "value": {
+                  "error": "repository_not_private",
+                  "message": "This repository is public. Add it without the private option."
+                }
+              }
+            }
+          }
+        }
+      },
+      "PrivateRepositoryForbiddenError": {
+        "description": "Forbidden. Insufficient permissions or plan restrictions, or \u0060repository_access_denied\u0060: the Git host refused the token while a repository added as private was checked. Retrying does not help; reconnect the account or send a token that can read the repository.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "accessDenied": {
+                "summary": "Library not in allowed list",
+                "value": {
+                  "error": "access_denied",
+                  "message": "Access denied: Library /owner/repo is not included in your allowed libraries"
+                }
+              },
+              "insufficientRole": {
+                "summary": "Insufficient team role",
+                "value": {
+                  "error": "forbidden",
+                  "message": "Only team owners and admins can add private repositories"
+                }
+              },
+              "apiKeysDisabled": {
+                "summary": "The teamspace allows OAuth only",
+                "value": {
+                  "error": "api_keys_disabled",
+                  "message": "This teamspace does not allow API keys. Connect with OAuth instead: run \u0060npx ctx7@latest setup --mcp --oauth\u0060, or see https://context7.com/docs/howto/oauth"
+                }
+              },
+              "planRequired": {
+                "summary": "Plan upgrade required",
+                "value": {
+                  "error": "forbidden",
+                  "message": "Private repositories require a pro plan or team. Upgrade at https://context7.com/plans"
+                }
+              },
+              "repositoryAccessDenied": {
+                "summary": "The Git host refused the token",
+                "value": {
+                  "error": "repository_access_denied",
+                  "message": "The Git host refused this token for the repository. Reconnect the account or provide a token that can read it."
+                }
+              }
+            }
+          }
+        }
+      },
       "RepositoryCheckFailedError": {
-        "description": "Bad Gateway. Another teamspace has a private library at this URL, and the check that the repository still holds its indexed commit could not be completed (the Git host or our storage did not answer). Nothing was added; retry in a few minutes.",
+        "description": "Bad Gateway. A check of the repository on its Git host could not be completed (the Git host or our storage did not answer): whether a repository added as private is private, or, when another teamspace has a private library at this URL, whether the repository still holds its indexed commit. Nothing was added; retry in a few minutes.",
         "content": {
           "application/json": {
             "schema": {

@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
         {
         }
         /// <summary>
-        /// Makes a library the teamspace owns public or private, as the library admin page does.
+        /// Makes a library the teamspace owns public or private, as the library&apos;s Settings tab in Library Owners does.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.SetTeamspaceLibraryVisibility200ResponseSchema"/></returns>
         /// <param name="body">The request body</param>
@@ -69,7 +69,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.SetTeamspaceLibraryVisibility200ResponseSchema>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.SetTeamspaceLibraryVisibility200ResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Makes a library the teamspace owns public or private, as the library admin page does.
+        /// Makes a library the teamspace owns public or private, as the library&apos;s Settings tab in Library Owners does.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

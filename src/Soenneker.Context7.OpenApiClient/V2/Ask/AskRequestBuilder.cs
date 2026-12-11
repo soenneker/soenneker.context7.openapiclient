@@ -110,7 +110,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Ask
             [QueryParameter("query")]
             public string Query { get; set; }
 #endif
-            /// <summary>The site&apos;s public key, shown in the Context7 Ask dashboard.</summary>
+            /// <summary>The site&apos;s public key, shown on the Ask tab of the site&apos;s library in Library Owners.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("siteKey")]
