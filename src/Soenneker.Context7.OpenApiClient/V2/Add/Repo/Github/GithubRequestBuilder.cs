@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Repo.Github
         {
         }
         /// <summary>
-        /// Submit a GitHub repository for documentation processing. Supports private repos via a gitToken or by connecting your GitHub account at https://context7.com/add-library.
+        /// Submit a GitHub repository for documentation processing. Supports private repos via a gitToken or by connecting your GitHub account at https://context7.com/add-library. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse"/></returns>
         /// <param name="body">Request body for adding a Git repository</param>
@@ -77,7 +77,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Repo.Github
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submit a GitHub repository for documentation processing. Supports private repos via a gitToken or by connecting your GitHub account at https://context7.com/add-library.
+        /// Submit a GitHub repository for documentation processing. Supports private repos via a gitToken or by connecting your GitHub account at https://context7.com/add-library. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request body for adding a Git repository</param>

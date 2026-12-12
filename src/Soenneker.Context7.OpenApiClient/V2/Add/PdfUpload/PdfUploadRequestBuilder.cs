@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.PdfUpload
         {
         }
         /// <summary>
-        /// Upload a PDF file for documentation processing. Requires a teamspace. File size limit is 50MB.
+        /// Upload a PDF file for documentation processing. Requires a teamspace. File size limit is 50MB. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -71,7 +71,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.PdfUpload
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Upload a PDF file for documentation processing. Requires a teamspace. File size limit is 50MB.
+        /// Upload a PDF file for documentation processing. Requires a teamspace. File size limit is 50MB. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

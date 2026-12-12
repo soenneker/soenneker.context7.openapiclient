@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Llmstxt
         {
         }
         /// <summary>
-        /// Submit an llms.txt file URL for documentation processing.
+        /// Submit an llms.txt file URL for documentation processing. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -42,6 +42,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Llmstxt
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 504 status code</exception>
@@ -60,6 +61,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Llmstxt
             {
                 { "400", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "504", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
@@ -69,7 +71,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Llmstxt
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submit an llms.txt file URL for documentation processing.
+        /// Submit an llms.txt file URL for documentation processing. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

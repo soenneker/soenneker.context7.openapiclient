@@ -1106,7 +1106,7 @@
           "Policies"
         ],
         "summary": "Update teamspace policies",
-        "description": "Incrementally update policy configuration for the teamspace associated with the API key. Only the fields you include in the request body are modified \u2014 omitted fields remain unchanged. For source types, use \u0060enable\u0060/\u0060disable\u0060 arrays (both allowed if no overlap). For library lists, use \u0060add\u0060/\u0060remove\u0060 objects or \u0060clear: true\u0060 to remove all. Requires owner or admin role. All field names use camelCase. With \u0060dryRun: true\u0060 nothing is saved; the response shows the policies the patch would give, \u0060accessibleLibraryCount\u0060 after the change, and \u0060currentAccessibleLibraryCount\u0060 before it.",
+        "description": "Incrementally update policy configuration for the teamspace associated with the API key. Only the fields you include in the request body are modified \u2014 omitted fields remain unchanged. For source types, use \u0060enable\u0060/\u0060disable\u0060 arrays (both allowed if no overlap). For library lists, use \u0060add\u0060/\u0060remove\u0060 objects or \u0060clear: true\u0060 to remove all. Requires owner or admin role. All field names use camelCase. With \u0060dryRun: true\u0060 nothing is saved; the response shows the policies the patch would give, \u0060accessibleLibraryCount\u0060 after the change, and \u0060currentAccessibleLibraryCount\u0060 before it. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "UpdatePolicies",
         "requestBody": {
           "content": {
@@ -1445,7 +1445,7 @@
           "Add Library"
         ],
         "summary": "Add a GitHub repository",
-        "description": "Submit a GitHub repository for documentation processing. Supports private repos via a gitToken or by connecting your GitHub account at https://context7.com/add-library.",
+        "description": "Submit a GitHub repository for documentation processing. Supports private repos via a gitToken or by connecting your GitHub account at https://context7.com/add-library. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddGitHubRepo",
         "requestBody": {
           "content": {
@@ -1505,7 +1505,7 @@
           "Add Library"
         ],
         "summary": "Add a GitLab repository",
-        "description": "Submit a GitLab repository for documentation processing. Supports private repos via a gitToken or by connecting your GitLab account at https://context7.com/add-library.",
+        "description": "Submit a GitLab repository for documentation processing. Supports private repos via a gitToken or by connecting your GitLab account at https://context7.com/add-library. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddGitLabRepo",
         "requestBody": {
           "content": {
@@ -1565,7 +1565,7 @@
           "Add Library"
         ],
         "summary": "Add a Bitbucket repository",
-        "description": "Submit a Bitbucket repository for documentation processing. Supports private repos via a gitToken or by connecting your Bitbucket account at https://context7.com/add-library.",
+        "description": "Submit a Bitbucket repository for documentation processing. Supports private repos via a gitToken or by connecting your Bitbucket account at https://context7.com/add-library. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddBitbucketRepo",
         "requestBody": {
           "content": {
@@ -1625,7 +1625,7 @@
           "Add Library"
         ],
         "summary": "Add from other Git providers",
-        "description": "Submit a repository from any Git provider not covered by the dedicated GitHub, GitLab, or Bitbucket endpoints. Supports Gitea, Forgejo, Codeberg, self-hosted GitLab, and other Git servers. For private repos, provide a personal access token via the gitToken field.",
+        "description": "Submit a repository from any Git provider not covered by the dedicated GitHub, GitLab, or Bitbucket endpoints. Supports Gitea, Forgejo, Codeberg, self-hosted GitLab, and other Git servers. For private repos, provide a personal access token via the gitToken field. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddGitRepo",
         "requestBody": {
           "content": {
@@ -1685,7 +1685,7 @@
           "Add Library"
         ],
         "summary": "Add an OpenAPI specification by URL",
-        "description": "Submit an OpenAPI specification URL for documentation processing.",
+        "description": "Submit an OpenAPI specification URL for documentation processing. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddOpenApi",
         "requestBody": {
           "content": {
@@ -1710,6 +1710,9 @@
           "401": {
             "$ref": "#/components/responses/UnauthorizedError"
           },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          },
           "429": {
             "$ref": "#/components/responses/RateLimitError"
           },
@@ -1733,7 +1736,7 @@
           "Add Library"
         ],
         "summary": "Upload an OpenAPI specification file",
-        "description": "Upload an OpenAPI specification file (JSON or YAML) for documentation processing. Requires a team project. File size limit is 10MB.",
+        "description": "Upload an OpenAPI specification file (JSON or YAML) for documentation processing. Requires a team project. File size limit is 10MB. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddOpenApiUpload",
         "requestBody": {
           "content": {
@@ -1787,7 +1790,7 @@
           "Add Library"
         ],
         "summary": "Upload a PDF document",
-        "description": "Upload a PDF file for documentation processing. Requires a teamspace. File size limit is 50MB.",
+        "description": "Upload a PDF file for documentation processing. Requires a teamspace. File size limit is 50MB. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddPdfUpload",
         "requestBody": {
           "content": {
@@ -1835,7 +1838,7 @@
           "Add Library"
         ],
         "summary": "Upload documentation files",
-        "description": "Upload one or more PDF or DOCX files as one library. Supports up to 50 files, 50MB per file, and 200MB total.",
+        "description": "Upload one or more PDF or DOCX files as one library. Supports up to 50 files, 50MB per file, and 200MB total. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddFileUpload",
         "requestBody": {
           "content": {
@@ -1883,7 +1886,7 @@
           "Add Library"
         ],
         "summary": "Upload a Microsoft Word document",
-        "description": "Upload a DOCX file for documentation processing. Requires a teamspace. File size limit is 50MB.",
+        "description": "Upload a DOCX file for documentation processing. Requires a teamspace. File size limit is 50MB. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddDocxUpload",
         "requestBody": {
           "content": {
@@ -1931,7 +1934,7 @@
           "Add Library"
         ],
         "summary": "Add an llms.txt file",
-        "description": "Submit an llms.txt file URL for documentation processing.",
+        "description": "Submit an llms.txt file URL for documentation processing. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddLlmsTxt",
         "requestBody": {
           "content": {
@@ -1956,6 +1959,9 @@
           "401": {
             "$ref": "#/components/responses/UnauthorizedError"
           },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          },
           "429": {
             "$ref": "#/components/responses/RateLimitError"
           },
@@ -1979,7 +1985,7 @@
           "Add Library"
         ],
         "summary": "Add a website",
-        "description": "Submit a website URL for documentation processing. A URL that is a version of a website library already on Context7 (for example \u0060https://docs.gitlab.com/18.4/\u0060 when \u0060/websites/gitlab\u0060 exists) is added to that library as a version, and the response includes \u0060version\u0060.",
+        "description": "Submit a website URL for documentation processing. A URL that is a version of a website library already on Context7 (for example \u0060https://docs.gitlab.com/18.4/\u0060 when \u0060/websites/gitlab\u0060 exists) is added to that library as a version, and the response includes \u0060version\u0060. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddWebsite",
         "requestBody": {
           "content": {
@@ -2003,6 +2009,9 @@
           },
           "401": {
             "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntityError"
@@ -2030,7 +2039,7 @@
           "Add Library"
         ],
         "summary": "Add a Confluence space",
-        "description": "Submit a Confluence space for documentation processing. Requires a connected Confluence account and a team project. You can optionally specify specific page IDs to index only a subset of the space.",
+        "description": "Submit a Confluence space for documentation processing. Requires a connected Confluence account and a team project. You can optionally specify specific page IDs to index only a subset of the space. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddConfluence",
         "requestBody": {
           "content": {
@@ -2089,7 +2098,7 @@
           "Add Library"
         ],
         "summary": "Add Notion pages",
-        "description": "Submit selected Notion pages for documentation processing. Requires a connected Notion account and a team project.",
+        "description": "Submit selected Notion pages for documentation processing. Requires a connected Notion account and a team project. An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddNotion",
         "requestBody": {
           "content": {
@@ -2150,7 +2159,7 @@
           "Add Library"
         ],
         "summary": "Add Google Drive files and folders",
-        "description": "Submit Google Docs, Google Slides files and folders for documentation processing. Folders and Shared Drives are read recursively on every parse and refresh. Requires a connected Google account and a teamspace. Errors: 401 \u0060google_not_connected\u0060 (no connection, or Google revoked it), 403 \u0060google_admin_blocked\u0060 (a Google Workspace admin blocked the app).",
+        "description": "Submit Google Docs, Google Slides files and folders for documentation processing. Folders and Shared Drives are read recursively on every parse and refresh. Requires a connected Google account and a teamspace. Errors: 401 \u0060google_not_connected\u0060 (no connection, or Google revoked it), 403 \u0060google_admin_blocked\u0060 (a Google Workspace admin blocked the app). An API key needs **Write access** (other keys get 403 \u0060write_access_required\u0060), unless it was created before 2026-12-15.",
         "operationId": "AddGoogleDrive",
         "requestBody": {
           "content": {
@@ -5195,7 +5204,7 @@
           "Docs7 Sites"
         ],
         "summary": "Add a Docs7 site",
-        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller\u0027s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 \u0060github_access_missing\u0060. \u0060hosting\u0060 chooses whether Docs7 publishes the docs (\u0060\u0022on\u0022\u0060, first build starts) or the site is added for the agents only (\u0060\u0022off\u0022\u0060); without it, a \u0060docsPath\u0060 with \u0060docs.json\u0060 or \u0060mint.json\u0060 is published and any other is added for the agents only. Developers can set only \u0060repoUrl\u0060, \u0060branch\u0060, \u0060docsPath\u0060, \u0060context7Index\u0060 and \u0060hosting\u0060. A teamspace can have 3 Docs7 sites, from public repositories; write to context7@upstash.com for more.",
+        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller\u0027s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 \u0060github_access_missing\u0060. \u0060hosting\u0060 chooses whether Docs7 publishes the docs (\u0060\u0022on\u0022\u0060, first build starts) or the site is added for the agents only (\u0060\u0022off\u0022\u0060); without it, a \u0060docsPath\u0060 with \u0060docs.json\u0060 or \u0060mint.json\u0060 is published and any other is added for the agents only. Developers can set only \u0060repoUrl\u0060, \u0060branch\u0060, \u0060docsPath\u0060, \u0060context7Index\u0060 and \u0060hosting\u0060. The repository\u0027s Context7 library (\u0060/owner/repo\u0060) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 \u0060library_claim_required\u0060. A teamspace can have 3 Docs7 sites, from public repositories; write to context7@upstash.com for more.",
         "operationId": "CreateDocsSite",
         "parameters": [
           {
@@ -5249,7 +5258,7 @@
             }
           },
           "403": {
-            "description": "Role not allowed (\u0060forbidden\u0060), or the plan does not allow it (\u0060docs7_pro_required\u0060)",
+            "description": "Role not allowed (\u0060forbidden\u0060), the plan does not allow it (\u0060docs7_pro_required\u0060), a Docs7 Pro teamspace already has 100 sites (\u0060docs7_site_limit\u0060), or this teamspace has not claimed the repository\u0027s library (\u0060library_claim_required\u0060)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10293,7 +10302,7 @@
           "Docs7 Sites"
         ],
         "summary": "Connect a CLI site to GitHub",
-        "description": "Changes a site deployed from the CLI to build from a GitHub repository, keeping its id and address. The Docs7 GitHub App must be installed on the repository.",
+        "description": "Changes a site deployed from the CLI to build from a GitHub repository, keeping its id and address. The Docs7 GitHub App must be installed on the repository, and this teamspace must have claimed the repository\u0027s Context7 library (\u0060/owner/repo\u0060) in Library Owners; otherwise the answer is 403 \u0060library_claim_required\u0060.",
         "operationId": "ConnectDocs7Site",
         "requestBody": {
           "content": {
@@ -10337,7 +10346,7 @@
             }
           },
           "403": {
-            "description": "Not allowed for this caller or plan",
+            "description": "Not allowed for this caller or plan, or this teamspace has not claimed the repository\u0027s library (\u0060library_claim_required\u0060)",
             "content": {
               "application/json": {
                 "schema": {

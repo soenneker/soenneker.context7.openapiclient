@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Website
         {
         }
         /// <summary>
-        /// Submit a website URL for documentation processing. A URL that is a version of a website library already on Context7 (for example `https://docs.gitlab.com/18.4/` when `/websites/gitlab` exists) is added to that library as a version, and the response includes `version`.
+        /// Submit a website URL for documentation processing. A URL that is a version of a website library already on Context7 (for example `https://docs.gitlab.com/18.4/` when `/websites/gitlab` exists) is added to that library as a version, and the response includes `version`. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -42,6 +42,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Website
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 500 status code</exception>
@@ -61,6 +62,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Website
             {
                 { "400", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "422", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
@@ -71,7 +73,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Website
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submit a website URL for documentation processing. A URL that is a version of a website library already on Context7 (for example `https://docs.gitlab.com/18.4/` when `/websites/gitlab` exists) is added to that library as a version, and the response includes `version`.
+        /// Submit a website URL for documentation processing. A URL that is a version of a website library already on Context7 (for example `https://docs.gitlab.com/18.4/` when `/websites/gitlab` exists) is added to that library as a version, and the response includes `version`. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

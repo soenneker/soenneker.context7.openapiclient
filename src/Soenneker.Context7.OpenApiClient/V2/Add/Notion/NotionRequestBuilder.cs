@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Notion
         {
         }
         /// <summary>
-        /// Submit selected Notion pages for documentation processing. Requires a connected Notion account and a team project.
+        /// Submit selected Notion pages for documentation processing. Requires a connected Notion account and a team project. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -73,7 +73,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.Notion
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submit selected Notion pages for documentation processing. Requires a connected Notion account and a team project.
+        /// Submit selected Notion pages for documentation processing. Requires a connected Notion account and a team project. An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

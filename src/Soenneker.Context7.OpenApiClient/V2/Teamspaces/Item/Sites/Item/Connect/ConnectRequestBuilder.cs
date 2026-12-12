@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Sites.Item.Connect
         {
         }
         /// <summary>
-        /// Changes a site deployed from the CLI to build from a GitHub repository, keeping its id and address. The Docs7 GitHub App must be installed on the repository.
+        /// Changes a site deployed from the CLI to build from a GitHub repository, keeping its id and address. The Docs7 GitHub App must be installed on the repository, and this teamspace must have claimed the repository&apos;s Context7 library (`/owner/repo`) in Library Owners; otherwise the answer is 403 `library_claim_required`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.ConnectDocs7Site200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -71,7 +71,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Sites.Item.Connect
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.ConnectDocs7Site200Response>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.ConnectDocs7Site200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Changes a site deployed from the CLI to build from a GitHub repository, keeping its id and address. The Docs7 GitHub App must be installed on the repository.
+        /// Changes a site deployed from the CLI to build from a GitHub repository, keeping its id and address. The Docs7 GitHub App must be installed on the repository, and this teamspace must have claimed the repository&apos;s Context7 library (`/owner/repo`) in Library Owners; otherwise the answer is 403 `library_claim_required`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.GoogleDrive
         {
         }
         /// <summary>
-        /// Submit Google Docs, Google Slides files and folders for documentation processing. Folders and Shared Drives are read recursively on every parse and refresh. Requires a connected Google account and a teamspace. Errors: 401 `google_not_connected` (no connection, or Google revoked it), 403 `google_admin_blocked` (a Google Workspace admin blocked the app).
+        /// Submit Google Docs, Google Slides files and folders for documentation processing. Folders and Shared Drives are read recursively on every parse and refresh. Requires a connected Google account and a teamspace. Errors: 401 `google_not_connected` (no connection, or Google revoked it), 403 `google_admin_blocked` (a Google Workspace admin blocked the app). An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse"/></returns>
         /// <param name="body">Give at least one ID in total in `fileIds`, `folderIds` or `driveIds`, and at most 500.</param>
@@ -73,7 +73,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Add.GoogleDrive
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.AddLibraryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submit Google Docs, Google Slides files and folders for documentation processing. Folders and Shared Drives are read recursively on every parse and refresh. Requires a connected Google account and a teamspace. Errors: 401 `google_not_connected` (no connection, or Google revoked it), 403 `google_admin_blocked` (a Google Workspace admin blocked the app).
+        /// Submit Google Docs, Google Slides files and folders for documentation processing. Folders and Shared Drives are read recursively on every parse and refresh. Requires a connected Google account and a teamspace. Errors: 401 `google_not_connected` (no connection, or Google revoked it), 403 `google_admin_blocked` (a Google Workspace admin blocked the app). An API key needs **Write access** (other keys get 403 `write_access_required`), unless it was created before 2026-12-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Give at least one ID in total in `fileIds`, `folderIds` or `driveIds`, and at most 500.</param>
