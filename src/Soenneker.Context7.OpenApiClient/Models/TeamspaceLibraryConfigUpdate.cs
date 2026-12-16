@@ -76,7 +76,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Branch { get => _explicitNullValueBranch; set { _explicitNullValueBranch = value; AdditionalData?.Remove("branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch"); else _explicitNullProperties?.Remove("branch"); } }
         private string _explicitNullValueBranch = default!;
 #endif
-        /// <summary>Let callers who can read the library use the code tools on its source (private repositories). The main version is indexed at each refresh.</summary>
+        /// <summary>Let readers search private source and compare versions. Call tracing requires a JavaScript or TypeScript call index. Context7 indexes tags after parsing and branches after refresh. A main refresh also queues all finalized docs versions with a commit SHA.</summary>
         public bool? CodeTools { get => _explicitNullValueCodeTools; set { _explicitNullValueCodeTools = value; AdditionalData?.Remove("codeTools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("codeTools"); else _explicitNullProperties?.Remove("codeTools"); } }
         private bool? _explicitNullValueCodeTools = default!;
         /// <summary>Where the parser reads settings from: these settings, or the repository&apos;s `context7.json` (claimed repositories).</summary>

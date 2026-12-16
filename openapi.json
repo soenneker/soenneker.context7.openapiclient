@@ -15207,6 +15207,11 @@
               "payg"
             ]
           },
+          "proGiftExpiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Expiration of an active personal Pro API gift. The quota includes the gift allowance and the billing plan stays unchanged."
+          },
           "billsUsage": {
             "type": "boolean",
             "description": "Requests over the quota (or every request, on pay-as-you-go) are billed."
@@ -16658,7 +16663,7 @@
           },
           "codeTools": {
             "type": "boolean",
-            "description": "Let callers who can read the library use the code tools on its source (private repositories). The main version is indexed at each refresh."
+            "description": "Let readers search private source and compare versions. Call tracing requires a JavaScript or TypeScript call index. Context7 indexes tags after parsing and branches after refresh. A main refresh also queues all finalized docs versions with a commit SHA."
           },
           "configSource": {
             "type": "string",
