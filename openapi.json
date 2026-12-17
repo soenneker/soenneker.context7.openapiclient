@@ -117,7 +117,7 @@
           {
             "name": "library",
             "in": "query",
-            "description": "Optional library hints. Repeat for up to four values; each may be a fuzzy product name such as `next.js` or an exact Context7 ID such as `/vercel/next.js`. An exact ID that is not indexed, or has no documentation to serve, is searched by its product name instead. A version-like tag (/vercel/next.js@15) is resolved like the version parameter for that library, including when the ID is searched by its product name.",
+            "description": "Optional library hints. Repeat for up to four distinct values. Known scoped npm packages such as `@tanstack/react-table` resolve to an indexed library ID. For unscoped npm and PyPI packages, the language or question must also identify the ecosystem. Coverage is partial. Other values may be a fuzzy product name such as `next.js` or an exact Context7 ID such as `/vercel/next.js`. An exact ID that is not indexed, or has no documentation to serve, is searched by its product name instead. A version-like tag (/vercel/next.js@15) is resolved like the version parameter for that library, including when the ID is searched by its product name.",
             "required": false,
             "style": "form",
             "explode": true,
@@ -204,6 +204,16 @@
                   "enum": [
                     "partialSearchFailure",
                     "versionUnverified"
+                  ]
+                }
+              },
+              "X-Context7-Search-Hint": {
+                "description": "Present on successful searches with library hints. exact means all hints routed by ID or known package mapping. fuzzy means at least one hint used product discovery, which may return other libraries. Check the returned library IDs before using the results.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "exact",
+                    "fuzzy"
                   ]
                 }
               },
@@ -13919,8 +13929,18 @@
                         "served": {
                           "type": "string",
                           "nullable": true,
-                          "description": "The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor's newest tag; else the newest stable release of the requested line that is newer than the request. The requested version when the source id pins it. Null when current documentation was served instead.",
+                          "description": "The matching or fallback tag, including the default indexed release when no requested line matches. The default release may be older or on a different line. A versioned source reports its own version. Untagged current documentation returns null.",
                           "example": "v15.1.11"
+                        },
+                        "servedFrom": {
+                          "type": "string",
+                          "description": "How Search selected the served documentation. current means untagged documentation (served is null), latest means the default indexed release, tag means a matching or fallback release, and source means the source identifies its own version.",
+                          "enum": [
+                            "current",
+                            "latest",
+                            "tag",
+                            "source"
+                          ]
                         },
                         "status": {
                           "type": "string",

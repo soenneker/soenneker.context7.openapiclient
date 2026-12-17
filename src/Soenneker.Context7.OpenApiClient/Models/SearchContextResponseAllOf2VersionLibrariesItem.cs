@@ -23,6 +23,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
             else if (parseNode.GetChildNode("requested") is { } nullNodeRequested && nullNodeRequested.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Requested = null;
             if (parseNode.GetChildNode("served") is null) { _explicitNullValueServed = default!; _explicitNullProperties?.Remove("served"); }
             else if (parseNode.GetChildNode("served") is { } nullNodeServed && nullNodeServed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Served = null;
+            if (parseNode.GetChildNode("servedFrom") is null) { _explicitNullValueServedFrom = default!; _explicitNullProperties?.Remove("servedFrom"); }
+            else if (parseNode.GetChildNode("servedFrom") is { } nullNodeServedFrom && nullNodeServedFrom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ServedFrom = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
         }
@@ -49,7 +51,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Requested { get => _explicitNullValueRequested; set { _explicitNullValueRequested = value; AdditionalData?.Remove("requested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requested"); else _explicitNullProperties?.Remove("requested"); } }
         private string _explicitNullValueRequested = default!;
 #endif
-        /// <summary>The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor&apos;s newest tag; else the newest stable release of the requested line that is newer than the request. The requested version when the source id pins it. Null when current documentation was served instead.</summary>
+        /// <summary>The matching or fallback tag, including the default indexed release when no requested line matches. The default release may be older or on a different line. A versioned source reports its own version. Untagged current documentation returns null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Served { get => _explicitNullValueServed; set { _explicitNullValueServed = value; AdditionalData?.Remove("served"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("served"); else _explicitNullProperties?.Remove("served"); } }
@@ -59,6 +61,9 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Served { get => _explicitNullValueServed; set { _explicitNullValueServed = value; AdditionalData?.Remove("served"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("served"); else _explicitNullProperties?.Remove("served"); } }
         private string _explicitNullValueServed = default!;
 #endif
+        /// <summary>How Search selected the served documentation. current means untagged documentation (served is null), latest means the default indexed release, tag means a matching or fallback release, and source means the source identifies its own version.</summary>
+        public global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItemServedFrom? ServedFrom { get => _explicitNullValueServedFrom; set { _explicitNullValueServedFrom = value; AdditionalData?.Remove("servedFrom"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("servedFrom"); else _explicitNullProperties?.Remove("servedFrom"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItemServedFrom? _explicitNullValueServedFrom = default!;
         /// <summary>The status property</summary>
         public global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItemStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItemStatus? _explicitNullValueStatus = default!;
@@ -85,11 +90,12 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "libraryId", n => { LibraryId = n.GetStringValue(); } },
                 { "requested", n => { Requested = n.GetStringValue(); } },
                 { "served", n => { Served = n.GetStringValue(); } },
+                { "servedFrom", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItemServedFrom>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueServedFrom = default; _explicitNullProperties?.Remove("servedFrom"); AdditionalData["servedFrom"] = unknown; } else { ServedFrom = parsed; AdditionalData.Remove("servedFrom"); } } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItemStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
         }
@@ -103,6 +109,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteStringValue("libraryId", LibraryId);
             writer.WriteStringValue("requested", Requested);
             writer.WriteStringValue("served", Served);
+            writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItemServedFrom>("servedFrom", ServedFrom);
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItemStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
