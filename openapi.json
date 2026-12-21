@@ -5904,7 +5904,7 @@
           "Docs7 Sites"
         ],
         "summary": "Add a Docs7 site",
-        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller's own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 `github_access_missing`. `hosting` chooses whether Docs7 publishes the docs (`\"on\"`, first build starts) or the site is added for the agents only (`\"off\"`); without it, a `docsPath` with `docs.json` or `mint.json` is published and any other is added for the agents only. Developers can set only `repoUrl`, `branch`, `docsPath`, `context7Index` and `hosting`. The repository's Context7 library (`/owner/repo`) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 `library_claim_required`. A teamspace can have 3 Docs7 sites, from public repositories; write to context7@upstash.com for more.",
+        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller's own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 `github_access_missing`. `hosting` chooses whether Docs7 publishes the docs (`\"on\"`, first build starts) or the site is added for the agents only (`\"off\"`); without it, a `docsPath` with `docs.json` or `mint.json` is published and any other is added for the agents only. Developers can set only `repoUrl`, `branch`, `docsPath`, `context7Index` and `hosting`. The repository's Context7 library (`/owner/repo`) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 `library_claim_required`. Docs7 Free supports public repositories. Write to context7@upstash.com to request a higher site limit.",
         "operationId": "createDocsSite",
         "parameters": [
           {
@@ -5961,7 +5961,21 @@
                 },
                 "example": {
                   "error": "docs7_pro_required",
-                  "message": "This teamspace has reached the limit of 3 Docs7 sites. Write to context7@upstash.com to add more."
+                  "message": "This teamspace has reached its Docs7 site limit. Write to context7@upstash.com to add more."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This account added 5 Docs7 sites today, the most one account can add in a day (`docs7_daily_site_limit`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Docs7Error"
+                },
+                "example": {
+                  "error": "docs7_daily_site_limit",
+                  "message": "This account has added 5 Docs7 sites today, the most one account can add in a day. Try again tomorrow."
                 }
               }
             }

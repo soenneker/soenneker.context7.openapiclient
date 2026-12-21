@@ -80,7 +80,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Sites
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.Docs7SiteList>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.Docs7SiteList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller&apos;s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 `github_access_missing`. `hosting` chooses whether Docs7 publishes the docs (`&quot;on&quot;`, first build starts) or the site is added for the agents only (`&quot;off&quot;`); without it, a `docsPath` with `docs.json` or `mint.json` is published and any other is added for the agents only. Developers can set only `repoUrl`, `branch`, `docsPath`, `context7Index` and `hosting`. The repository&apos;s Context7 library (`/owner/repo`) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 `library_claim_required`. A teamspace can have 3 Docs7 sites, from public repositories; write to context7@upstash.com for more.
+        /// Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller&apos;s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 `github_access_missing`. `hosting` chooses whether Docs7 publishes the docs (`&quot;on&quot;`, first build starts) or the site is added for the agents only (`&quot;off&quot;`); without it, a `docsPath` with `docs.json` or `mint.json` is published and any other is added for the agents only. Developers can set only `repoUrl`, `branch`, `docsPath`, `context7Index` and `hosting`. The repository&apos;s Context7 library (`/owner/repo`) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 `library_claim_required`. Docs7 Free supports public repositories. Write to context7@upstash.com to request a higher site limit.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.CreateDocsSite201Response"/></returns>
         /// <param name="body">The request body</param>
@@ -91,6 +91,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Sites
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Docs7Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Docs7Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Docs7Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Docs7Error">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Docs7Error">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Docs7Error">When receiving a 502 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -111,6 +112,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Sites
                 { "403", global::Soenneker.Context7.OpenApiClient.Models.Docs7Error.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Context7.OpenApiClient.Models.Docs7Error.CreateFromDiscriminatorValue },
                 { "409", global::Soenneker.Context7.OpenApiClient.Models.Docs7Error.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Context7.OpenApiClient.Models.Docs7Error.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Context7.OpenApiClient.Models.Docs7Error.CreateFromDiscriminatorValue },
                 { "502", global::Soenneker.Context7.OpenApiClient.Models.Docs7Error.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -138,7 +140,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Sites
             return requestInfo;
         }
         /// <summary>
-        /// Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller&apos;s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 `github_access_missing`. `hosting` chooses whether Docs7 publishes the docs (`&quot;on&quot;`, first build starts) or the site is added for the agents only (`&quot;off&quot;`); without it, a `docsPath` with `docs.json` or `mint.json` is published and any other is added for the agents only. Developers can set only `repoUrl`, `branch`, `docsPath`, `context7Index` and `hosting`. The repository&apos;s Context7 library (`/owner/repo`) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 `library_claim_required`. A teamspace can have 3 Docs7 sites, from public repositories; write to context7@upstash.com for more.
+        /// Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller&apos;s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 `github_access_missing`. `hosting` chooses whether Docs7 publishes the docs (`&quot;on&quot;`, first build starts) or the site is added for the agents only (`&quot;off&quot;`); without it, a `docsPath` with `docs.json` or `mint.json` is published and any other is added for the agents only. Developers can set only `repoUrl`, `branch`, `docsPath`, `context7Index` and `hosting`. The repository&apos;s Context7 library (`/owner/repo`) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 `library_claim_required`. Docs7 Free supports public repositories. Write to context7@upstash.com to request a higher site limit.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

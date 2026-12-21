@@ -5228,7 +5228,7 @@
           "Docs7 Sites"
         ],
         "summary": "Add a Docs7 site",
-        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller\u0027s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 \u0060github_access_missing\u0060. \u0060hosting\u0060 chooses whether Docs7 publishes the docs (\u0060\u0022on\u0022\u0060, first build starts) or the site is added for the agents only (\u0060\u0022off\u0022\u0060); without it, a \u0060docsPath\u0060 with \u0060docs.json\u0060 or \u0060mint.json\u0060 is published and any other is added for the agents only. Developers can set only \u0060repoUrl\u0060, \u0060branch\u0060, \u0060docsPath\u0060, \u0060context7Index\u0060 and \u0060hosting\u0060. The repository\u0027s Context7 library (\u0060/owner/repo\u0060) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 \u0060library_claim_required\u0060. A teamspace can have 3 Docs7 sites, from public repositories; write to context7@upstash.com for more.",
+        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller\u0027s own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 \u0060github_access_missing\u0060. \u0060hosting\u0060 chooses whether Docs7 publishes the docs (\u0060\u0022on\u0022\u0060, first build starts) or the site is added for the agents only (\u0060\u0022off\u0022\u0060); without it, a \u0060docsPath\u0060 with \u0060docs.json\u0060 or \u0060mint.json\u0060 is published and any other is added for the agents only. Developers can set only \u0060repoUrl\u0060, \u0060branch\u0060, \u0060docsPath\u0060, \u0060context7Index\u0060 and \u0060hosting\u0060. The repository\u0027s Context7 library (\u0060/owner/repo\u0060) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 \u0060library_claim_required\u0060. Docs7 Free supports public repositories. Write to context7@upstash.com to request a higher site limit.",
         "operationId": "CreateDocsSite",
         "parameters": [
           {
@@ -5290,7 +5290,21 @@
                 },
                 "example": {
                   "error": "docs7_pro_required",
-                  "message": "This teamspace has reached the limit of 3 Docs7 sites. Write to context7@upstash.com to add more."
+                  "message": "This teamspace has reached its Docs7 site limit. Write to context7@upstash.com to add more."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "This account added 5 Docs7 sites today, the most one account can add in a day (\u0060docs7_daily_site_limit\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Docs7Error"
+                },
+                "example": {
+                  "error": "docs7_daily_site_limit",
+                  "message": "This account has added 5 Docs7 sites today, the most one account can add in a day. Try again tomorrow."
                 }
               }
             }
