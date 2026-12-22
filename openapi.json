@@ -6240,7 +6240,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Invalid body or settings (`invalid_payload`, `invalid_custom_domain`, `docs_path_missing`, `docs_config_missing`, `invalid_code_repository`, `github_access_required`). `agent_retired` when the request turns on Build Fix, PR Review, Code Watch or Example Check, which are retired at the Library Owners launch; turning them off still works.",
+            "description": "Invalid body or settings (`invalid_payload`, `invalid_custom_domain`, `docs_path_missing`, `docs_config_missing`, `invalid_code_repository`, `github_access_required`). `agent_retired` when enabling or changing a recurring Context7 Agent, Build Fix, PR Review, Code Watch or Example Check schedule. Existing automations can be turned off.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12231,6 +12231,75 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v2/teamspaces/{teamspaceId}/libraries/{owner}/{repo}/insights": {
+      "parameters": [
+        {
+          "name": "teamspaceId",
+          "in": "path",
+          "required": true,
+          "description": "Teamspace id (uuid).",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "description": "First segment of the library id `/owner/repo` (for example `vercel` in `/vercel/next.js`, `websites` in `/websites/docs_example_com`). Case-insensitive.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "description": "Second segment of the library id `/owner/repo`. Case-insensitive.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Teamspace Libraries"
+        ],
+        "summary": "Get library insights",
+        "description": "The library's Insights, as its Library Owners tab shows them: agent feedback (count and average score, scores, agents, issue types, and the doc gaps agents point to, in Context7's words) and how agents use the library (libraries used together, products named in the same request, topics they look up). Aggregates only: never a user's query, an agent's comment, a client address or a user. Only the teamspace that owns the library can read them. Each list and figure carries a `status` for the owning teamspace's plan; today every plan sees everything. A plan that sees no part gets 403 `plan_required`.",
+        "operationId": "getTeamspaceLibraryInsights",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The insights",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamspaceLibraryInsights"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
           }
         }
       }
@@ -19881,6 +19950,544 @@
           "timestamp": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "LibraryInsightsListMeta": {
+        "type": "object",
+        "description": "What a plan sees of one list. Today every plan sees every row; the statuses are there so a list can move to a paid plan without an API change.",
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "locked",
+              "pending"
+            ],
+            "description": "`ok`: every row. `partial`: the first rows; `hiddenRows` counts all remaining rows, and `requiredPlan` shows at least one more. `locked`: no row on this plan. `pending`: not computed yet."
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "type": "string",
+            "enum": [
+              "free",
+              "pro",
+              "enterprise"
+            ],
+            "nullable": true,
+            "description": "The first plan that sees more of the list; null when nothing is hidden."
+          }
+        }
+      },
+      "LibraryInsightsScoreRow": {
+        "type": "object",
+        "required": [
+          "score",
+          "count"
+        ],
+        "properties": {
+          "score": {
+            "type": "integer",
+            "description": "0 to 5."
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      },
+      "LibraryInsightsAgentRow": {
+        "type": "object",
+        "required": [
+          "name",
+          "responses",
+          "average"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The agent's display name."
+          },
+          "responses": {
+            "type": "integer"
+          },
+          "average": {
+            "type": "number",
+            "description": "Average score, 0 to 5."
+          }
+        }
+      },
+      "LibraryInsightsIssueRow": {
+        "type": "object",
+        "required": [
+          "issue",
+          "count"
+        ],
+        "properties": {
+          "issue": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "outdated",
+              "incorrect",
+              "irrelevant",
+              "other"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      },
+      "LibraryInsightsGapRow": {
+        "type": "object",
+        "required": [
+          "title",
+          "count"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The gap in Context7's words, never an agent's comment."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Agents that pointed to it."
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "outdated",
+              "incorrect",
+              "irrelevant",
+              "other"
+            ]
+          }
+        }
+      },
+      "LibraryInsightsRelatedRow": {
+        "type": "object",
+        "required": [
+          "name",
+          "clients",
+          "share",
+          "lift"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The other library's title."
+          },
+          "clients": {
+            "type": "integer",
+            "description": "Clients of this library that also asked about it."
+          },
+          "share": {
+            "type": "number",
+            "description": "`clients` as a part (0 to 1) of all clients of this library."
+          },
+          "lift": {
+            "type": "number",
+            "description": "How many times more often than the average Context7 client."
+          }
+        }
+      },
+      "LibraryInsightsNamedRow": {
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "clients",
+          "share"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "description": "Short name."
+          },
+          "clients": {
+            "type": "integer",
+            "description": "Counted in a sample of recent clients."
+          },
+          "share": {
+            "type": "number",
+            "description": "Part (0 to 1) of the sampled clients that named it."
+          }
+        }
+      },
+      "LibraryInsightsTopicRow": {
+        "type": "object",
+        "required": [
+          "name",
+          "clients",
+          "share"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "clients": {
+            "type": "integer",
+            "description": "Counted in a sample of recent clients."
+          },
+          "share": {
+            "type": "number",
+            "description": "Part (0 to 1) of the sampled clients that asked about the topic."
+          }
+        }
+      },
+      "TeamspaceLibraryInsights": {
+        "type": "object",
+        "required": [
+          "library",
+          "plan",
+          "feedback",
+          "usage"
+        ],
+        "properties": {
+          "library": {
+            "type": "string",
+            "example": "/vercel/next.js"
+          },
+          "plan": {
+            "type": "string",
+            "enum": [
+              "free",
+              "pro",
+              "enterprise"
+            ],
+            "description": "The plan of the owning teamspace, which the parts below are cut to."
+          },
+          "feedback": {
+            "type": "object",
+            "description": "What agents report through the MCP server's docs feedback tool.",
+            "required": [
+              "days",
+              "summary",
+              "scores",
+              "agents",
+              "issues",
+              "gaps"
+            ],
+            "properties": {
+              "days": {
+                "type": "integer",
+                "description": "The UTC days `summary` covers."
+              },
+              "summary": {
+                "type": "object",
+                "description": "Feedback count and average score over `days`, and how many recent responses the breakdowns count.",
+                "required": [
+                  "status",
+                  "value",
+                  "requiredPlan"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "locked",
+                      "pending"
+                    ],
+                    "description": "`ok`: shown. `locked`: this plan does not see it. `pending`: not computed yet."
+                  },
+                  "value": {
+                    "type": "object",
+                    "nullable": true,
+                    "required": [
+                      "count",
+                      "averageScore",
+                      "storedResponses"
+                    ],
+                    "properties": {
+                      "count": {
+                        "type": "integer"
+                      },
+                      "averageScore": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "storedResponses": {
+                        "type": "integer",
+                        "description": "Responses still in the recent list that `scores`, `agents` and `issues` count. It holds about a day of all feedback, so the breakdowns cover only these, not the whole `days` window, and this can be 0 while `count` is not."
+                      }
+                    }
+                  },
+                  "requiredPlan": {
+                    "type": "string",
+                    "enum": [
+                      "free",
+                      "pro",
+                      "enterprise"
+                    ],
+                    "nullable": true,
+                    "description": "The first plan that sees the figure; null unless `locked`."
+                  }
+                }
+              },
+              "scores": {
+                "description": "Responses per score among the `summary.value.storedResponses` recent ones, highest score first.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LibraryInsightsListMeta"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ],
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LibraryInsightsScoreRow"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "agents": {
+                "description": "Responses and average score per agent among the recent ones, most responses first.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LibraryInsightsListMeta"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ],
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LibraryInsightsAgentRow"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "issues": {
+                "description": "Reports per issue type among the recent ones, most first.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LibraryInsightsListMeta"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ],
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LibraryInsightsIssueRow"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "gaps": {
+                "description": "Gaps in the docs that agents point to, summarized daily from their feedback.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LibraryInsightsListMeta"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ],
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LibraryInsightsGapRow"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "usage": {
+            "type": "object",
+            "description": "How agents use the library, from a week of MCP requests, refreshed weekly for libraries with at least 20 clients a week.",
+            "required": [
+              "computedAt",
+              "windowDays",
+              "summary",
+              "mostShared",
+              "mostSpecific",
+              "named",
+              "topics"
+            ],
+            "properties": {
+              "computedAt": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "When the parts below were computed; null until they have been."
+              },
+              "windowDays": {
+                "type": "integer",
+                "nullable": true
+              },
+              "summary": {
+                "type": "object",
+                "description": "Clients over the window.",
+                "required": [
+                  "status",
+                  "value",
+                  "requiredPlan"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "locked",
+                      "pending"
+                    ],
+                    "description": "`ok`: shown. `locked`: this plan does not see it. `pending`: not computed yet."
+                  },
+                  "value": {
+                    "type": "object",
+                    "nullable": true,
+                    "required": [
+                      "clients",
+                      "alsoAskedShare"
+                    ],
+                    "properties": {
+                      "clients": {
+                        "type": "integer",
+                        "description": "Distinct clients of the library."
+                      },
+                      "alsoAskedShare": {
+                        "type": "number",
+                        "description": "Part (0 to 1) of them that also asked about another library."
+                      }
+                    }
+                  },
+                  "requiredPlan": {
+                    "type": "string",
+                    "enum": [
+                      "free",
+                      "pro",
+                      "enterprise"
+                    ],
+                    "nullable": true,
+                    "description": "The first plan that sees the figure; null unless `locked`."
+                  }
+                }
+              },
+              "mostShared": {
+                "description": "Libraries the same clients asked about most.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LibraryInsightsListMeta"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ],
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LibraryInsightsRelatedRow"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "mostSpecific": {
+                "description": "Libraries the same clients ask about far more often than the average client.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LibraryInsightsListMeta"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ],
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LibraryInsightsRelatedRow"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "named": {
+                "description": "Products and platforms agents name in the same request.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LibraryInsightsListMeta"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ],
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LibraryInsightsNamedRow"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "topics": {
+                "description": "The parts of the library agents look up.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LibraryInsightsListMeta"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ],
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LibraryInsightsTopicRow"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
           }
         }
       },

@@ -5551,7 +5551,7 @@
         },
         "responses": {
           "400": {
-            "description": "Invalid body or settings (\u0060invalid_payload\u0060, \u0060invalid_custom_domain\u0060, \u0060docs_path_missing\u0060, \u0060docs_config_missing\u0060, \u0060invalid_code_repository\u0060, \u0060github_access_required\u0060). \u0060agent_retired\u0060 when the request turns on Build Fix, PR Review, Code Watch or Example Check, which are retired at the Library Owners launch; turning them off still works.",
+            "description": "Invalid body or settings (\u0060invalid_payload\u0060, \u0060invalid_custom_domain\u0060, \u0060docs_path_missing\u0060, \u0060docs_config_missing\u0060, \u0060invalid_code_repository\u0060, \u0060github_access_required\u0060). \u0060agent_retired\u0060 when enabling or changing a recurring Context7 Agent, Build Fix, PR Review, Code Watch or Example Check schedule. Existing automations can be turned off.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11051,6 +11051,75 @@
         }
       ]
     },
+    "/v2/teamspaces/{teamspaceId}/libraries/{owner}/{repo}/insights": {
+      "get": {
+        "tags": [
+          "Teamspace Libraries"
+        ],
+        "summary": "Get library insights",
+        "description": "The library\u0027s Insights, as its Library Owners tab shows them: agent feedback (count and average score, scores, agents, issue types, and the doc gaps agents point to, in Context7\u0027s words) and how agents use the library (libraries used together, products named in the same request, topics they look up). Aggregates only: never a user\u0027s query, an agent\u0027s comment, a client address or a user. Only the teamspace that owns the library can read them. Each list and figure carries a \u0060status\u0060 for the owning teamspace\u0027s plan; today every plan sees everything. A plan that sees no part gets 403 \u0060plan_required\u0060.",
+        "operationId": "GetTeamspaceLibraryInsights",
+        "responses": {
+          "200": {
+            "description": "The insights",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamspaceLibraryInsights"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "teamspaceId",
+          "in": "path",
+          "description": "Teamspace id (uuid).",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "owner",
+          "in": "path",
+          "description": "First segment of the library id \u0060/owner/repo\u0060 (for example \u0060vercel\u0060 in \u0060/vercel/next.js\u0060, \u0060websites\u0060 in \u0060/websites/docs_example_com\u0060). Case-insensitive.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "description": "Second segment of the library id \u0060/owner/repo\u0060. Case-insensitive.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
     "/v2/teamspaces/{teamspaceId}/libraries/{owner}/{repo}/visibility": {
       "post": {
         "tags": [
@@ -16111,6 +16180,176 @@
           }
         }
       },
+      "LibraryInsightsScoreRow": {
+        "required": [
+          "score",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "integer",
+            "description": "0 to 5."
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      },
+      "LibraryInsightsAgentRow": {
+        "required": [
+          "name",
+          "responses",
+          "average"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The agent\u0027s display name."
+          },
+          "responses": {
+            "type": "integer"
+          },
+          "average": {
+            "type": "number",
+            "description": "Average score, 0 to 5."
+          }
+        }
+      },
+      "LibraryInsightsIssueRow": {
+        "required": [
+          "issue",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "issue": {
+            "$ref": "#/components/schemas/LibraryInsightsIssueRowIssue"
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      },
+      "LibraryInsightsGapRow": {
+        "required": [
+          "title",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The gap in Context7\u0027s words, never an agent\u0027s comment."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Agents that pointed to it."
+          },
+          "issue": {
+            "$ref": "#/components/schemas/LibraryInsightsGapRowIssue"
+          }
+        }
+      },
+      "LibraryInsightsRelatedRow": {
+        "required": [
+          "name",
+          "clients",
+          "share",
+          "lift"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The other library\u0027s title."
+          },
+          "clients": {
+            "type": "integer",
+            "description": "Clients of this library that also asked about it."
+          },
+          "share": {
+            "type": "number",
+            "description": "\u0060clients\u0060 as a part (0 to 1) of all clients of this library."
+          },
+          "lift": {
+            "type": "number",
+            "description": "How many times more often than the average Context7 client."
+          }
+        }
+      },
+      "LibraryInsightsNamedRow": {
+        "required": [
+          "name",
+          "label",
+          "clients",
+          "share"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "description": "Short name."
+          },
+          "clients": {
+            "type": "integer",
+            "description": "Counted in a sample of recent clients."
+          },
+          "share": {
+            "type": "number",
+            "description": "Part (0 to 1) of the sampled clients that named it."
+          }
+        }
+      },
+      "LibraryInsightsTopicRow": {
+        "required": [
+          "name",
+          "clients",
+          "share"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "clients": {
+            "type": "integer",
+            "description": "Counted in a sample of recent clients."
+          },
+          "share": {
+            "type": "number",
+            "description": "Part (0 to 1) of the sampled clients that asked about the topic."
+          }
+        }
+      },
+      "TeamspaceLibraryInsights": {
+        "required": [
+          "library",
+          "plan",
+          "feedback",
+          "usage"
+        ],
+        "type": "object",
+        "properties": {
+          "library": {
+            "type": "string",
+            "example": "/vercel/next.js"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsPlan"
+          },
+          "feedback": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedback"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsage"
+          }
+        }
+      },
       "TeamspaceLibraryBenchmarkStats": {
         "required": [
           "count"
@@ -16326,6 +16565,230 @@
           }
         },
         "description": "Settings of the PR Review Agent. Retired at the Library Owners launch, after which only \u0060enabled: false\u0060 is accepted."
+      },
+      "TeamspaceLibraryInsightsFeedbackScores": {
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryInsightsScoreRow"
+            }
+          }
+        },
+        "description": "Responses per score among the \u0060summary.value.storedResponses\u0060 recent ones, highest score first."
+      },
+      "TeamspaceLibraryInsightsFeedbackAgents": {
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryInsightsAgentRow"
+            }
+          }
+        },
+        "description": "Responses and average score per agent among the recent ones, most responses first."
+      },
+      "TeamspaceLibraryInsightsFeedbackIssues": {
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryInsightsIssueRow"
+            }
+          }
+        },
+        "description": "Reports per issue type among the recent ones, most first."
+      },
+      "TeamspaceLibraryInsightsFeedbackGaps": {
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryInsightsGapRow"
+            }
+          }
+        },
+        "description": "Gaps in the docs that agents point to, summarized daily from their feedback."
+      },
+      "TeamspaceLibraryInsightsUsageMostShared": {
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryInsightsRelatedRow"
+            }
+          }
+        },
+        "description": "Libraries the same clients asked about most."
+      },
+      "TeamspaceLibraryInsightsUsageMostSpecific": {
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryInsightsRelatedRow"
+            }
+          }
+        },
+        "description": "Libraries the same clients ask about far more often than the average client."
+      },
+      "TeamspaceLibraryInsightsUsageNamed": {
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryInsightsNamedRow"
+            }
+          }
+        },
+        "description": "Products and platforms agents name in the same request."
+      },
+      "TeamspaceLibraryInsightsUsageTopics": {
+        "required": [
+          "status",
+          "hiddenRows",
+          "requiredPlan",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+          },
+          "hiddenRows": {
+            "type": "integer",
+            "description": "Rows this plan does not see."
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryInsightsTopicRow"
+            }
+          }
+        },
+        "description": "The parts of the library agents look up."
       },
       "TeamspaceLibraryDetailAllOf2Task": {
         "required": [
@@ -17799,6 +18262,79 @@
           }
         }
       },
+      "TeamspaceLibraryInsightsFeedback": {
+        "required": [
+          "days",
+          "summary",
+          "scores",
+          "agents",
+          "issues",
+          "gaps"
+        ],
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "description": "The UTC days \u0060summary\u0060 covers."
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedbackSummary"
+          },
+          "scores": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedbackScores"
+          },
+          "agents": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedbackAgents"
+          },
+          "issues": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedbackIssues"
+          },
+          "gaps": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedbackGaps"
+          }
+        },
+        "description": "What agents report through the MCP server\u0027s docs feedback tool."
+      },
+      "TeamspaceLibraryInsightsUsage": {
+        "required": [
+          "computedAt",
+          "windowDays",
+          "summary",
+          "mostShared",
+          "mostSpecific",
+          "named",
+          "topics"
+        ],
+        "type": "object",
+        "properties": {
+          "computedAt": {
+            "type": "string",
+            "description": "When the parts below were computed; null until they have been.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "windowDays": {
+            "type": "integer",
+            "nullable": true
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsageSummary"
+          },
+          "mostShared": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsageMostShared"
+          },
+          "mostSpecific": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsageMostSpecific"
+          },
+          "named": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsageNamed"
+          },
+          "topics": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsageTopics"
+          }
+        },
+        "description": "How agents use the library, from a week of MCP requests, refreshed weekly for libraries with at least 20 clients a week."
+      },
       "TeamspaceLibraryBenchmarkSubscores": {
         "type": "object",
         "properties": {
@@ -18112,6 +18648,46 @@
           }
         }
       },
+      "TeamspaceLibraryInsightsFeedbackSummary": {
+        "required": [
+          "status",
+          "value",
+          "requiredPlan"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedbackSummaryStatus"
+          },
+          "value": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedbackSummaryValue"
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsFeedbackSummaryRequiredPlan"
+          }
+        },
+        "description": "Feedback count and average score over \u0060days\u0060, and how many recent responses the breakdowns count."
+      },
+      "TeamspaceLibraryInsightsUsageSummary": {
+        "required": [
+          "status",
+          "value",
+          "requiredPlan"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsageSummaryStatus"
+          },
+          "value": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsageSummaryValue"
+          },
+          "requiredPlan": {
+            "$ref": "#/components/schemas/TeamspaceLibraryInsightsUsageSummaryRequiredPlan"
+          }
+        },
+        "description": "Clients over the window."
+      },
       "SearchContextResponseAllOf2RulesLibrariesItem": {
         "required": [
           "libraryId",
@@ -18285,6 +18861,46 @@
             "nullable": true
           }
         }
+      },
+      "TeamspaceLibraryInsightsFeedbackSummaryValue": {
+        "required": [
+          "count",
+          "averageScore",
+          "storedResponses"
+        ],
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "averageScore": {
+            "type": "number",
+            "nullable": true
+          },
+          "storedResponses": {
+            "type": "integer",
+            "description": "Responses still in the recent list that \u0060scores\u0060, \u0060agents\u0060 and \u0060issues\u0060 count. It holds about a day of all feedback, so the breakdowns cover only these, not the whole \u0060days\u0060 window, and this can be 0 while \u0060count\u0060 is not."
+          }
+        },
+        "nullable": true
+      },
+      "TeamspaceLibraryInsightsUsageSummaryValue": {
+        "required": [
+          "clients",
+          "alsoAskedShare"
+        ],
+        "type": "object",
+        "properties": {
+          "clients": {
+            "type": "integer",
+            "description": "Distinct clients of the library."
+          },
+          "alsoAskedShare": {
+            "type": "number",
+            "description": "Part (0 to 1) of them that also asked about another library."
+          }
+        },
+        "nullable": true
       },
       "FetchPage200Response": {
         "oneOf": [
@@ -22073,6 +22689,165 @@
         ],
         "type": "integer"
       },
+      "LibraryInsightsListMetaStatus": {
+        "enum": [
+          "ok",
+          "partial",
+          "locked",
+          "pending"
+        ],
+        "type": "string",
+        "description": "\u0060ok\u0060: every row. \u0060partial\u0060: the first rows; \u0060hiddenRows\u0060 counts all remaining rows, and \u0060requiredPlan\u0060 shows at least one more. \u0060locked\u0060: no row on this plan. \u0060pending\u0060: not computed yet.",
+        "x-ms-enum": {
+          "name": "LibraryInsightsListMetaStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "partial",
+              "name": "Partial"
+            },
+            {
+              "value": "locked",
+              "name": "Locked"
+            },
+            {
+              "value": "pending",
+              "name": "Pending"
+            }
+          ]
+        }
+      },
+      "LibraryInsightsListMetaRequiredPlan": {
+        "enum": [
+          "free",
+          "pro",
+          "enterprise"
+        ],
+        "type": "string",
+        "description": "The first plan that sees more of the list; null when nothing is hidden.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "LibraryInsightsListMetaRequiredPlan",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "free",
+              "name": "Free"
+            },
+            {
+              "value": "pro",
+              "name": "Pro"
+            },
+            {
+              "value": "enterprise",
+              "name": "Enterprise"
+            }
+          ]
+        }
+      },
+      "LibraryInsightsIssueRowIssue": {
+        "enum": [
+          "missing",
+          "outdated",
+          "incorrect",
+          "irrelevant",
+          "other"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LibraryInsightsIssueRowIssue",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "missing",
+              "name": "Missing"
+            },
+            {
+              "value": "outdated",
+              "name": "Outdated"
+            },
+            {
+              "value": "incorrect",
+              "name": "Incorrect"
+            },
+            {
+              "value": "irrelevant",
+              "name": "Irrelevant"
+            },
+            {
+              "value": "other",
+              "name": "Other"
+            }
+          ]
+        }
+      },
+      "LibraryInsightsGapRowIssue": {
+        "enum": [
+          "missing",
+          "outdated",
+          "incorrect",
+          "irrelevant",
+          "other"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LibraryInsightsGapRowIssue",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "missing",
+              "name": "Missing"
+            },
+            {
+              "value": "outdated",
+              "name": "Outdated"
+            },
+            {
+              "value": "incorrect",
+              "name": "Incorrect"
+            },
+            {
+              "value": "irrelevant",
+              "name": "Irrelevant"
+            },
+            {
+              "value": "other",
+              "name": "Other"
+            }
+          ]
+        }
+      },
+      "TeamspaceLibraryInsightsPlan": {
+        "enum": [
+          "free",
+          "pro",
+          "enterprise"
+        ],
+        "type": "string",
+        "description": "The plan of the owning teamspace, which the parts below are cut to.",
+        "x-ms-enum": {
+          "name": "TeamspaceLibraryInsightsPlan",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "free",
+              "name": "Free"
+            },
+            {
+              "value": "pro",
+              "name": "Pro"
+            },
+            {
+              "value": "enterprise",
+              "name": "Enterprise"
+            }
+          ]
+        }
+      },
       "ProductionKind": {
         "enum": [
           "production"
@@ -23115,6 +23890,116 @@
             {
               "value": "lte",
               "name": "Lte"
+            }
+          ]
+        }
+      },
+      "TeamspaceLibraryInsightsFeedbackSummaryStatus": {
+        "enum": [
+          "ok",
+          "locked",
+          "pending"
+        ],
+        "type": "string",
+        "description": "\u0060ok\u0060: shown. \u0060locked\u0060: this plan does not see it. \u0060pending\u0060: not computed yet.",
+        "x-ms-enum": {
+          "name": "TeamspaceLibraryInsightsFeedbackSummaryStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "locked",
+              "name": "Locked"
+            },
+            {
+              "value": "pending",
+              "name": "Pending"
+            }
+          ]
+        }
+      },
+      "TeamspaceLibraryInsightsFeedbackSummaryRequiredPlan": {
+        "enum": [
+          "free",
+          "pro",
+          "enterprise"
+        ],
+        "type": "string",
+        "description": "The first plan that sees the figure; null unless \u0060locked\u0060.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "TeamspaceLibraryInsightsFeedbackSummaryRequiredPlan",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "free",
+              "name": "Free"
+            },
+            {
+              "value": "pro",
+              "name": "Pro"
+            },
+            {
+              "value": "enterprise",
+              "name": "Enterprise"
+            }
+          ]
+        }
+      },
+      "TeamspaceLibraryInsightsUsageSummaryStatus": {
+        "enum": [
+          "ok",
+          "locked",
+          "pending"
+        ],
+        "type": "string",
+        "description": "\u0060ok\u0060: shown. \u0060locked\u0060: this plan does not see it. \u0060pending\u0060: not computed yet.",
+        "x-ms-enum": {
+          "name": "TeamspaceLibraryInsightsUsageSummaryStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "locked",
+              "name": "Locked"
+            },
+            {
+              "value": "pending",
+              "name": "Pending"
+            }
+          ]
+        }
+      },
+      "TeamspaceLibraryInsightsUsageSummaryRequiredPlan": {
+        "enum": [
+          "free",
+          "pro",
+          "enterprise"
+        ],
+        "type": "string",
+        "description": "The first plan that sees the figure; null unless \u0060locked\u0060.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "TeamspaceLibraryInsightsUsageSummaryRequiredPlan",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "free",
+              "name": "Free"
+            },
+            {
+              "value": "pro",
+              "name": "Pro"
+            },
+            {
+              "value": "enterprise",
+              "name": "Enterprise"
             }
           ]
         }
@@ -25237,6 +26122,27 @@
       },
       "description": "Google Docs, Google Slides files and folders, added as a private source. Needs the owner or admin role and a Google account connected in the dashboard. Give at least one ID in total in \u0060fileIds\u0060, \u0060folderIds\u0060 or \u0060driveIds\u0060, and at most 500."
     },
+    "LibraryInsightsListMeta": {
+      "required": [
+        "status",
+        "hiddenRows",
+        "requiredPlan"
+      ],
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/components/schemas/LibraryInsightsListMetaStatus"
+        },
+        "hiddenRows": {
+          "type": "integer",
+          "description": "Rows this plan does not see."
+        },
+        "requiredPlan": {
+          "$ref": "#/components/schemas/LibraryInsightsListMetaRequiredPlan"
+        }
+      },
+      "description": "What a plan sees of one list. Today every plan sees every row; the statuses are there so a list can move to a paid plan without an API change."
+    },
     "ContextCodeSnippetAllOf2": {
       "required": [
         "rank"
@@ -25523,6 +26429,118 @@
           "type": "string",
           "description": "Returned on create only.",
           "format": "uuid"
+        }
+      }
+    },
+    "TeamspaceLibraryInsightsFeedbackScoresAllOf2": {
+      "required": [
+        "rows"
+      ],
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LibraryInsightsScoreRow"
+          }
+        }
+      }
+    },
+    "TeamspaceLibraryInsightsFeedbackAgentsAllOf2": {
+      "required": [
+        "rows"
+      ],
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LibraryInsightsAgentRow"
+          }
+        }
+      }
+    },
+    "TeamspaceLibraryInsightsFeedbackIssuesAllOf2": {
+      "required": [
+        "rows"
+      ],
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LibraryInsightsIssueRow"
+          }
+        }
+      }
+    },
+    "TeamspaceLibraryInsightsFeedbackGapsAllOf2": {
+      "required": [
+        "rows"
+      ],
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LibraryInsightsGapRow"
+          }
+        }
+      }
+    },
+    "TeamspaceLibraryInsightsUsageMostSharedAllOf2": {
+      "required": [
+        "rows"
+      ],
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LibraryInsightsRelatedRow"
+          }
+        }
+      }
+    },
+    "TeamspaceLibraryInsightsUsageMostSpecificAllOf2": {
+      "required": [
+        "rows"
+      ],
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LibraryInsightsRelatedRow"
+          }
+        }
+      }
+    },
+    "TeamspaceLibraryInsightsUsageNamedAllOf2": {
+      "required": [
+        "rows"
+      ],
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LibraryInsightsNamedRow"
+          }
+        }
+      }
+    },
+    "TeamspaceLibraryInsightsUsageTopicsAllOf2": {
+      "required": [
+        "rows"
+      ],
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LibraryInsightsTopicRow"
+          }
         }
       }
     },

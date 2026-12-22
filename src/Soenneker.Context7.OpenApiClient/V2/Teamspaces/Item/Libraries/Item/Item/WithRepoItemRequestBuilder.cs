@@ -9,6 +9,7 @@ using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Au
 using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Benchmarks;
 using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Block;
 using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Claim;
+using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Insights;
 using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Redirect;
 using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Refresh;
 using Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Suggestions;
@@ -54,6 +55,11 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
         public global::Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Claim.ClaimRequestBuilder Claim
         {
             get => new global::Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Claim.ClaimRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The insights property</summary>
+        public global::Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Insights.InsightsRequestBuilder Insights
+        {
+            get => new global::Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Insights.InsightsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The redirect property</summary>
         public global::Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Item.Redirect.RedirectRequestBuilder Redirect
