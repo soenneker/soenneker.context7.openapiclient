@@ -19,6 +19,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("branch") is null) { _explicitNullValueBranch = default!; _explicitNullProperties?.Remove("branch"); }
             else if (parseNode.GetChildNode("branch") is { } nullNodeBranch && nullNodeBranch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Branch = null;
+            if (parseNode.GetChildNode("confirmPublicRepoId") is null) { _explicitNullValueConfirmPublicRepoId = default!; _explicitNullProperties?.Remove("confirmPublicRepoId"); }
+            else if (parseNode.GetChildNode("confirmPublicRepoId") is { } nullNodeConfirmPublicRepoId && nullNodeConfirmPublicRepoId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfirmPublicRepoId = null;
             if (parseNode.GetChildNode("context7Index") is null) { _explicitNullValueContext7Index = default!; _explicitNullProperties?.Remove("context7Index"); }
             else if (parseNode.GetChildNode("context7Index") is { } nullNodeContext7Index && nullNodeContext7Index.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Context7Index = null;
             if (parseNode.GetChildNode("docsPath") is null) { _explicitNullValueDocsPath = default!; _explicitNullProperties?.Remove("docsPath"); }
@@ -38,6 +40,16 @@ namespace Soenneker.Context7.OpenApiClient.Models
 #else
         public string Branch { get => _explicitNullValueBranch; set { _explicitNullValueBranch = value; AdditionalData?.Remove("branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch"); else _explicitNullProperties?.Remove("branch"); } }
         private string _explicitNullValueBranch = default!;
+#endif
+        /// <summary>GitHub repository ID. Supply only after the user explicitly agrees to publish the docs and previews publicly.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ConfirmPublicRepoId { get => _explicitNullValueConfirmPublicRepoId; set { _explicitNullValueConfirmPublicRepoId = value; AdditionalData?.Remove("confirmPublicRepoId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confirmPublicRepoId"); else _explicitNullProperties?.Remove("confirmPublicRepoId"); } }
+        private string? _explicitNullValueConfirmPublicRepoId = default!;
+#nullable restore
+#else
+        public string ConfirmPublicRepoId { get => _explicitNullValueConfirmPublicRepoId; set { _explicitNullValueConfirmPublicRepoId = value; AdditionalData?.Remove("confirmPublicRepoId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confirmPublicRepoId"); else _explicitNullProperties?.Remove("confirmPublicRepoId"); } }
+        private string _explicitNullValueConfirmPublicRepoId = default!;
 #endif
         /// <summary>Also keep the docs on Context7.</summary>
         public bool? Context7Index { get => _explicitNullValueContext7Index; set { _explicitNullValueContext7Index = value; AdditionalData?.Remove("context7Index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context7Index"); else _explicitNullProperties?.Remove("context7Index"); } }
@@ -85,9 +97,10 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "branch", n => { Branch = n.GetStringValue(); } },
+                { "confirmPublicRepoId", n => { ConfirmPublicRepoId = n.GetStringValue(); } },
                 { "context7Index", n => { Context7Index = n.GetBoolValue(); } },
                 { "docsPath", n => { DocsPath = n.GetStringValue(); } },
                 { "repoUrl", n => { RepoUrl = n.GetStringValue(); } },
@@ -101,6 +114,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("branch", Branch);
+            writer.WriteStringValue("confirmPublicRepoId", ConfirmPublicRepoId);
             writer.WriteBoolValue("context7Index", Context7Index);
             writer.WriteStringValue("docsPath", DocsPath);
             writer.WriteStringValue("repoUrl", RepoUrl);

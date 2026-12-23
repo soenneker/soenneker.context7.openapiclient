@@ -5904,7 +5904,7 @@
           "Docs7 Sites"
         ],
         "summary": "Add a Docs7 site",
-        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller's own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 `github_access_missing`. `hosting` chooses whether Docs7 publishes the docs (`\"on\"`, first build starts) or the site is added for the agents only (`\"off\"`); without it, a `docsPath` with `docs.json` or `mint.json` is published and any other is added for the agents only. Developers can set only `repoUrl`, `branch`, `docsPath`, `context7Index` and `hosting`. The repository's Context7 library (`/owner/repo`) must be claimed by this teamspace in Library Owners; otherwise the answer is 403 `library_claim_required`. Docs7 Free supports public repositories. Write to context7@upstash.com to request a higher site limit.",
+        "description": "Connect a GitHub repository. Docs7 checks that both the Docs7 GitHub App and the caller's own GitHub account can read the repository. The caller must have connected GitHub in the Context7 dashboard once (the dashboard stores the GitHub authorization); without it the answer is 400 `github_access_missing`. `hosting` chooses whether Docs7 publishes the docs (`\"on\"`, first build starts) or the site is added for the agents only (`\"off\"`); without it, a `docsPath` with `docs.json` or `mint.json` is published and any other is added for the agents only. Developers can set only `repoUrl`, `branch`, `docsPath`, `context7Index`, `hosting` and `confirmPublicRepoId`. Unclaimed repositories require GitHub write access. Another teamspace's claim blocks this operation. On Free, private repositories require GitHub write access and explicit consent to publish the site and previews publicly. Private indexing is separate. Write to context7@upstash.com to request a higher site limit.",
         "operationId": "createDocsSite",
         "parameters": [
           {
@@ -5953,7 +5953,7 @@
             }
           },
           "403": {
-            "description": "Role not allowed (`forbidden`), the plan does not allow it (`docs7_pro_required`), a Docs7 Pro teamspace already has 100 sites (`docs7_site_limit`), or this teamspace has not claimed the repository's library (`library_claim_required`)",
+            "description": "Role not allowed (`forbidden`), the plan does not allow it (`docs7_pro_required`), a Docs7 Pro teamspace already has 100 sites (`docs7_site_limit`), or another teamspace owns the library (`library_claim_required`), GitHub write access is missing (`repository_write_required`), publication consent is missing (`publication_consent_required`), or private indexing was requested on Free (`private_index_unavailable`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10756,6 +10756,264 @@
         ]
       }
     },
+    "/v2/teamspaces/{teamspaceId}/libraries/{owner}/{repo}/improve": {
+      "parameters": [
+        {
+          "name": "teamspaceId",
+          "in": "path",
+          "required": true,
+          "description": "Teamspace id (uuid).",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "description": "First segment of the library id `/owner/repo` (for example `vercel` in `/vercel/next.js`, `websites` in `/websites/docs_example_com`). Case-insensitive.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "description": "Second segment of the library id `/owner/repo`. Case-insensitive.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Teamspace Libraries"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List Improve issues",
+        "operationId": "listTeamspaceLibraryImproveIssues",
+        "description": "Any member of the owning teamspace can list issues. For Docs7 use the linked Context7 library ID, never the site ID. Open issues expire 90 days after their last report. Agent feedback in every status also requires a documentation check confirmed within the last 35 days. Invalid or repeated filters return 400, access outside the teamspace returns 403 and an unknown library returns 404.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "resolved",
+                "ignored"
+              ],
+              "default": "open"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "benchmark",
+                "agent_feedback"
+              ],
+              "description": "Omit to include both sources."
+            }
+          },
+          {
+            "name": "offset",
+            "description": "Offset into the live filtered list. Read all pages before changing statuses, or restart at offset 0 after changing them.",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching issues and the total before pagination.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "issues",
+                    "total",
+                    "offset",
+                    "limit"
+                  ],
+                  "properties": {
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TeamspaceLibraryImproveIssue"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "offset": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  }
+                },
+                "example": {
+                  "issues": [
+                    {
+                      "id": "ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12",
+                      "source": "benchmark",
+                      "status": "open",
+                      "page": "docs/guides/retries.mdx",
+                      "summary": "Explain how to set the retry limit.",
+                      "lastReportedAt": "2026-12-21T00:00:00Z"
+                    }
+                  ],
+                  "total": 1,
+                  "offset": 0,
+                  "limit": 50
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ImproveIndexUpdating"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Teamspace Libraries"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Resolve or ignore an Improve issue",
+        "operationId": "updateTeamspaceLibraryImproveIssue",
+        "description": "Requires an owner or admin of the owning teamspace and write access for API keys. Repeating a decision returns the issue while it remains available. Agent feedback in every status returns 404 issue_not_found when its documentation check is older than 35 days. Context7 does not verify a fix. Invalid input returns 400, insufficient access returns 403 and a missing library or issue outside this scope returns 404 (library_not_found or issue_not_found).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "status"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$",
+                    "description": "Stable, opaque issue ID. Use it with the same teamspace and library."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "resolved",
+                      "ignored"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "id": "ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12",
+                "status": "resolved"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "issue"
+                  ],
+                  "properties": {
+                    "issue": {
+                      "$ref": "#/components/schemas/TeamspaceLibraryImproveIssue"
+                    }
+                  }
+                },
+                "example": {
+                  "issue": {
+                    "id": "ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12",
+                    "source": "benchmark",
+                    "status": "resolved",
+                    "page": "docs/guides/retries.mdx",
+                    "summary": "Explain how to set the retry limit.",
+                    "lastReportedAt": "2026-12-21T00:00:00Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ImproveIndexUpdating"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
     "/v2/teamspaces/{teamspaceId}/libraries/{owner}/{repo}/suggestions": {
       "parameters": [
         {
@@ -11476,7 +11734,7 @@
           "Docs7 Sites"
         ],
         "summary": "Connect a CLI site to GitHub",
-        "description": "Changes a site deployed from the CLI to build from a GitHub repository, keeping its id and address. The Docs7 GitHub App must be installed on the repository, and this teamspace must have claimed the repository's Context7 library (`/owner/repo`) in Library Owners; otherwise the answer is 403 `library_claim_required`.",
+        "description": "Changes a site deployed from the CLI to build from a GitHub repository, keeping its id and address. The Docs7 GitHub App must be installed on the repository. Unclaimed repositories require GitHub write access. Another teamspace's claim blocks this operation. On Free, private repositories require GitHub write access and explicit consent to publish the site and previews publicly. Private indexing is separate.",
         "operationId": "connectDocs7Site",
         "security": [
           {
@@ -11496,6 +11754,11 @@
                   "context7Index"
                 ],
                 "properties": {
+                  "confirmPublicRepoId": {
+                    "type": "string",
+                    "pattern": "^[0-9]+$",
+                    "description": "GitHub repository ID. Supply only after the user explicitly agrees to publish the docs and previews publicly."
+                  },
                   "repoUrl": {
                     "type": "string",
                     "description": "https://github.com/owner/repo"
@@ -11554,7 +11817,7 @@
             }
           },
           "403": {
-            "description": "Not allowed for this caller or plan, or this teamspace has not claimed the repository's library (`library_claim_required`)",
+            "description": "Not allowed for this caller or plan, or another teamspace owns the library (`library_claim_required`), GitHub write access is missing (`repository_write_required`), publication consent is missing (`publication_consent_required`), or private indexing was requested on Free (`private_index_unavailable`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -17479,6 +17742,11 @@
           "docsPath"
         ],
         "properties": {
+          "confirmPublicRepoId": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "GitHub repository ID. Supply only after the user explicitly agrees to publish the docs and previews publicly."
+          },
           "repoUrl": {
             "type": "string",
             "format": "uri",
@@ -19924,6 +20192,52 @@
           }
         }
       },
+      "TeamspaceLibraryImproveIssue": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "status",
+          "page",
+          "summary",
+          "lastReportedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Stable, opaque issue ID. Use it with the same teamspace and library."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "benchmark",
+              "agent_feedback"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "ignored"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "nullable": true,
+            "description": "Repository path or URL of the first benchmark source file. Null when unavailable or unsafe, including for agent feedback."
+          },
+          "summary": {
+            "type": "string",
+            "description": "A summary of the documentation gap, without raw comments or user queries."
+          },
+          "lastReportedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "TeamspaceLibrarySuggestion": {
         "type": "object",
         "required": [
@@ -20708,6 +21022,24 @@
             "example": {
               "error": "internal_error",
               "message": "An error occurred while processing your request"
+            }
+          }
+        }
+      },
+      "ImproveIndexUpdating": {
+        "description": "The Improve index is still updating. Retry the request after the indicated delay.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": { "type": "integer", "example": 5 }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" },
+            "example": {
+              "error": "service_unavailable",
+              "message": "Improve index is updating. Try again shortly."
             }
           }
         }
