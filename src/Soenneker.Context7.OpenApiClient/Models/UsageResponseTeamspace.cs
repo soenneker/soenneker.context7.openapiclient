@@ -43,10 +43,10 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>Cost of `extraRequests` in US dollars, as it will appear on the invoice. Always 0 on the Free plan.</summary>
         public double? ExtraCostUsd { get => _explicitNullValueExtraCostUsd; set { _explicitNullValueExtraCostUsd = value; AdditionalData?.Remove("extraCostUsd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extraCostUsd"); else _explicitNullProperties?.Remove("extraCostUsd"); } }
         private double? _explicitNullValueExtraCostUsd = default!;
-        /// <summary>Requests this month beyond each member&apos;s `includedInPlan`. Always 0 on the Free plan.</summary>
+        /// <summary>Requests this month beyond each member&apos;s `includedInPlan`, or beyond the pool&apos;s with a pooled allowance. Always 0 on the Free plan.</summary>
         public int? ExtraRequests { get => _explicitNullValueExtraRequests; set { _explicitNullValueExtraRequests = value; AdditionalData?.Remove("extraRequests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extraRequests"); else _explicitNullProperties?.Remove("extraRequests"); } }
         private int? _explicitNullValueExtraRequests = default!;
-        /// <summary>Monthly limit for `extraCostUsd` in US dollars. When `extraCostUsd` reaches it, search and docs requests that would add to `extraRequests` return 402 until `usageResetsAt`; requests within the member&apos;s `includedInPlan` still work. `0` blocks all extra requests. `null` if no limit is set.</summary>
+        /// <summary>Monthly limit for `extraCostUsd` in US dollars. When `extraCostUsd` reaches it, search and docs requests that would add to `extraRequests` return 402 until `usageResetsAt`; requests within `includedInPlan` still work. `0` blocks all extra requests. `null` if no limit is set.</summary>
         public double? SpendingLimitUsd { get => _explicitNullValueSpendingLimitUsd; set { _explicitNullValueSpendingLimitUsd = value; AdditionalData?.Remove("spendingLimitUsd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spendingLimitUsd"); else _explicitNullProperties?.Remove("spendingLimitUsd"); } }
         private double? _explicitNullValueSpendingLimitUsd = default!;
         /// <summary>

@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Usage
         {
         }
         /// <summary>
-        /// See your requests this month, what extra requests cost your teamspace, and the teamspace&apos;s requests per day. `member` is the member who owns the API key and has the same numbers as the `RateLimit-*` headers on search and docs responses. `teamspace` covers all members. Calls to this endpoint do not count as requests.
+        /// See your requests this month, what extra requests cost your teamspace, and the teamspace&apos;s requests per day. `member` is the member who owns the API key and has the same numbers as the `RateLimit-*` headers on search and docs responses (`pool` has them on a teamspace with a pooled allowance). `teamspace` covers all members. Calls to this endpoint do not count as requests.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.UsageResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Usage
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.UsageResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.UsageResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// See your requests this month, what extra requests cost your teamspace, and the teamspace&apos;s requests per day. `member` is the member who owns the API key and has the same numbers as the `RateLimit-*` headers on search and docs responses. `teamspace` covers all members. Calls to this endpoint do not count as requests.
+        /// See your requests this month, what extra requests cost your teamspace, and the teamspace&apos;s requests per day. `member` is the member who owns the API key and has the same numbers as the `RateLimit-*` headers on search and docs responses (`pool` has them on a teamspace with a pooled allowance). `teamspace` covers all members. Calls to this endpoint do not count as requests.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Usage
             return new global::Soenneker.Context7.OpenApiClient.V2.Usage.UsageRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// See your requests this month, what extra requests cost your teamspace, and the teamspace&apos;s requests per day. `member` is the member who owns the API key and has the same numbers as the `RateLimit-*` headers on search and docs responses. `teamspace` covers all members. Calls to this endpoint do not count as requests.
+        /// See your requests this month, what extra requests cost your teamspace, and the teamspace&apos;s requests per day. `member` is the member who owns the API key and has the same numbers as the `RateLimit-*` headers on search and docs responses (`pool` has them on a teamspace with a pooled allowance). `teamspace` covers all members. Calls to this endpoint do not count as requests.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class UsageRequestBuilderGetQueryParameters 

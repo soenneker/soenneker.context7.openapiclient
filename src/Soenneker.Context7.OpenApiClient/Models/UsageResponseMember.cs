@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
     /// <summary>
-    /// The member who owns the API key, this month. Each member has their own included requests. On the Free plan, the member&apos;s requests stop with a 429 when `requests` reaches `includedInPlan`. On paid plans and `payg`, they continue and count as `teamspace.extraRequests`.
+    /// The member who owns the API key, this month. Each member has their own included requests, unless the teamspace has a pooled allowance (see `pool`). On the Free plan, the member&apos;s requests stop with a 429 when `requests` reaches `includedInPlan`. On paid plans and `payg`, they continue and count as `teamspace.extraRequests`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UsageResponseMember : IAdditionalDataHolder, IParsable
@@ -26,7 +26,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Requests the plan includes for this member each month. 0 on `payg`.</summary>
+        /// <summary>Requests the plan includes for this member each month. 0 on `payg`. With a pooled allowance, the requests all members share.</summary>
         public int? IncludedInPlan { get => _explicitNullValueIncludedInPlan; set { _explicitNullValueIncludedInPlan = value; AdditionalData?.Remove("includedInPlan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includedInPlan"); else _explicitNullProperties?.Remove("includedInPlan"); } }
         private int? _explicitNullValueIncludedInPlan = default!;
         /// <summary>Search and docs requests this member made this month</summary>

@@ -69,7 +69,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.ListTeamspaceLibraryImproveIssues200Response>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.ListTeamspaceLibraryImproveIssues200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Requires an owner or admin of the owning teamspace and write access for API keys. Repeating a decision returns the issue while it remains available. Agent feedback in every status returns 404 issue_not_found when its documentation check is older than 35 days. Context7 does not verify a fix. Invalid input returns 400, insufficient access returns 403 and a missing library or issue outside this scope returns 404 (library_not_found or issue_not_found).
+        /// Requires an owner or admin of the owning teamspace and write access for API keys. Send the revision of the listed issue: a decision on an issue that changed since returns 409 issue_changed. Repeating a decision returns the issue while it remains available. Agent feedback in every status returns 404 issue_not_found when its documentation check is older than 35 days. Context7 does not verify a fix. Invalid input returns 400, insufficient access returns 403 and a missing library or issue outside this scope returns 404 (library_not_found or issue_not_found).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.UpdateTeamspaceLibraryImproveIssue200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -79,6 +79,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.Context7.OpenApiClient.Models.Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -98,6 +99,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
                 { "401", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.Context7.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -125,7 +127,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Libraries.Item.Ite
             return requestInfo;
         }
         /// <summary>
-        /// Requires an owner or admin of the owning teamspace and write access for API keys. Repeating a decision returns the issue while it remains available. Agent feedback in every status returns 404 issue_not_found when its documentation check is older than 35 days. Context7 does not verify a fix. Invalid input returns 400, insufficient access returns 403 and a missing library or issue outside this scope returns 404 (library_not_found or issue_not_found).
+        /// Requires an owner or admin of the owning teamspace and write access for API keys. Send the revision of the listed issue: a decision on an issue that changed since returns 409 issue_changed. Repeating a decision returns the issue while it remains available. Agent feedback in every status returns 404 issue_not_found when its documentation check is older than 35 days. Context7 does not verify a fix. Invalid input returns 400, insufficient access returns 403 and a missing library or issue outside this scope returns 404 (library_not_found or issue_not_found).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

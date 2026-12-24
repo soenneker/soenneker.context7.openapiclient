@@ -17,6 +17,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("currentVersion") is null) { _explicitNullValueCurrentVersion = default!; _explicitNullProperties?.Remove("currentVersion"); }
+            else if (parseNode.GetChildNode("currentVersion") is { } nullNodeCurrentVersion && nullNodeCurrentVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CurrentVersion = null;
             if (parseNode.GetChildNode("libraries") is null) { _explicitNullValueLibraries = default!; _explicitNullProperties?.Remove("libraries"); }
             else if (parseNode.GetChildNode("libraries") is { } nullNodeLibraries && nullNodeLibraries.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Libraries = null;
             if (parseNode.GetChildNode("libraryId") is null) { _explicitNullValueLibraryId = default!; _explicitNullProperties?.Remove("libraryId"); }
@@ -31,6 +33,16 @@ namespace Soenneker.Context7.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The version of the current documentation (its recorded release, a website&apos;s version, or a versioned default branch), present only when it is served, known and not the requested version.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CurrentVersion { get => _explicitNullValueCurrentVersion; set { _explicitNullValueCurrentVersion = value; AdditionalData?.Remove("currentVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currentVersion"); else _explicitNullProperties?.Remove("currentVersion"); } }
+        private string? _explicitNullValueCurrentVersion = default!;
+#nullable restore
+#else
+        public string CurrentVersion { get => _explicitNullValueCurrentVersion; set { _explicitNullValueCurrentVersion = value; AdditionalData?.Remove("currentVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currentVersion"); else _explicitNullProperties?.Remove("currentVersion"); } }
+        private string _explicitNullValueCurrentVersion = default!;
+#endif
         /// <summary>The libraries property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,7 +73,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Requested { get => _explicitNullValueRequested; set { _explicitNullValueRequested = value; AdditionalData?.Remove("requested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requested"); else _explicitNullProperties?.Remove("requested"); } }
         private string _explicitNullValueRequested = default!;
 #endif
-        /// <summary>The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor&apos;s newest tag; else the newest stable release of the requested line that is newer than the request. Null when current documentation was served instead.</summary>
+        /// <summary>The indexed version served, or the version of the current documentation when that is the requested version (`13.x` for 13 on a repository whose default branch is `13.x`). A branch is reported by its name (`12.x`). Null when other current documentation was served instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Served { get => _explicitNullValueServed; set { _explicitNullValueServed = value; AdditionalData?.Remove("served"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("served"); else _explicitNullProperties?.Remove("served"); } }
@@ -97,8 +109,9 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "currentVersion", n => { CurrentVersion = n.GetStringValue(); } },
                 { "libraries", n => { Libraries = n.GetCollectionOfObjectValues<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItem>(global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "libraryId", n => { LibraryId = n.GetStringValue(); } },
                 { "requested", n => { Requested = n.GetStringValue(); } },
@@ -113,6 +126,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("currentVersion", CurrentVersion);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItem>("libraries", Libraries);
             writer.WriteStringValue("libraryId", LibraryId);
             writer.WriteStringValue("requested", Requested);

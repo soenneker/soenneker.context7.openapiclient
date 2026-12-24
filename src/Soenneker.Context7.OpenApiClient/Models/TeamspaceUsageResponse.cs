@@ -33,6 +33,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
             else if (parseNode.GetChildNode("ownerPlan") is { } nullNodeOwnerPlan && nullNodeOwnerPlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OwnerPlan = null;
             if (parseNode.GetChildNode("personalMembershipWaived") is null) { _explicitNullValuePersonalMembershipWaived = default!; _explicitNullProperties?.Remove("personalMembershipWaived"); }
             else if (parseNode.GetChildNode("personalMembershipWaived") is { } nullNodePersonalMembershipWaived && nullNodePersonalMembershipWaived.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PersonalMembershipWaived = null;
+            if (parseNode.GetChildNode("pooledRequests") is null) { _explicitNullValuePooledRequests = default!; _explicitNullProperties?.Remove("pooledRequests"); }
+            else if (parseNode.GetChildNode("pooledRequests") is { } nullNodePooledRequests && nullNodePooledRequests.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PooledRequests = null;
             if (parseNode.GetChildNode("proGiftExpiresAt") is null) { _explicitNullValueProGiftExpiresAt = default!; _explicitNullProperties?.Remove("proGiftExpiresAt"); }
             else if (parseNode.GetChildNode("proGiftExpiresAt") is { } nullNodeProGiftExpiresAt && nullNodeProGiftExpiresAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProGiftExpiresAt = null;
             if (parseNode.GetChildNode("quotaLimit") is null) { _explicitNullValueQuotaLimit = default!; _explicitNullProperties?.Remove("quotaLimit"); }
@@ -74,10 +76,13 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>The personalMembershipWaived property</summary>
         public bool? PersonalMembershipWaived { get => _explicitNullValuePersonalMembershipWaived; set { _explicitNullValuePersonalMembershipWaived = value; AdditionalData?.Remove("personalMembershipWaived"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("personalMembershipWaived"); else _explicitNullProperties?.Remove("personalMembershipWaived"); } }
         private bool? _explicitNullValuePersonalMembershipWaived = default!;
+        /// <summary>All members&apos; requests this month, counted against `quotaLimit`. Only on Enterprise teamspaces with a pooled allowance; null otherwise.</summary>
+        public int? PooledRequests { get => _explicitNullValuePooledRequests; set { _explicitNullValuePooledRequests = value; AdditionalData?.Remove("pooledRequests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pooledRequests"); else _explicitNullProperties?.Remove("pooledRequests"); } }
+        private int? _explicitNullValuePooledRequests = default!;
         /// <summary>Expiration of an active personal Pro API gift. The quota includes the gift allowance and the billing plan stays unchanged.</summary>
         public DateTimeOffset? ProGiftExpiresAt { get => _explicitNullValueProGiftExpiresAt; set { _explicitNullValueProGiftExpiresAt = value; AdditionalData?.Remove("proGiftExpiresAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proGiftExpiresAt"); else _explicitNullProperties?.Remove("proGiftExpiresAt"); } }
         private DateTimeOffset? _explicitNullValueProGiftExpiresAt = default!;
-        /// <summary>Monthly request quota of the teamspace (0 for pay-as-you-go).</summary>
+        /// <summary>Requests included for each member per month (0 for pay-as-you-go). With a pooled allowance, the requests all members share.</summary>
         public int? QuotaLimit { get => _explicitNullValueQuotaLimit; set { _explicitNullValueQuotaLimit = value; AdditionalData?.Remove("quotaLimit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("quotaLimit"); else _explicitNullProperties?.Remove("quotaLimit"); } }
         private int? _explicitNullValueQuotaLimit = default!;
         /// <summary>The caller&apos;s requests this month.</summary>
@@ -106,7 +111,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "billedRequests", n => { BilledRequests = n.GetIntValue(); } },
                 { "billingModel", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.TeamspaceUsageResponseBillingModel>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBillingModel = default; _explicitNullProperties?.Remove("billingModel"); AdditionalData["billingModel"] = unknown; } else { BillingModel = parsed; AdditionalData.Remove("billingModel"); } } },
@@ -116,6 +121,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
                 { "memberRate", n => { MemberRate = n.GetDoubleValue(); } },
                 { "ownerPlan", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.TeamspaceUsageResponseOwnerPlan>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOwnerPlan = default; _explicitNullProperties?.Remove("ownerPlan"); AdditionalData["ownerPlan"] = unknown; } else { OwnerPlan = parsed; AdditionalData.Remove("ownerPlan"); } } },
                 { "personalMembershipWaived", n => { PersonalMembershipWaived = n.GetBoolValue(); } },
+                { "pooledRequests", n => { PooledRequests = n.GetIntValue(); } },
                 { "proGiftExpiresAt", n => { ProGiftExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "quotaLimit", n => { QuotaLimit = n.GetIntValue(); } },
                 { "userRequests", n => { UserRequests = n.GetIntValue(); } },
@@ -136,6 +142,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteDoubleValue("memberRate", MemberRate);
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.TeamspaceUsageResponseOwnerPlan>("ownerPlan", OwnerPlan);
             writer.WriteBoolValue("personalMembershipWaived", PersonalMembershipWaived);
+            writer.WriteIntValue("pooledRequests", PooledRequests);
             writer.WriteDateTimeOffsetValue("proGiftExpiresAt", ProGiftExpiresAt);
             writer.WriteIntValue("quotaLimit", QuotaLimit);
             writer.WriteIntValue("userRequests", UserRequests);

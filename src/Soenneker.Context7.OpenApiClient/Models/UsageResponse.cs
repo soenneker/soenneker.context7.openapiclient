@@ -21,6 +21,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
             else if (parseNode.GetChildNode("member") is { } nullNodeMember && nullNodeMember.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Member = null;
             if (parseNode.GetChildNode("plan") is null) { _explicitNullValuePlan = default!; _explicitNullProperties?.Remove("plan"); }
             else if (parseNode.GetChildNode("plan") is { } nullNodePlan && nullNodePlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Plan = null;
+            if (parseNode.GetChildNode("pool") is null) { _explicitNullValuePool = default!; _explicitNullProperties?.Remove("pool"); }
+            else if (parseNode.GetChildNode("pool") is { } nullNodePool && nullNodePool.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pool = null;
             if (parseNode.GetChildNode("teamspace") is null) { _explicitNullValueTeamspace = default!; _explicitNullProperties?.Remove("teamspace"); }
             else if (parseNode.GetChildNode("teamspace") is { } nullNodeTeamspace && nullNodeTeamspace.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Teamspace = null;
             if (parseNode.GetChildNode("usageResetsAt") is null) { _explicitNullValueUsageResetsAt = default!; _explicitNullProperties?.Remove("usageResetsAt"); }
@@ -29,7 +31,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The member who owns the API key, this month. Each member has their own included requests. On the Free plan, the member&apos;s requests stop with a 429 when `requests` reaches `includedInPlan`. On paid plans and `payg`, they continue and count as `teamspace.extraRequests`.</summary>
+        /// <summary>The member who owns the API key, this month. Each member has their own included requests, unless the teamspace has a pooled allowance (see `pool`). On the Free plan, the member&apos;s requests stop with a 429 when `requests` reaches `includedInPlan`. On paid plans and `payg`, they continue and count as `teamspace.extraRequests`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Context7.OpenApiClient.Models.UsageResponseMember? Member { get => _explicitNullValueMember; set { _explicitNullValueMember = value; AdditionalData?.Remove("member"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("member"); else _explicitNullProperties?.Remove("member"); } }
@@ -42,6 +44,16 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>Plan of the teamspace the API key belongs to. `payg` (pay-as-you-go) includes no requests and bills every request.</summary>
         public global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePlan? Plan { get => _explicitNullValuePlan; set { _explicitNullValuePlan = value; AdditionalData?.Remove("plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plan"); else _explicitNullProperties?.Remove("plan"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePlan? _explicitNullValuePlan = default!;
+        /// <summary>Only on Enterprise teamspaces with a pooled allowance: the monthly requests all members share. Requests beyond `includedInPlan` count as `teamspace.extraRequests`, whoever makes them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePool? Pool { get => _explicitNullValuePool; set { _explicitNullValuePool = value; AdditionalData?.Remove("pool"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pool"); else _explicitNullProperties?.Remove("pool"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePool? _explicitNullValuePool = default!;
+#nullable restore
+#else
+        public global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePool Pool { get => _explicitNullValuePool; set { _explicitNullValuePool = value; AdditionalData?.Remove("pool"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pool"); else _explicitNullProperties?.Remove("pool"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePool _explicitNullValuePool = default!;
+#endif
         /// <summary>All members of the teamspace together. To get the teamspace&apos;s requests for a period, add up `daily`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -78,10 +90,11 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "member", n => { Member = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.UsageResponseMember>(global::Soenneker.Context7.OpenApiClient.Models.UsageResponseMember.CreateFromDiscriminatorValue); } },
                 { "plan", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePlan>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePlan = default; _explicitNullProperties?.Remove("plan"); AdditionalData["plan"] = unknown; } else { Plan = parsed; AdditionalData.Remove("plan"); } } },
+                { "pool", n => { Pool = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePool>(global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePool.CreateFromDiscriminatorValue); } },
                 { "teamspace", n => { Teamspace = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.UsageResponseTeamspace>(global::Soenneker.Context7.OpenApiClient.Models.UsageResponseTeamspace.CreateFromDiscriminatorValue); } },
                 { "usageResetsAt", n => { UsageResetsAt = n.GetDateTimeOffsetValue(); } },
             };
@@ -95,6 +108,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.UsageResponseMember>("member", Member);
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePlan>("plan", Plan);
+            writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.UsageResponsePool>("pool", Pool);
             writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.UsageResponseTeamspace>("teamspace", Teamspace);
             writer.WriteDateTimeOffsetValue("usageResetsAt", UsageResetsAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

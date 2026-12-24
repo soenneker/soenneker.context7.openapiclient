@@ -135,7 +135,7 @@
           {
             "name": "version",
             "in": "query",
-            "description": "Optional version preference. \u0060latest\u0060 (any case) is the same as no version. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version; a value with no version (\u0060any\u0060) is a 400 \u0060Invalid version\u0060. Without a library value, the version applies when the question names one product; when it names several, the version is ignored. With one library, verified matching documentation is preferred; if unavailable, for a patch newer than every indexed tag of its own minor that minor\u0027s newest tag (v16.2.9 for 16.2.10), else the smallest indexed stable release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), for an old major newer than all its indexed releases that major\u0027s newest one, or else current documentation is returned, and the response says so (X-Context7-Search-Status: partial with reason versionUnverified, X-Context7-Search-Version, and the version field of JSON responses). A prerelease tag serves only a request for that prerelease. With multiple libraries, the version is a preference and each returned library reports what it served. A version-like tag on a library value (/vercel/next.js@15) is the same request scoped to that library. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered.",
+            "description": "Optional version preference. \u0060latest\u0060 (any case) is the same as no version. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version; a value with no version (\u0060any\u0060) is a 400 \u0060Invalid version\u0060. Without a library value, the version applies when the question names one product; when it names several, the version is ignored. With one library, verified matching documentation is preferred; if unavailable, the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (\u0060v18\u0060 for 18.3.1), else, when the current documentation is a later major, that major\u0027s newest release, else the current documentation. The current documentation takes part in this choice with the version it is known by: its recorded release, a website\u0027s version, or a versioned default branch (\u006013.x\u0060). A branch or website version named for a release line counts as the requested version for every release of that line (\u006012.x\u0060 for 12.3.1, \u00604.7\u0060 for 4.7.2). The response says so when the served documentation is not the requested version (X-Context7-Search-Status: partial with reason versionUnverified, X-Context7-Search-Version, and the version field of JSON responses). A prerelease tag serves only a request for that prerelease. With multiple libraries, the version is a preference and each returned library reports what it served. A version-like tag on a library value (/vercel/next.js@15) is the same request scoped to that library. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered.",
             "schema": {
               "pattern": "^([Ll][Aa][Tt][Ee][Ss][Tt]|(.*[^A-Za-z0-9._])?[Vv]?[0-9].*)$",
               "type": "string"
@@ -688,7 +688,7 @@
           "Context"
         ],
         "summary": "Get documentation context",
-        "description": "Retrieve intelligent, LLM-reranked documentation context for natural language queries. Returns the most relevant code snippets and documentation for your specific question. The text response lists them in relevance order across code and documentation; in JSON, \u0060rank\u0060 gives that order. A version in the library ID that is not indexed is not an error: a ready tag that matches the requested numbers is served (\u006015\u0060 serves v15.1.8); otherwise, for a patch newer than every indexed tag of its own minor, that minor\u0027s newest tag (v16.2.9 for 16.2.10); otherwise the newest stable release of the requested line when it is newer than the request (v2.3.1 for 2.0.0; below 1.0, the same minor), or else the library\u0027s current documentation. A prerelease tag serves only a request for that prerelease. On a library whose versions Context7 maintains (one version per minor line), a tag of the requested minor counts as the requested version. The text response then starts with a version note when the served documentation is not the requested version (on a library whose versions Context7 maintains, a tag of the requested minor counts as the requested version and gets no note), and the JSON response carries a \u0060version\u0060 object. With a library ID that has no version, a version the question names is used when it is an older line than the current documentation: its indexed tag is served as the requested version. When no tag matches and the question writes the version next to the product\u0027s name (\u0060Vite 6.0.7\u0060), the fallback above applies: the JSON response carries the \u0060version\u0060 object, and the text response starts with the version note when the served documentation is not the requested version. A bare number with no tag of its line (\u0060Next.js 12\u0060) is answered with the current documentation and reports nothing, since it may be a count; with a \u0060v\u0060 or a minor (\u0060Next.js v12\u0060, \u0060MySQL 5.7\u0060) it is reported. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered. A branch or channel name that is not indexed (\u0060/owner/repo/canary\u0060), or a version with nothing ready to serve, still returns 404 \u0060version_not_found\u0060. When the requested library has moved to another library ID, the response serves the new library (up to three moves, keeping the requested version): the text output starts with a one-line note that names the old and new IDs, and the JSON output\u0027s \u0060libraryId\u0060 is the new ID.",
+        "description": "Retrieve intelligent, LLM-reranked documentation context for natural language queries. Returns the most relevant code snippets and documentation for your specific question. The text response lists them in relevance order across code and documentation; in JSON, \u0060rank\u0060 gives that order. A version in the library ID that is not indexed is not an error: a ready tag that matches the requested numbers is served (\u006015\u0060 serves v15.1.8); otherwise the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (\u0060v18\u0060 for 18.3.1), else, when the current documentation is a later major, that major\u0027s newest release, else the current documentation. The current documentation takes part in this choice with the version it is known by: its recorded release, a website\u0027s version, or a versioned default branch (\u006013.x\u0060). A branch or website version named for a release line counts as the requested version for every release of that line (\u006012.x\u0060 for 12.3.1, \u00604.7\u0060 for 4.7.2). A prerelease tag serves only a request for that prerelease. The text response starts with a version note when the served documentation is not the requested version, or is not known to be (on a library whose versions Context7 maintains, a tag of the requested minor counts as the requested version and gets no note); the note names the served version when it is known, and the JSON response carries a \u0060version\u0060 object. With a library ID that has no version, a version the question names is used when it is an older line than the current documentation: its indexed tag is served as the requested version. When no tag matches and the question writes the version next to the product\u0027s name (\u0060Vite 6.0.7\u0060), the fallback above applies: the JSON response carries the \u0060version\u0060 object, and the text response starts with the version note when the served documentation is not the requested version. A bare number with no tag of its line (\u0060Next.js 12\u0060) is answered with the current documentation and reports nothing, since it may be a count; with a \u0060v\u0060 or a minor (\u0060Next.js v12\u0060, \u0060MySQL 5.7\u0060) it is reported. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered. A branch or channel name that is not indexed (\u0060/owner/repo/canary\u0060), or a version with nothing ready to serve, still returns 404 \u0060version_not_found\u0060. When the requested library has moved to another library ID, the response serves the new library (up to three moves, keeping the requested version): the text output starts with a one-line note that names the old and new IDs, and the JSON output\u0027s \u0060libraryId\u0060 is the new ID.",
         "operationId": "GetContext",
         "parameters": [
           {
@@ -1358,7 +1358,7 @@
           "Usage"
         ],
         "summary": "Get API usage",
-        "description": "See your requests this month, what extra requests cost your teamspace, and the teamspace\u0027s requests per day. \u0060member\u0060 is the member who owns the API key and has the same numbers as the \u0060RateLimit-*\u0060 headers on search and docs responses. \u0060teamspace\u0060 covers all members. Calls to this endpoint do not count as requests.",
+        "description": "See your requests this month, what extra requests cost your teamspace, and the teamspace\u0027s requests per day. \u0060member\u0060 is the member who owns the API key and has the same numbers as the \u0060RateLimit-*\u0060 headers on search and docs responses (\u0060pool\u0060 has them on a teamspace with a pooled allowance). \u0060teamspace\u0060 covers all members. Calls to this endpoint do not count as requests.",
         "operationId": "GetUsage",
         "parameters": [
           {
@@ -9760,13 +9760,23 @@
                       "source": "benchmark",
                       "status": "open",
                       "page": "docs/guides/retries.mdx",
+                      "needsNewPage": false,
+                      "title": "Retry limit",
                       "summary": "Explain how to set the retry limit.",
-                      "lastReportedAt": "2026-12-21T00:00:00Z"
+                      "type": "missing",
+                      "score": 44,
+                      "reports": 1,
+                      "reportedAgain": false,
+                      "lastReportedAt": "2026-12-21T00:00:00Z",
+                      "revision": "cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34"
                     }
                   ],
                   "total": 1,
+                  "pages": 1,
+                  "newPages": 0,
                   "offset": 0,
-                  "limit": 50
+                  "limit": 50,
+                  "snapshot": "0b8f7a52-6c1e-4f5b-9d0a-3f0f6c1b2a44"
                 }
               }
             }
@@ -9801,7 +9811,7 @@
           "Teamspace Libraries"
         ],
         "summary": "Resolve or ignore an Improve issue",
-        "description": "Requires an owner or admin of the owning teamspace and write access for API keys. Repeating a decision returns the issue while it remains available. Agent feedback in every status returns 404 issue_not_found when its documentation check is older than 35 days. Context7 does not verify a fix. Invalid input returns 400, insufficient access returns 403 and a missing library or issue outside this scope returns 404 (library_not_found or issue_not_found).",
+        "description": "Requires an owner or admin of the owning teamspace and write access for API keys. Send the revision of the listed issue: a decision on an issue that changed since returns 409 issue_changed. Repeating a decision returns the issue while it remains available. Agent feedback in every status returns 404 issue_not_found when its documentation check is older than 35 days. Context7 does not verify a fix. Invalid input returns 400, insufficient access returns 403 and a missing library or issue outside this scope returns 404 (library_not_found or issue_not_found).",
         "operationId": "UpdateTeamspaceLibraryImproveIssue",
         "requestBody": {
           "content": {
@@ -9811,7 +9821,8 @@
               },
               "example": {
                 "id": "ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12",
-                "status": "resolved"
+                "status": "resolved",
+                "revision": "cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34"
               }
             }
           },
@@ -9831,8 +9842,15 @@
                     "source": "benchmark",
                     "status": "resolved",
                     "page": "docs/guides/retries.mdx",
+                    "needsNewPage": false,
+                    "title": "Retry limit",
                     "summary": "Explain how to set the retry limit.",
-                    "lastReportedAt": "2026-12-21T00:00:00Z"
+                    "type": "missing",
+                    "score": 44,
+                    "reports": 1,
+                    "reportedAgain": false,
+                    "lastReportedAt": "2026-12-21T00:00:00Z",
+                    "revision": "cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34"
                   }
                 }
               }
@@ -9849,6 +9867,16 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFoundError"
+          },
+          "409": {
+            "description": "issue_changed: the issue no longer has the reports or the status it was listed with. List the issues again. Nothing was updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
           "503": {
             "$ref": "#/components/responses/ImproveIndexUpdating"
@@ -13044,6 +13072,9 @@
           "member": {
             "$ref": "#/components/schemas/UsageResponseMember"
           },
+          "pool": {
+            "$ref": "#/components/schemas/UsageResponsePool"
+          },
           "teamspace": {
             "$ref": "#/components/schemas/UsageResponseTeamspace"
           }
@@ -13431,7 +13462,7 @@
           },
           "quotaLimit": {
             "type": "integer",
-            "description": "Monthly request quota of the teamspace (0 for pay-as-you-go)."
+            "description": "Requests included for each member per month (0 for pay-as-you-go). With a pooled allowance, the requests all members share."
           },
           "ownerPlan": {
             "$ref": "#/components/schemas/TeamspaceUsageResponseOwnerPlan"
@@ -13455,6 +13486,11 @@
           "billedRequests": {
             "type": "integer",
             "description": "Billed requests this month, pay-as-you-go only.",
+            "nullable": true
+          },
+          "pooledRequests": {
+            "type": "integer",
+            "description": "All members\u0027 requests this month, counted against \u0060quotaLimit\u0060. Only on Enterprise teamspaces with a pooled allowance; null otherwise.",
             "nullable": true
           },
           "memberRate": {
@@ -16355,8 +16391,15 @@
           "source",
           "status",
           "page",
+          "needsNewPage",
+          "title",
           "summary",
-          "lastReportedAt"
+          "type",
+          "score",
+          "reports",
+          "reportedAgain",
+          "lastReportedAt",
+          "revision"
         ],
         "type": "object",
         "properties": {
@@ -16373,16 +16416,49 @@
           },
           "page": {
             "type": "string",
-            "description": "Repository path or URL of the first benchmark source file. Null when unavailable or unsafe, including for agent feedback.",
+            "description": "Repository path or URL of the docs page the issue is about. Null when a new page is needed or the page is not known.",
             "nullable": true
           },
           "summary": {
             "type": "string",
             "description": "A summary of the documentation gap, without raw comments or user queries."
           },
+          "needsNewPage": {
+            "type": "boolean",
+            "description": "True when no docs page is near the issue. False with a null page when the page is not known."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short title of a benchmark issue, when it has one.",
+            "nullable": true
+          },
+          "type": {
+            "$ref": "#/components/schemas/TeamspaceLibraryImproveIssueType"
+          },
+          "score": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Benchmark score of the docs for this question. Null for agent feedback.",
+            "nullable": true
+          },
+          "reports": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Agent feedback reports with this summary and status. Changing the status with the revision covers all of them. Always 1 for a benchmark issue."
+          },
+          "reportedAgain": {
+            "type": "boolean",
+            "description": "True when an open issue was reported after the teamspace resolved the same one."
+          },
           "lastReportedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "revision": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string",
+            "description": "Names the reports this issue counts and their status. Send it back when you change the status."
           }
         }
       },
@@ -17241,9 +17317,14 @@
           },
           "served": {
             "type": "string",
-            "description": "The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor\u0027s newest tag; else the newest stable release of the requested line that is newer than the request. Null when current documentation was served instead.",
+            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060). A branch is reported by its name (\u006012.x\u0060). Null when other current documentation was served instead.",
             "nullable": true,
             "example": "v15.1.11"
+          },
+          "currentVersion": {
+            "type": "string",
+            "description": "The version of the current documentation (its recorded release, a website\u0027s version, or a versioned default branch), present only when it is served, known and not the requested version.",
+            "example": "v16.5.1"
           },
           "status": {
             "$ref": "#/components/schemas/ContextResponseVersionStatus"
@@ -17328,10 +17409,28 @@
           },
           "includedInPlan": {
             "type": "integer",
-            "description": "Requests the plan includes for this member each month. 0 on \u0060payg\u0060."
+            "description": "Requests the plan includes for this member each month. 0 on \u0060payg\u0060. With a pooled allowance, the requests all members share."
           }
         },
-        "description": "The member who owns the API key, this month. Each member has their own included requests. On the Free plan, the member\u0027s requests stop with a 429 when \u0060requests\u0060 reaches \u0060includedInPlan\u0060. On paid plans and \u0060payg\u0060, they continue and count as \u0060teamspace.extraRequests\u0060."
+        "description": "The member who owns the API key, this month. Each member has their own included requests, unless the teamspace has a pooled allowance (see \u0060pool\u0060). On the Free plan, the member\u0027s requests stop with a 429 when \u0060requests\u0060 reaches \u0060includedInPlan\u0060. On paid plans and \u0060payg\u0060, they continue and count as \u0060teamspace.extraRequests\u0060."
+      },
+      "UsageResponsePool": {
+        "required": [
+          "requests",
+          "includedInPlan"
+        ],
+        "type": "object",
+        "properties": {
+          "requests": {
+            "type": "integer",
+            "description": "Search and docs requests all members made this month"
+          },
+          "includedInPlan": {
+            "type": "integer",
+            "description": "Requests the plan includes for the whole teamspace each month"
+          }
+        },
+        "description": "Only on Enterprise teamspaces with a pooled allowance: the monthly requests all members share. Requests beyond \u0060includedInPlan\u0060 count as \u0060teamspace.extraRequests\u0060, whoever makes them."
       },
       "UsageResponseTeamspace": {
         "required": [
@@ -17344,7 +17443,7 @@
         "properties": {
           "extraRequests": {
             "type": "integer",
-            "description": "Requests this month beyond each member\u0027s \u0060includedInPlan\u0060. Always 0 on the Free plan."
+            "description": "Requests this month beyond each member\u0027s \u0060includedInPlan\u0060, or beyond the pool\u0027s with a pooled allowance. Always 0 on the Free plan."
           },
           "extraCostUsd": {
             "type": "number",
@@ -17352,7 +17451,7 @@
           },
           "spendingLimitUsd": {
             "type": "number",
-            "description": "Monthly limit for \u0060extraCostUsd\u0060 in US dollars. When \u0060extraCostUsd\u0060 reaches it, search and docs requests that would add to \u0060extraRequests\u0060 return 402 until \u0060usageResetsAt\u0060; requests within the member\u0027s \u0060includedInPlan\u0060 still work. \u00600\u0060 blocks all extra requests. \u0060null\u0060 if no limit is set.",
+            "description": "Monthly limit for \u0060extraCostUsd\u0060 in US dollars. When \u0060extraCostUsd\u0060 reaches it, search and docs requests that would add to \u0060extraRequests\u0060 return 402 until \u0060usageResetsAt\u0060; requests within \u0060includedInPlan\u0060 still work. \u00600\u0060 blocks all extra requests. \u0060null\u0060 if no limit is set.",
             "nullable": true
           },
           "daily": {
@@ -18969,9 +19068,14 @@
           },
           "served": {
             "type": "string",
-            "description": "The matching or fallback tag, including the default indexed release when no requested line matches. The default release may be older or on a different line. A versioned source reports its own version. Untagged current documentation returns null.",
+            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060). A branch is reported by its name (\u006012.x\u0060). The default indexed release, when no version of the requested line matches, may be older or on a different line. Other current documentation returns null.",
             "nullable": true,
             "example": "v15.1.11"
+          },
+          "currentVersion": {
+            "type": "string",
+            "description": "The version of the current documentation (its recorded release, a website\u0027s version, or a versioned default branch), present only when it is served, known and not the requested version.",
+            "example": "v16.5.1"
           },
           "servedFrom": {
             "$ref": "#/components/schemas/SearchContextResponseAllOf2VersionLibrariesItemServedFrom"
@@ -20067,6 +20171,11 @@
           },
           "status": {
             "$ref": "#/components/schemas/UpdateTeamspaceLibraryImproveIssueRequestStatus"
+          },
+          "revision": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string",
+            "description": "The revision of the listed issue. The decision then covers exactly the reports that issue counted. Without it, only the report the ID names is updated."
           }
         },
         "additionalProperties": false
@@ -20675,8 +20784,11 @@
         "required": [
           "issues",
           "total",
+          "pages",
+          "newPages",
           "offset",
-          "limit"
+          "limit",
+          "snapshot"
         ],
         "type": "object",
         "properties": {
@@ -20689,6 +20801,20 @@
           "total": {
             "minimum": 0,
             "type": "integer"
+          },
+          "pages": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Docs pages named by the matching issues, before pagination."
+          },
+          "newPages": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Matching issues that need a new page, before pagination."
+          },
+          "snapshot": {
+            "type": "string",
+            "description": "The version of the list. When it differs between two pages, the list changed: restart at offset 0."
           },
           "offset": {
             "minimum": 0,
@@ -20880,9 +21006,14 @@
           },
           "served": {
             "type": "string",
-            "description": "The indexed tag served: the matching tag; else, for a patch newer than every tag of its minor, that minor\u0027s newest tag; else the newest stable release of the requested line that is newer than the request. Null when current documentation was served instead.",
+            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060). A branch is reported by its name (\u006012.x\u0060). Null when other current documentation was served instead.",
             "nullable": true,
             "example": "v15.1.11"
+          },
+          "currentVersion": {
+            "type": "string",
+            "description": "The version of the current documentation (its recorded release, a website\u0027s version, or a versioned default branch), present only when it is served, known and not the requested version.",
+            "example": "v16.5.1"
           }
         },
         "required": [
@@ -23035,6 +23166,51 @@
           ]
         }
       },
+      "TeamspaceLibraryImproveIssueType": {
+        "description": "What is wrong. Null for agent feedback that did not say.",
+        "anyOf": [
+          {
+            "enum": [
+              "missing",
+              "outdated",
+              "incorrect",
+              "irrelevant",
+              "other"
+            ],
+            "type": "string",
+            "description": "What is wrong. Null for agent feedback that did not say.",
+            "x-ms-enum": {
+              "name": "TeamspaceLibraryImproveIssueType",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "missing",
+                  "name": "Missing"
+                },
+                {
+                  "value": "outdated",
+                  "name": "Outdated"
+                },
+                {
+                  "value": "incorrect",
+                  "name": "Incorrect"
+                },
+                {
+                  "value": "irrelevant",
+                  "name": "Irrelevant"
+                },
+                {
+                  "value": "other",
+                  "name": "Other"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/schemas/OpenApiNullValue"
+          }
+        ]
+      },
       "LibraryInsightsListMetaStatus": {
         "enum": [
           "ok",
@@ -23312,7 +23488,7 @@
           "unverified"
         ],
         "type": "string",
-        "description": "verified when the served tag matches the requested version (\u006015\u0060 served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a tag of the requested minor (v16.2.9 for 16.2.10); unverified when another release or current documentation was served.",
+        "description": "verified when the served tag matches the requested version (\u006015\u0060 served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a tag of the requested minor (v16.2.9 for 16.2.10), or when a branch or website version named for the requested line was served (\u006012.x\u0060 for 12.3.1); unverified when another release or current documentation was served.",
         "x-ms-enum": {
           "name": "ContextResponseVersionStatus",
           "modelAsString": false,
@@ -26148,7 +26324,7 @@
       "ContextVersionParam": {
         "name": "version",
         "in": "query",
-        "description": "Optional version of the library the caller\u0027s project uses, such as \u006015.4.3\u0060. It wins over a version in \u0060libraryId\u0060. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version. \u0060latest\u0060 (any case) is the same as no version; any other value with no version (\u0060any\u0060) is a 400 \u0060validation_error\u0060 with the message \u0060Invalid version\u0060, as on \u0060/v3/search\u0060. A version with indexed documentation is served as is. Otherwise a patch newer than every indexed version of its own minor gets that minor\u0027s newest version (v16.2.9 for 16.2.10); else the smallest indexed version above it in its major serves it (versions are tagged at the newest release of a group of releases whose docs barely differ, so that version covers the releases below it); for an old major newer than all its indexed versions, that major\u0027s newest version; else the current documentation. The response then names the version served (a Version note in text, the version field in JSON), except on a library whose versions Context7 maintains (one version per minor line), where a version of the requested minor counts as the requested version and gets no note.",
+        "description": "Optional version of the library the caller\u0027s project uses, such as \u006015.4.3\u0060. It wins over a version in \u0060libraryId\u0060. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version. \u0060latest\u0060 (any case) is the same as no version; any other value with no version (\u0060any\u0060) is a 400 \u0060validation_error\u0060 with the message \u0060Invalid version\u0060, as on \u0060/v3/search\u0060. A version with indexed documentation is served as is. Otherwise the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (\u0060v18\u0060 for 18.3.1), else, when the current documentation is a later major, that major\u0027s newest release, else the current documentation. A newer release comes before an older one because versions are tagged at the newest release of a group of releases whose docs barely differ. The current documentation takes part in this choice with the version it is known by: its recorded release, a website\u0027s version, or a versioned default branch (\u006013.x\u0060). A branch or website version named for a release line counts as the requested version for every release of that line (\u006012.x\u0060 for 12.3.1, \u00604.7\u0060 for 4.7.2). The response then names the version served (a Version note in text, the version field in JSON), except on a library whose versions Context7 maintains (one version per minor line), where a version of the requested minor counts as the requested version and gets no note.",
         "schema": {
           "pattern": "^([Ll][Aa][Tt][Ee][Ss][Tt]|(.*[^A-Za-z0-9._])?[Vv]?[0-9].*)$",
           "type": "string"
