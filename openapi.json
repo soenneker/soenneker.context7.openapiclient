@@ -138,11 +138,11 @@
           {
             "name": "version",
             "in": "query",
-            "description": "Optional version preference. `latest` (any case) is the same as no version. A value copied from a package file (`^15.4.3`, `~1.2`, `15.x`) keeps its first version; a value with no version (`any`) is a 400 `Invalid version`. Without a library value, the version applies when the question names one product; when it names several, the version is ignored. With one library, verified matching documentation is preferred; if unavailable, the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (`v18` for 18.3.1), else, when the current documentation is a later major, that major's newest release, else the current documentation. The current documentation takes part in this choice with the version it is known by: its recorded release, a website's version, or a versioned default branch (`13.x`). A branch or website version named for a release line counts as the requested version for every release of that line (`12.x` for 12.3.1, `4.7` for 4.7.2). The response says so when the served documentation is not the requested version (X-Context7-Search-Status: partial with reason versionUnverified, X-Context7-Search-Version, and the version field of JSON responses). A prerelease tag serves only a request for that prerelease. With multiple libraries, the version is a preference and each returned library reports what it served. A version-like tag on a library value (/vercel/next.js@15) is the same request scoped to that library. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered.",
+            "description": "Optional version preference. `latest` (any case) is the same as no version. A value copied from a package file (`^15.4.3`, `~1.2`, `15.x`) keeps its first version. Any other name (`r180`, `go1.25`, `jazzy`) is compared with the library's own tags and branches, then by its number; a name the library does not have gets the current documentation, and the response says so. An empty value, or one that cannot be a version name, is a 400 `Invalid version`. Without a library value, the version applies when the question names one product; when it names several, the version is ignored. With one library, verified matching documentation is preferred; if unavailable, the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (`v18` for 18.3.1), else, when the current documentation is a later major, that major's newest release, else the current documentation. The current documentation takes part in this choice with the version it is known by: its recorded release, a website's version, or a versioned default branch (`13.x`). A branch or website version named for a release line counts as the requested version for every release of that line (`12.x` for 12.3.1, `4.7` for 4.7.2). The response says so when the served documentation is not the requested version (X-Context7-Search-Status: partial with reason versionUnverified, X-Context7-Search-Version, and the version field of JSON responses). A prerelease tag serves only a request for that prerelease. With multiple libraries, the version is a preference and each returned library reports what it served. A version-like tag on a library value (/vercel/next.js@15) is the same request scoped to that library. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered.",
             "required": false,
             "schema": {
               "type": "string",
-              "pattern": "^([Ll][Aa][Tt][Ee][Ss][Tt]|(.*[^A-Za-z0-9._])?[Vv]?[0-9].*)$"
+              "pattern": "^((.*[^A-Za-z0-9._])?[Vv]?[0-9].*|[A-Za-z0-9][A-Za-z0-9._+@/-]{0,99})$"
             },
             "example": "15.2"
           },
@@ -6267,14 +6267,15 @@
             }
           },
           "403": {
-            "description": "Role not allowed, or a private repository on Docs7 Free (`docs7_pro_required`)",
+            "description": "Role not allowed (`forbidden`), a private repository on Docs7 Free without consent to publish its docs (`publication_consent_required`), private indexing requested on Free (`private_index_unavailable`), GitHub write access is missing for a source change (`repository_write_required`), or a private code repository on Docs7 Free (`docs7_pro_required`)",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Docs7Error"
                 },
                 "example": {
-                  "error": "docs7_pro_required"
+                  "error": "publication_consent_required",
+                  "message": "This repository is now private. Open the site's Overview in Docs7 and confirm that its docs can stay public."
                 }
               }
             }
@@ -6883,14 +6884,15 @@
             }
           },
           "403": {
-            "description": "Role not allowed, or a private repository on Docs7 Free",
+            "description": "Role not allowed (`forbidden`), a private repository on Docs7 Free without consent to publish its docs (`publication_consent_required`), or GitHub write access is missing for a new preview (`repository_write_required`)",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Docs7Error"
                 },
                 "example": {
-                  "error": "docs7_pro_required"
+                  "error": "publication_consent_required",
+                  "message": "This repository is now private. Open the site's Overview in Docs7 and confirm that its docs can stay public."
                 }
               }
             }
@@ -13775,11 +13777,11 @@
       "ContextVersionParam": {
         "name": "version",
         "in": "query",
-        "description": "Optional version of the library the caller's project uses, such as `15.4.3`. It wins over a version in `libraryId`. A value copied from a package file (`^15.4.3`, `~1.2`, `15.x`) keeps its first version. `latest` (any case) is the same as no version; any other value with no version (`any`) is a 400 `validation_error` with the message `Invalid version`, as on `/v3/search`. A version with indexed documentation is served as is. Otherwise the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (`v18` for 18.3.1), else, when the current documentation is a later major, that major's newest release, else the current documentation. A newer release comes before an older one because versions are tagged at the newest release of a group of releases whose docs barely differ. The current documentation takes part in this choice with the version it is known by: its recorded release, a website's version, or a versioned default branch (`13.x`). A branch or website version named for a release line counts as the requested version for every release of that line (`12.x` for 12.3.1, `4.7` for 4.7.2). The response then names the version served (a Version note in text, the version field in JSON), except on a library whose versions Context7 maintains (one version per minor line), where a version of the requested minor counts as the requested version and gets no note.",
+        "description": "Optional version of the library the caller's project uses, such as `15.4.3`. It wins over a version in `libraryId`. A value copied from a package file (`^15.4.3`, `~1.2`, `15.x`) keeps its first version. `latest` (any case) is the same as no version. Any other name (`r180`, `go1.25`, `jazzy`) is compared with the library's own tags and branches, then by its number; a name the library does not have gets the current documentation, and the response says so. An empty value, or one that cannot be a version name, is a 400 `validation_error` with the message `Invalid version`, as on `/v3/search`. A version with indexed documentation is served as is. Otherwise the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (`v18` for 18.3.1), else, when the current documentation is a later major, that major's newest release, else the current documentation. A newer release comes before an older one because versions are tagged at the newest release of a group of releases whose docs barely differ. The current documentation takes part in this choice with the version it is known by: its recorded release, a website's version, or a versioned default branch (`13.x`). A branch or website version named for a release line counts as the requested version for every release of that line (`12.x` for 12.3.1, `4.7` for 4.7.2). The response then names the version served (a Version note in text, the version field in JSON), except on a library whose versions Context7 maintains (one version per minor line), where a version of the requested minor counts as the requested version and gets no note.",
         "required": false,
         "schema": {
           "type": "string",
-          "pattern": "^([Ll][Aa][Tt][Ee][Ss][Tt]|(.*[^A-Za-z0-9._])?[Vv]?[0-9].*)$"
+          "pattern": "^((.*[^A-Za-z0-9._])?[Vv]?[0-9].*|[A-Za-z0-9][A-Za-z0-9._+@/-]{0,99})$"
         },
         "example": "15.4.3"
       },
@@ -14411,7 +14413,7 @@
           },
           "version": {
             "type": "object",
-            "description": "Present only when the library ID names a version that is not indexed. Says what was served instead, with the fields of each entry of the Search API's `version.libraries`. The text response states the same in a leading version note when the status is unverified.",
+            "description": "Present when the request names a version that is not indexed, or whose documentation has no match for the question while the default documentation has one (`noMatchIn`). Says what was served instead, with the fields of each entry of the Search API's `version.libraries`. The text response states the same in a leading version note when the status is unverified.",
             "required": [
               "libraryId",
               "requested",
@@ -14439,6 +14441,11 @@
                 "type": "string",
                 "description": "The version of the current documentation (its recorded release, a website's version, or a versioned default branch), present only when it is served, known and not the requested version.",
                 "example": "v16.5.1"
+              },
+              "noMatchIn": {
+                "type": "string",
+                "description": "The version whose documentation had no match for the question, present only when the default documentation answers instead. That answer can show an API the requested version does not have.",
+                "example": "v15.1.11"
               },
               "status": {
                 "type": "string",

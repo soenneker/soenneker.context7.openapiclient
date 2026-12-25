@@ -23,6 +23,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
             else if (parseNode.GetChildNode("libraries") is { } nullNodeLibraries && nullNodeLibraries.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Libraries = null;
             if (parseNode.GetChildNode("libraryId") is null) { _explicitNullValueLibraryId = default!; _explicitNullProperties?.Remove("libraryId"); }
             else if (parseNode.GetChildNode("libraryId") is { } nullNodeLibraryId && nullNodeLibraryId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LibraryId = null;
+            if (parseNode.GetChildNode("noMatchIn") is null) { _explicitNullValueNoMatchIn = default!; _explicitNullProperties?.Remove("noMatchIn"); }
+            else if (parseNode.GetChildNode("noMatchIn") is { } nullNodeNoMatchIn && nullNodeNoMatchIn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NoMatchIn = null;
             if (parseNode.GetChildNode("requested") is null) { _explicitNullValueRequested = default!; _explicitNullProperties?.Remove("requested"); }
             else if (parseNode.GetChildNode("requested") is { } nullNodeRequested && nullNodeRequested.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Requested = null;
             if (parseNode.GetChildNode("served") is null) { _explicitNullValueServed = default!; _explicitNullProperties?.Remove("served"); }
@@ -62,6 +64,16 @@ namespace Soenneker.Context7.OpenApiClient.Models
 #else
         public string LibraryId { get => _explicitNullValueLibraryId; set { _explicitNullValueLibraryId = value; AdditionalData?.Remove("libraryId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("libraryId"); else _explicitNullProperties?.Remove("libraryId"); } }
         private string _explicitNullValueLibraryId = default!;
+#endif
+        /// <summary>The version whose documentation had no match for the question, present only when the default documentation answers instead. That answer can show an API the requested version does not have.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NoMatchIn { get => _explicitNullValueNoMatchIn; set { _explicitNullValueNoMatchIn = value; AdditionalData?.Remove("noMatchIn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("noMatchIn"); else _explicitNullProperties?.Remove("noMatchIn"); } }
+        private string? _explicitNullValueNoMatchIn = default!;
+#nullable restore
+#else
+        public string NoMatchIn { get => _explicitNullValueNoMatchIn; set { _explicitNullValueNoMatchIn = value; AdditionalData?.Remove("noMatchIn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("noMatchIn"); else _explicitNullProperties?.Remove("noMatchIn"); } }
+        private string _explicitNullValueNoMatchIn = default!;
 #endif
         /// <summary>The version parameter, when given.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -109,11 +121,12 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "currentVersion", n => { CurrentVersion = n.GetStringValue(); } },
                 { "libraries", n => { Libraries = n.GetCollectionOfObjectValues<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItem>(global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "libraryId", n => { LibraryId = n.GetStringValue(); } },
+                { "noMatchIn", n => { NoMatchIn = n.GetStringValue(); } },
                 { "requested", n => { Requested = n.GetStringValue(); } },
                 { "served", n => { Served = n.GetStringValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseVersion_status>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
@@ -129,6 +142,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteStringValue("currentVersion", CurrentVersion);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseAllOf2VersionLibrariesItem>("libraries", Libraries);
             writer.WriteStringValue("libraryId", LibraryId);
+            writer.WriteStringValue("noMatchIn", NoMatchIn);
             writer.WriteStringValue("requested", Requested);
             writer.WriteStringValue("served", Served);
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.SearchContextResponseVersion_status>("status", Status);

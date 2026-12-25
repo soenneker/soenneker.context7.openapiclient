@@ -72,7 +72,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public global::Soenneker.Context7.OpenApiClient.Models.ContextResponseRules Rules { get => _explicitNullValueRules; set { _explicitNullValueRules = value; AdditionalData?.Remove("rules"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rules"); else _explicitNullProperties?.Remove("rules"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.ContextResponseRules _explicitNullValueRules = default!;
 #endif
-        /// <summary>Present only when the library ID names a version that is not indexed. Says what was served instead, with the fields of each entry of the Search API&apos;s `version.libraries`. The text response states the same in a leading version note when the status is unverified.</summary>
+        /// <summary>Present when the request names a version that is not indexed, or whose documentation has no match for the question while the default documentation has one (`noMatchIn`). Says what was served instead, with the fields of each entry of the Search API&apos;s `version.libraries`. The text response states the same in a leading version note when the status is unverified.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
