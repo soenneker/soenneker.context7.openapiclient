@@ -44,7 +44,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>What automatic refresh of this library may cost. Parse tokens of private libraries are billed to the teamspace. A refresh runs, and is billed, only when the tracked branch has new documentation changes (an unchanged commit is skipped with no tokens), so the monthly figures are upper bounds, usually far above the real cost.</summary>
+        /// <summary>What automatic refresh of this library may cost. Parses of private libraries are billed to the teamspace. A refresh runs, and is billed, only when the tracked branch has new documentation changes (an unchanged commit is skipped and free), so the monthly figures are upper bounds, usually far above the real cost.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimate? Estimate { get => _explicitNullValueEstimate; set { _explicitNullValueEstimate = value; AdditionalData?.Remove("estimate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("estimate"); else _explicitNullProperties?.Remove("estimate"); } }

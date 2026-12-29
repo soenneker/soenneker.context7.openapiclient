@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Usage
         {
         }
         /// <summary>
-        /// Daily requests, parse tokens and costs for the dashboard usage window, with the quota, plan and credit balance. Any member can call it.
+        /// Daily requests, parsed pages and costs for the dashboard usage window, with the quota, plan and credit balance. Any member can call it.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.TeamspaceUsageResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Usage
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.TeamspaceUsageResponse>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.TeamspaceUsageResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Daily requests, parse tokens and costs for the dashboard usage window, with the quota, plan and credit balance. Any member can call it.
+        /// Daily requests, parsed pages and costs for the dashboard usage window, with the quota, plan and credit balance. Any member can call it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

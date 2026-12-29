@@ -3,9 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
-    /// <summary>verified when the served tag matches the requested version (`15` served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a tag of the requested minor (v16.2.9 for 16.2.10), or when a branch or website version named for the requested line was served (`12.x` for 12.3.1); unverified when another release or current documentation was served.</summary>
+    /// <summary>verified when the served tag matches the requested version (`15` served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a newer patch of the requested minor (v16.2.9 for 16.2.4), or when a branch or website version named for the requested line was served (`12.x` for 12.3.1); unverified when another release or current documentation was served.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum ContextResponseVersionStatus
+    public enum ContextVersionStatus
     {
         [EnumMember(Value = "verified")]
         #pragma warning disable CS1591

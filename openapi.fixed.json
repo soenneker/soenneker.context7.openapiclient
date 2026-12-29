@@ -187,7 +187,7 @@
                 }
               },
               "X-Context7-Search-Reason": {
-                "description": "Reason for partial results. Present with X-Context7-Search-Status. partialSearchFailure: an operational failure or reranker fallback. versionUnverified: no returned library has documentation indexed for the requested version, so the newest stable release of that line or current documentation is served. On a library whose versions Context7 maintains (one version per minor line), a tag of the requested minor counts as the requested version and does not make the search partial. When at least one returned library serves the requested version, the search is complete; X-Context7-Search-Version and the version field still report each library that fell back.",
+                "description": "Reason for partial results. Present with X-Context7-Search-Status. partialSearchFailure: an operational failure or reranker fallback. versionUnverified: no returned library has documentation indexed for the requested version, so the newest stable release of that line or current documentation is served. On a library whose versions Context7 maintains (one version per minor line), a newer patch of the requested minor counts as the requested version and does not make the search partial. When at least one returned library serves the requested version, the search is complete; X-Context7-Search-Version and the version field still report each library that fell back.",
                 "schema": {
                   "enum": [
                     "partialSearchFailure",
@@ -688,7 +688,7 @@
           "Context"
         ],
         "summary": "Get documentation context",
-        "description": "Retrieve intelligent, LLM-reranked documentation context for natural language queries. Returns the most relevant code snippets and documentation for your specific question. The text response lists them in relevance order across code and documentation; in JSON, \u0060rank\u0060 gives that order. A version in the library ID that is not indexed is not an error: a ready tag that matches the requested numbers is served (\u006015\u0060 serves v15.1.8); otherwise the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (\u0060v18\u0060 for 18.3.1), else, when the current documentation is a later major, that major\u0027s newest release, else the current documentation. The current documentation takes part in this choice with the version it is known by: its recorded release, a website\u0027s version, or a versioned default branch (\u006013.x\u0060). A branch or website version named for a release line counts as the requested version for every release of that line (\u006012.x\u0060 for 12.3.1, \u00604.7\u0060 for 4.7.2). A prerelease tag serves only a request for that prerelease. The text response starts with a version note when the served documentation is not the requested version, or is not known to be (on a library whose versions Context7 maintains, a tag of the requested minor counts as the requested version and gets no note); the note names the served version when it is known, and the JSON response carries a \u0060version\u0060 object. With a library ID that has no version, a version the question names is used when it is an older line than the current documentation: its indexed tag is served as the requested version. When no tag matches and the question writes the version next to the product\u0027s name (\u0060Vite 6.0.7\u0060), the fallback above applies: the JSON response carries the \u0060version\u0060 object, and the text response starts with the version note when the served documentation is not the requested version. A bare number with no tag of its line (\u0060Next.js 12\u0060) is answered with the current documentation and reports nothing, since it may be a count; with a \u0060v\u0060 or a minor (\u0060Next.js v12\u0060, \u0060MySQL 5.7\u0060) it is reported. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered. A branch or channel name that is not indexed (\u0060/owner/repo/canary\u0060), or a version with nothing ready to serve, still returns 404 \u0060version_not_found\u0060. When the requested library has moved to another library ID, the response serves the new library (up to three moves, keeping the requested version): the text output starts with a one-line note that names the old and new IDs, and the JSON output\u0027s \u0060libraryId\u0060 is the new ID.",
+        "description": "Retrieve intelligent, LLM-reranked documentation context for natural language queries. Returns the most relevant code snippets and documentation for your specific question. The text response lists them in relevance order across code and documentation; in JSON, \u0060rank\u0060 gives that order. A version in the library ID that is not indexed is not an error: a ready tag that matches the requested numbers is served (\u006015\u0060 serves v15.1.8); otherwise the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (\u0060v18\u0060 for 18.3.1), else, when the current documentation is a later major, that major\u0027s newest release, else the current documentation. The current documentation takes part in this choice with the version it is known by: its recorded release, a website\u0027s version, or a versioned default branch (\u006013.x\u0060). A branch or website version named for a release line counts as the requested version for every release of that line (\u006012.x\u0060 for 12.3.1, \u00604.7\u0060 for 4.7.2). A prerelease tag serves only a request for that prerelease. The text response starts with a version note when the served documentation is not the requested version, or is not known to be (on a library whose versions Context7 maintains, a newer patch of the requested minor counts as the requested version and gets no note); the note names the served version when it is known, and the JSON response carries a \u0060version\u0060 object. With a library ID that has no version, a version the question names is used when it is an older line than the current documentation: its indexed tag is served as the requested version. When no tag matches and the question writes the version next to the product\u0027s name (\u0060Vite 6.0.7\u0060), the fallback above applies: the JSON response carries the \u0060version\u0060 object, and the text response starts with the version note when the served documentation is not the requested version. A bare number with no tag of its line (\u0060Next.js 12\u0060) is answered with the current documentation and reports nothing, since it may be a count; with a \u0060v\u0060 or a minor (\u0060Next.js v12\u0060, \u0060MySQL 5.7\u0060) it is reported. A version that is not indexed for a public GitHub library is queued for indexing in the background, so a later request for it can be answered. A branch or channel name that is not indexed (\u0060/owner/repo/canary\u0060), or a version with nothing ready to serve, still returns 404 \u0060version_not_found\u0060. When the requested library has moved to another library ID, the response serves the new library (up to three moves, keeping the requested version): the text output starts with a one-line note that names the old and new IDs, and the JSON output\u0027s \u0060libraryId\u0060 is the new ID. A website ID that names a version and has no library of its own (\u0060/websites/postgresql_17\u0060) moves the same way to the website\u0027s library at that version (\u0060/websites/postgresql@17\u0060), and one that names the current docs (\u0060/websites/blender_api_current\u0060) to the website\u0027s library (\u0060/websites/blender_api\u0060).",
         "operationId": "GetContext",
         "parameters": [
           {
@@ -794,7 +794,50 @@
             "$ref": "#/components/responses/SpendingLimitError"
           },
           "404": {
-            "$ref": "#/components/responses/NotFoundError"
+            "description": "Not Found - the library or version does not exist, or no documentation matched the query. When another version than the requested one was searched, \u0060message\u0060 starts with a version note and \u0060version\u0060 says which one.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetContext404Response"
+                },
+                "examples": {
+                  "libraryNotFound": {
+                    "summary": "Library not found",
+                    "value": {
+                      "error": "library_not_found",
+                      "message": "Library \u0022/owner/repo\u0022 not found. Please check the library ID or your access permissions."
+                    }
+                  },
+                  "versionNotFound": {
+                    "summary": "Version not found",
+                    "value": {
+                      "error": "version_not_found",
+                      "message": "Version \u0022canary\u0022 not found for library \u0022/owner/repo\u0022. Available versions: v2.0.0, v1.5.0"
+                    }
+                  },
+                  "noRelevantSnippets": {
+                    "summary": "No snippets matched the query",
+                    "value": {
+                      "error": "no_relevant_snippets",
+                      "message": "No documentation in \u0022/owner/repo\u0022 matched this query. Try a more specific query with different terms, or search for another library that covers this topic."
+                    }
+                  },
+                  "noRelevantSnippetsOtherVersion": {
+                    "summary": "No snippets matched in the version searched instead",
+                    "value": {
+                      "error": "no_relevant_snippets",
+                      "message": "Version note: this /vercel/next.js documentation is for v15.1.11, newer than the requested v15.0.0. No documentation in \u0022/vercel/next.js/v15.1.11\u0022 matched this query. Try a more specific query with different terms, or search for another library that covers this topic.",
+                      "version": {
+                        "libraryId": "/vercel/next.js/v15.1.11",
+                        "requested": "v15.0.0",
+                        "served": "v15.1.11",
+                        "status": "unverified"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntityError"
@@ -3280,7 +3323,7 @@
           "Teamspace Admin"
         ],
         "summary": "Get usage and cost",
-        "description": "Daily requests, parse tokens and costs for the dashboard usage window, with the quota, plan and credit balance. Any member can call it.",
+        "description": "Daily requests, parsed pages and costs for the dashboard usage window, with the quota, plan and credit balance. Any member can call it.",
         "operationId": "GetTeamspaceUsage",
         "responses": {
           "200": {
@@ -3544,7 +3587,7 @@
           "Teamspace Admin"
         ],
         "summary": "Preview a GitOps sync",
-        "description": "Reads the manifest and answers what a sync would add, re-parse, leave, skip and remove under the plan\u0027s limits, with an estimate of the parse tokens it starts and of the monthly upper bound of the automatic refresh modes the manifest sets, without changing anything. The \u0060confirmation\u0060 it returns is sent to \u0060POST .../gitops/sync\u0060 for the first sync and for any sync that removes libraries. Owners and admins of a Pro or Enterprise teamspace.",
+        "description": "Reads the manifest and answers what a sync would add, re-parse, leave, skip and remove under the plan\u0027s limits, with an estimate of the cost of the parses it starts and of the monthly upper bound of the automatic refresh modes the manifest sets, without changing anything. The \u0060confirmation\u0060 it returns is sent to \u0060POST .../gitops/sync\u0060 for the first sync and for any sync that removes libraries. Owners and admins of a Pro or Enterprise teamspace.",
         "operationId": "PreviewGitOpsSync",
         "responses": {
           "200": {
@@ -12759,10 +12802,57 @@
             "$ref": "#/components/schemas/ContextResponseRules"
           },
           "version": {
-            "$ref": "#/components/schemas/ContextResponseVersion"
+            "$ref": "#/components/schemas/ContextVersion"
           }
         },
         "description": "Documentation context response"
+      },
+      "ContextVersion": {
+        "required": [
+          "libraryId",
+          "requested",
+          "served",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "libraryId": {
+            "type": "string",
+            "description": "The library id served, including the served tag when one was matched.",
+            "example": "/vercel/next.js/v15.1.11"
+          },
+          "requested": {
+            "type": "string",
+            "description": "The version named by the library ID.",
+            "example": "v15.0.0"
+          },
+          "served": {
+            "type": "string",
+            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060), or when it is an older patch of the requested minor on a library whose versions Context7 maintains (v16.5.1 for 16.5.3, with an unverified status). A branch is reported by its name (\u006012.x\u0060). Null when other current documentation was served instead.",
+            "nullable": true,
+            "example": "v15.1.11"
+          },
+          "currentVersion": {
+            "type": "string",
+            "description": "The version of the current documentation (its recorded release, a website\u0027s version, or a versioned default branch), present only when it is served, known and not the requested version.",
+            "example": "v16.5.1"
+          },
+          "noMatchIn": {
+            "type": "string",
+            "description": "The version whose documentation had no match for the question, present only when the default documentation answers instead. That answer can show an API the requested version does not have.",
+            "example": "v15.1.11"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ContextVersionStatus"
+          }
+        },
+        "description": "Present when the request names a version that is not indexed, or whose documentation has no match for the question while the default documentation has one (\u0060noMatchIn\u0060). Says what was served instead, with the fields of each entry of the Search API\u0027s \u0060version.libraries\u0060. The text response states the same in a leading version note when the status is unverified.",
+        "example": {
+          "libraryId": "/vercel/next.js/v15.1.11",
+          "requested": "v15.0.0",
+          "served": "v15.1.11",
+          "status": "unverified"
+        }
       },
       "Error": {
         "required": [
@@ -13432,8 +13522,13 @@
           "fetchDocsRequests": {
             "type": "integer"
           },
+          "parsePages": {
+            "type": "integer",
+            "description": "Pages of private libraries parsed, the count private parsing is charged on. 0 on days before the page price."
+          },
           "parseTokens": {
-            "type": "integer"
+            "type": "integer",
+            "description": "LLM tokens of the private parses. They set the price only on days before the page price and for parses reported without a page count."
           },
           "memberCount": {
             "type": "integer"
@@ -13791,9 +13886,8 @@
           "reparses",
           "deferred",
           "maxParsesPerSync",
-          "totalTokens",
           "totalUsd",
-          "usdPerMillionTokens",
+          "usdPer100Pages",
           "refreshLibraries",
           "refreshUpperMonthlyUsd"
         ],
@@ -13816,14 +13910,10 @@
           "maxParsesPerSync": {
             "type": "integer"
           },
-          "totalTokens": {
-            "type": "integer",
-            "description": "Estimated parse tokens of this sync\u0027s parses."
-          },
           "totalUsd": {
             "type": "number"
           },
-          "usdPerMillionTokens": {
+          "usdPer100Pages": {
             "type": "number"
           },
           "refreshLibraries": {
@@ -13835,7 +13925,7 @@
             "description": "The sum of their modes\u0027 monthly upper bounds (see \u0060AutomaticRefreshEstimate\u0060)."
           }
         },
-        "description": "Estimates: a new library uses a typical first parse (692,000 tokens), a re-parse the library\u0027s automatic refresh estimate (the median of at least 3 recorded runs, else 183,000 tokens). The real cost depends on the docs."
+        "description": "Estimates: a new library uses a typical first parse ($1), a re-parse the library\u0027s automatic refresh estimate (the median of at least 3 recorded runs, else $0.32). The real cost depends on the docs."
       },
       "GitOpsItemEstimate": {
         "type": "object",
@@ -13852,9 +13942,9 @@
         "required": [
           "limits",
           "prune",
-          "usdPerMillionTokens",
-          "firstParseTokens",
-          "reparseTokens",
+          "usdPer100Pages",
+          "firstParseUsd",
+          "reparseUsd",
           "confirmation"
         ],
         "type": "object",
@@ -13865,16 +13955,16 @@
           "prune": {
             "type": "boolean"
           },
-          "usdPerMillionTokens": {
+          "usdPer100Pages": {
             "type": "number"
           },
-          "firstParseTokens": {
-            "type": "integer",
-            "description": "Estimated tokens of a new library\u0027s first parse."
+          "firstParseUsd": {
+            "type": "number",
+            "description": "Estimated cost of a new library\u0027s first parse in US dollars."
           },
-          "reparseTokens": {
-            "type": "integer",
-            "description": "Estimated tokens of a re-parse."
+          "reparseUsd": {
+            "type": "number",
+            "description": "Estimated cost of a re-parse in US dollars."
           },
           "confirmation": {
             "type": "string",
@@ -14218,19 +14308,14 @@
       },
       "AutomaticRefreshEstimate": {
         "required": [
-          "typicalTokens",
           "typicalUsd",
           "basis",
           "recordedRuns",
-          "usdPerMillionTokens",
+          "usdPer100Pages",
           "modes"
         ],
         "type": "object",
         "properties": {
-          "typicalTokens": {
-            "type": "integer",
-            "description": "Parse tokens of a typical refresh of this library."
-          },
           "typicalUsd": {
             "type": "number",
             "description": "The typical refresh\u0027s cost in US dollars."
@@ -14242,37 +14327,36 @@
             "type": "integer",
             "description": "How many of the library\u0027s parses were recorded (the newest 10 are kept for 90 days)."
           },
-          "usdPerMillionTokens": {
+          "usdPer100Pages": {
             "type": "number",
-            "description": "The parse token price in US dollars per 1M tokens."
+            "description": "The parsing price in US dollars per 100 pages. A page is up to 5 KB of content."
           },
           "modes": {
             "$ref": "#/components/schemas/AutomaticRefreshEstimateModes"
           }
         },
-        "description": "What automatic refresh of this library may cost. Parse tokens of private libraries are billed to the teamspace. A refresh runs, and is billed, only when the tracked branch has new documentation changes (an unchanged commit is skipped with no tokens), so the monthly figures are upper bounds, usually far above the real cost.",
+        "description": "What automatic refresh of this library may cost. Parses of private libraries are billed to the teamspace. A refresh runs, and is billed, only when the tracked branch has new documentation changes (an unchanged commit is skipped and free), so the monthly figures are upper bounds, usually far above the real cost.",
         "example": {
-          "typicalTokens": 183000,
-          "typicalUsd": 0.92,
+          "typicalUsd": 0.32,
           "basis": "similar_libraries",
           "recordedRuns": 0,
-          "usdPerMillionTokens": 5,
+          "usdPer100Pages": 1,
           "modes": {
             "weekly": {
               "maxRunsPerMonth": 4.3,
-              "upperMonthlyUsd": 3.93
+              "upperMonthlyUsd": 1.38
             },
             "daily": {
               "maxRunsPerMonth": 30,
-              "upperMonthlyUsd": 27.45
+              "upperMonthlyUsd": 9.6
             },
             "hourly": {
               "maxRunsPerMonth": 180,
-              "upperMonthlyUsd": 164.7
+              "upperMonthlyUsd": 57.6
             },
             "push": {
               "maxRunsPerMonth": 180,
-              "upperMonthlyUsd": 164.7
+              "upperMonthlyUsd": 57.6
             }
           }
         }
@@ -17298,53 +17382,6 @@
         },
         "description": "Optional library-specific rules and guidelines"
       },
-      "ContextResponseVersion": {
-        "required": [
-          "libraryId",
-          "requested",
-          "served",
-          "status"
-        ],
-        "type": "object",
-        "properties": {
-          "libraryId": {
-            "type": "string",
-            "description": "The library id served, including the served tag when one was matched.",
-            "example": "/vercel/next.js/v15.1.11"
-          },
-          "requested": {
-            "type": "string",
-            "description": "The version named by the library ID.",
-            "example": "v15.0.0"
-          },
-          "served": {
-            "type": "string",
-            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060). A branch is reported by its name (\u006012.x\u0060). Null when other current documentation was served instead.",
-            "nullable": true,
-            "example": "v15.1.11"
-          },
-          "currentVersion": {
-            "type": "string",
-            "description": "The version of the current documentation (its recorded release, a website\u0027s version, or a versioned default branch), present only when it is served, known and not the requested version.",
-            "example": "v16.5.1"
-          },
-          "noMatchIn": {
-            "type": "string",
-            "description": "The version whose documentation had no match for the question, present only when the default documentation answers instead. That answer can show an API the requested version does not have.",
-            "example": "v15.1.11"
-          },
-          "status": {
-            "$ref": "#/components/schemas/ContextResponseVersionStatus"
-          }
-        },
-        "description": "Present when the request names a version that is not indexed, or whose documentation has no match for the question while the default documentation has one (\u0060noMatchIn\u0060). Says what was served instead, with the fields of each entry of the Search API\u0027s \u0060version.libraries\u0060. The text response states the same in a leading version note when the status is unverified.",
-        "example": {
-          "libraryId": "/vercel/next.js/v15.1.11",
-          "requested": "v15.0.0",
-          "served": "v15.1.11",
-          "status": "unverified"
-        }
-      },
       "PolicyResponseSourceTypes": {
         "required": [
           "public_repos",
@@ -17631,16 +17668,12 @@
       "GitOpsItemEstimateParse": {
         "required": [
           "kind",
-          "tokens",
           "usd"
         ],
         "type": "object",
         "properties": {
           "kind": {
             "$ref": "#/components/schemas/GitOpsItemEstimateParseKind"
-          },
-          "tokens": {
-            "type": "integer"
           },
           "usd": {
             "type": "number"
@@ -19075,7 +19108,7 @@
           },
           "served": {
             "type": "string",
-            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060). A branch is reported by its name (\u006012.x\u0060). The default indexed release, when no version of the requested line matches, may be older or on a different line. Other current documentation returns null.",
+            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060), or when it is an older patch of the requested minor on a library whose versions Context7 maintains (v16.5.1 for 16.5.3, with an unverified status). A branch is reported by its name (\u006012.x\u0060). The default indexed release, when no version of the requested line matches, may be older or on a different line. Other current documentation returns null.",
             "nullable": true,
             "example": "v15.1.11"
           },
@@ -19257,6 +19290,26 @@
             "$ref": "#/components/schemas/FetchPageResponse"
           }
         ]
+      },
+      "GetContext404Response": {
+        "required": [
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Error code identifier"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable error message"
+          },
+          "version": {
+            "$ref": "#/components/schemas/ContextVersion"
+          }
+        }
       },
       "RefreshLibraryRequest": {
         "required": [
@@ -21013,7 +21066,7 @@
           },
           "served": {
             "type": "string",
-            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060). A branch is reported by its name (\u006012.x\u0060). Null when other current documentation was served instead.",
+            "description": "The indexed version served, or the version of the current documentation when that is the requested version (\u006013.x\u0060 for 13 on a repository whose default branch is \u006013.x\u0060), or when it is an older patch of the requested minor on a library whose versions Context7 maintains (v16.5.1 for 16.5.3, with an unverified status). A branch is reported by its name (\u006012.x\u0060). Null when other current documentation was served instead.",
             "nullable": true,
             "example": "v15.1.11"
           },
@@ -21299,6 +21352,28 @@
             {
               "value": "unavailable",
               "name": "Unavailable"
+            }
+          ]
+        }
+      },
+      "ContextVersionStatus": {
+        "enum": [
+          "verified",
+          "unverified"
+        ],
+        "type": "string",
+        "description": "verified when the served tag matches the requested version (\u006015\u0060 served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a newer patch of the requested minor (v16.2.9 for 16.2.4), or when a branch or website version named for the requested line was served (\u006012.x\u0060 for 12.3.1); unverified when another release or current documentation was served.",
+        "x-ms-enum": {
+          "name": "ContextVersionStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "verified",
+              "name": "Verified"
+            },
+            {
+              "value": "unverified",
+              "name": "Unverified"
             }
           ]
         }
@@ -22114,7 +22189,7 @@
           "similar_libraries"
         ],
         "type": "string",
-        "description": "\u0060history\u0060: the median of the library\u0027s recorded parses (at least 3 of its newest 10). \u0060recent_runs\u0060: the library\u0027s newest recorded parse, when 1 or 2 are recorded (a first parse reads every page, so refreshes usually cost less). \u0060similar_libraries\u0060: a typical refresh of other private libraries (183,000 tokens), when none is recorded.",
+        "description": "\u0060history\u0060: the median of the library\u0027s recorded parses (at least 3 of its newest 10). \u0060recent_runs\u0060: the library\u0027s newest recorded parse, when 1 or 2 are recorded (a first parse reads every page, so refreshes usually cost less). \u0060similar_libraries\u0060: a typical refresh of other private libraries ($0.32), when none is recorded.",
         "x-ms-enum": {
           "name": "AutomaticRefreshEstimateBasis",
           "modelAsString": false,
@@ -23490,28 +23565,6 @@
             {
               "value": "ready",
               "name": "Ready"
-            }
-          ]
-        }
-      },
-      "ContextResponseVersionStatus": {
-        "enum": [
-          "verified",
-          "unverified"
-        ],
-        "type": "string",
-        "description": "verified when the served tag matches the requested version (\u006015\u0060 served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a tag of the requested minor (v16.2.9 for 16.2.10), or when a branch or website version named for the requested line was served (\u006012.x\u0060 for 12.3.1); unverified when another release or current documentation was served.",
-        "x-ms-enum": {
-          "name": "ContextResponseVersionStatus",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "verified",
-              "name": "Verified"
-            },
-            {
-              "value": "unverified",
-              "name": "Unverified"
             }
           ]
         }
@@ -25858,7 +25911,7 @@
                 "summary": "Library not found",
                 "value": {
                   "error": "library_not_found",
-                  "message": "Library \u0022/owner/repo\u0022 not found. Please check the library ID or your access permissions."
+                  "message": "Library \u0022/owner/repo\u0022 not found. Please check the library ID or your access permissions. To find the current ID, search for the library by name."
                 }
               },
               "versionNotFound": {
@@ -26336,7 +26389,7 @@
       "ContextVersionParam": {
         "name": "version",
         "in": "query",
-        "description": "Optional version of the library the caller\u0027s project uses, such as \u006015.4.3\u0060. It wins over a version in \u0060libraryId\u0060. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version. \u0060latest\u0060 (any case) is the same as no version. Any other name (\u0060r180\u0060, \u0060go1.25\u0060, \u0060jazzy\u0060) is compared with the library\u0027s own tags and branches, then by its number; a name the library does not have gets the current documentation, and the response says so. An empty value, or one that cannot be a version name, is a 400 \u0060validation_error\u0060 with the message \u0060Invalid version\u0060, as on \u0060/v3/search\u0060. A version with indexed documentation is served as is. Otherwise the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (\u0060v18\u0060 for 18.3.1), else, when the current documentation is a later major, that major\u0027s newest release, else the current documentation. A newer release comes before an older one because versions are tagged at the newest release of a group of releases whose docs barely differ. The current documentation takes part in this choice with the version it is known by: its recorded release, a website\u0027s version, or a versioned default branch (\u006013.x\u0060). A branch or website version named for a release line counts as the requested version for every release of that line (\u006012.x\u0060 for 12.3.1, \u00604.7\u0060 for 4.7.2). The response then names the version served (a Version note in text, the version field in JSON), except on a library whose versions Context7 maintains (one version per minor line), where a version of the requested minor counts as the requested version and gets no note.",
+        "description": "Optional version of the library the caller\u0027s project uses, such as \u006015.4.3\u0060. It wins over a version in \u0060libraryId\u0060. A value copied from a package file (\u0060^15.4.3\u0060, \u0060~1.2\u0060, \u006015.x\u0060) keeps its first version. \u0060latest\u0060 (any case) is the same as no version. Any other name (\u0060r180\u0060, \u0060go1.25\u0060, \u0060jazzy\u0060) is compared with the library\u0027s own tags and branches, then by its number; a name the library does not have gets the current documentation, and the response says so. An empty value, or one that cannot be a version name, is a 400 \u0060validation_error\u0060 with the message \u0060Invalid version\u0060, as on \u0060/v3/search\u0060. A version with indexed documentation is served as is. Otherwise the closest one is served: another release of the same minor (v16.2.9 for 16.2.10), else the smallest release above the request in its major (v2.3.1 for 2.0.0; all of 0.x is one major), else a branch or version named for that major (\u0060v18\u0060 for 18.3.1), else, when the current documentation is a later major, that major\u0027s newest release, else the current documentation. A newer release comes before an older one because versions are tagged at the newest release of a group of releases whose docs barely differ. The current documentation takes part in this choice with the version it is known by: its recorded release, a website\u0027s version, or a versioned default branch (\u006013.x\u0060). A branch or website version named for a release line counts as the requested version for every release of that line (\u006012.x\u0060 for 12.3.1, \u00604.7\u0060 for 4.7.2). The response then names the version served (a Version note in text, the version field in JSON), except on a library whose versions Context7 maintains (one version per minor line), where a newer patch of the requested minor counts as the requested version and gets no note.",
         "schema": {
           "pattern": "^((.*[^A-Za-z0-9._])?[Vv]?[0-9].*|[A-Za-z0-9][A-Za-z0-9._\u002B@/-]{0,99})$",
           "type": "string"

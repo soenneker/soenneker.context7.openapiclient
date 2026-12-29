@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
-    /// <summary>`history`: the median of the library&apos;s recorded parses (at least 3 of its newest 10). `recent_runs`: the library&apos;s newest recorded parse, when 1 or 2 are recorded (a first parse reads every page, so refreshes usually cost less). `similar_libraries`: a typical refresh of other private libraries (183,000 tokens), when none is recorded.</summary>
+    /// <summary>`history`: the median of the library&apos;s recorded parses (at least 3 of its newest 10). `recent_runs`: the library&apos;s newest recorded parse, when 1 or 2 are recorded (a first parse reads every page, so refreshes usually cost less). `similar_libraries`: a typical refresh of other private libraries ($0.32), when none is recorded.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AutomaticRefreshEstimateBasis
     {

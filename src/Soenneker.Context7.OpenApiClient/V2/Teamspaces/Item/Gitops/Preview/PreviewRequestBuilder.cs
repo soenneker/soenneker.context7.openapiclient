@@ -34,7 +34,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Gitops.Preview
         {
         }
         /// <summary>
-        /// Reads the manifest and answers what a sync would add, re-parse, leave, skip and remove under the plan&apos;s limits, with an estimate of the parse tokens it starts and of the monthly upper bound of the automatic refresh modes the manifest sets, without changing anything. The `confirmation` it returns is sent to `POST .../gitops/sync` for the first sync and for any sync that removes libraries. Owners and admins of a Pro or Enterprise teamspace.
+        /// Reads the manifest and answers what a sync would add, re-parse, leave, skip and remove under the plan&apos;s limits, with an estimate of the cost of the parses it starts and of the monthly upper bound of the automatic refresh modes the manifest sets, without changing anything. The `confirmation` it returns is sent to `POST .../gitops/sync` for the first sync and for any sync that removes libraries. Owners and admins of a Pro or Enterprise teamspace.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.PreviewGitOpsSync200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -71,7 +71,7 @@ namespace Soenneker.Context7.OpenApiClient.V2.Teamspaces.Item.Gitops.Preview
             return await RequestAdapter.SendAsync<global::Soenneker.Context7.OpenApiClient.Models.PreviewGitOpsSync200Response>(requestInfo, global::Soenneker.Context7.OpenApiClient.Models.PreviewGitOpsSync200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Reads the manifest and answers what a sync would add, re-parse, leave, skip and remove under the plan&apos;s limits, with an estimate of the parse tokens it starts and of the monthly upper bound of the automatic refresh modes the manifest sets, without changing anything. The `confirmation` it returns is sent to `POST .../gitops/sync` for the first sync and for any sync that removes libraries. Owners and admins of a Pro or Enterprise teamspace.
+        /// Reads the manifest and answers what a sync would add, re-parse, leave, skip and remove under the plan&apos;s limits, with an estimate of the cost of the parses it starts and of the monthly upper bound of the automatic refresh modes the manifest sets, without changing anything. The `confirmation` it returns is sent to `POST .../gitops/sync` for the first sync and for any sync that removes libraries. Owners and admins of a Pro or Enterprise teamspace.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

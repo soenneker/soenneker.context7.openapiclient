@@ -75,12 +75,12 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>Present when the request names a version that is not indexed, or whose documentation has no match for the question while the default documentation has one (`noMatchIn`). Says what was served instead, with the fields of each entry of the Search API&apos;s `version.libraries`. The text response states the same in a leading version note when the status is unverified.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
-        private global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion? _explicitNullValueVersion = default!;
+        public global::Soenneker.Context7.OpenApiClient.Models.ContextVersion? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.ContextVersion? _explicitNullValueVersion = default!;
 #nullable restore
 #else
-        public global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
-        private global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion _explicitNullValueVersion = default!;
+        public global::Soenneker.Context7.OpenApiClient.Models.ContextVersion Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.ContextVersion _explicitNullValueVersion = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Context7.OpenApiClient.Models.ContextResponse"/> and sets the default values.
@@ -111,7 +111,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
                 { "infoSnippets", n => { InfoSnippets = n.GetCollectionOfObjectValues<global::Soenneker.Context7.OpenApiClient.Models.ContextInfoSnippet>(global::Soenneker.Context7.OpenApiClient.Models.ContextInfoSnippet.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "libraryId", n => { LibraryId = n.GetStringValue(); } },
                 { "rules", n => { Rules = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.ContextResponseRules>(global::Soenneker.Context7.OpenApiClient.Models.ContextResponseRules.CreateFromDiscriminatorValue); } },
-                { "version", n => { Version = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion>(global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion.CreateFromDiscriminatorValue); } },
+                { "version", n => { Version = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.ContextVersion>(global::Soenneker.Context7.OpenApiClient.Models.ContextVersion.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -125,7 +125,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Context7.OpenApiClient.Models.ContextInfoSnippet>("infoSnippets", InfoSnippets);
             writer.WriteStringValue("libraryId", LibraryId);
             writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.ContextResponseRules>("rules", Rules);
-            writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion>("version", Version);
+            writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.ContextVersion>("version", Version);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

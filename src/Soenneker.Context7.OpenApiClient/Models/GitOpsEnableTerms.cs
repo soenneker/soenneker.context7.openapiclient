@@ -19,16 +19,16 @@ namespace Soenneker.Context7.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("confirmation") is null) { _explicitNullValueConfirmation = default!; _explicitNullProperties?.Remove("confirmation"); }
             else if (parseNode.GetChildNode("confirmation") is { } nullNodeConfirmation && nullNodeConfirmation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Confirmation = null;
-            if (parseNode.GetChildNode("firstParseTokens") is null) { _explicitNullValueFirstParseTokens = default!; _explicitNullProperties?.Remove("firstParseTokens"); }
-            else if (parseNode.GetChildNode("firstParseTokens") is { } nullNodeFirstParseTokens && nullNodeFirstParseTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FirstParseTokens = null;
+            if (parseNode.GetChildNode("firstParseUsd") is null) { _explicitNullValueFirstParseUsd = default!; _explicitNullProperties?.Remove("firstParseUsd"); }
+            else if (parseNode.GetChildNode("firstParseUsd") is { } nullNodeFirstParseUsd && nullNodeFirstParseUsd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FirstParseUsd = null;
             if (parseNode.GetChildNode("limits") is null) { _explicitNullValueLimits = default!; _explicitNullProperties?.Remove("limits"); }
             else if (parseNode.GetChildNode("limits") is { } nullNodeLimits && nullNodeLimits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Limits = null;
             if (parseNode.GetChildNode("prune") is null) { _explicitNullValuePrune = default!; _explicitNullProperties?.Remove("prune"); }
             else if (parseNode.GetChildNode("prune") is { } nullNodePrune && nullNodePrune.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Prune = null;
-            if (parseNode.GetChildNode("reparseTokens") is null) { _explicitNullValueReparseTokens = default!; _explicitNullProperties?.Remove("reparseTokens"); }
-            else if (parseNode.GetChildNode("reparseTokens") is { } nullNodeReparseTokens && nullNodeReparseTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReparseTokens = null;
-            if (parseNode.GetChildNode("usdPerMillionTokens") is null) { _explicitNullValueUsdPerMillionTokens = default!; _explicitNullProperties?.Remove("usdPerMillionTokens"); }
-            else if (parseNode.GetChildNode("usdPerMillionTokens") is { } nullNodeUsdPerMillionTokens && nullNodeUsdPerMillionTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsdPerMillionTokens = null;
+            if (parseNode.GetChildNode("reparseUsd") is null) { _explicitNullValueReparseUsd = default!; _explicitNullProperties?.Remove("reparseUsd"); }
+            else if (parseNode.GetChildNode("reparseUsd") is { } nullNodeReparseUsd && nullNodeReparseUsd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReparseUsd = null;
+            if (parseNode.GetChildNode("usdPer100Pages") is null) { _explicitNullValueUsdPer100Pages = default!; _explicitNullProperties?.Remove("usdPer100Pages"); }
+            else if (parseNode.GetChildNode("usdPer100Pages") is { } nullNodeUsdPer100Pages && nullNodeUsdPer100Pages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsdPer100Pages = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -43,9 +43,9 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Confirmation { get => _explicitNullValueConfirmation; set { _explicitNullValueConfirmation = value; AdditionalData?.Remove("confirmation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confirmation"); else _explicitNullProperties?.Remove("confirmation"); } }
         private string _explicitNullValueConfirmation = default!;
 #endif
-        /// <summary>Estimated tokens of a new library&apos;s first parse.</summary>
-        public int? FirstParseTokens { get => _explicitNullValueFirstParseTokens; set { _explicitNullValueFirstParseTokens = value; AdditionalData?.Remove("firstParseTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("firstParseTokens"); else _explicitNullProperties?.Remove("firstParseTokens"); } }
-        private int? _explicitNullValueFirstParseTokens = default!;
+        /// <summary>Estimated cost of a new library&apos;s first parse in US dollars.</summary>
+        public double? FirstParseUsd { get => _explicitNullValueFirstParseUsd; set { _explicitNullValueFirstParseUsd = value; AdditionalData?.Remove("firstParseUsd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("firstParseUsd"); else _explicitNullProperties?.Remove("firstParseUsd"); } }
+        private double? _explicitNullValueFirstParseUsd = default!;
         /// <summary>The limits property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,12 +59,12 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>The prune property</summary>
         public bool? Prune { get => _explicitNullValuePrune; set { _explicitNullValuePrune = value; AdditionalData?.Remove("prune"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prune"); else _explicitNullProperties?.Remove("prune"); } }
         private bool? _explicitNullValuePrune = default!;
-        /// <summary>Estimated tokens of a re-parse.</summary>
-        public int? ReparseTokens { get => _explicitNullValueReparseTokens; set { _explicitNullValueReparseTokens = value; AdditionalData?.Remove("reparseTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reparseTokens"); else _explicitNullProperties?.Remove("reparseTokens"); } }
-        private int? _explicitNullValueReparseTokens = default!;
-        /// <summary>The usdPerMillionTokens property</summary>
-        public double? UsdPerMillionTokens { get => _explicitNullValueUsdPerMillionTokens; set { _explicitNullValueUsdPerMillionTokens = value; AdditionalData?.Remove("usdPerMillionTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usdPerMillionTokens"); else _explicitNullProperties?.Remove("usdPerMillionTokens"); } }
-        private double? _explicitNullValueUsdPerMillionTokens = default!;
+        /// <summary>Estimated cost of a re-parse in US dollars.</summary>
+        public double? ReparseUsd { get => _explicitNullValueReparseUsd; set { _explicitNullValueReparseUsd = value; AdditionalData?.Remove("reparseUsd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reparseUsd"); else _explicitNullProperties?.Remove("reparseUsd"); } }
+        private double? _explicitNullValueReparseUsd = default!;
+        /// <summary>The usdPer100Pages property</summary>
+        public double? UsdPer100Pages { get => _explicitNullValueUsdPer100Pages; set { _explicitNullValueUsdPer100Pages = value; AdditionalData?.Remove("usdPer100Pages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usdPer100Pages"); else _explicitNullProperties?.Remove("usdPer100Pages"); } }
+        private double? _explicitNullValueUsdPer100Pages = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Context7.OpenApiClient.Models.GitOpsEnableTerms"/> and sets the default values.
         /// </summary>
@@ -91,11 +91,11 @@ namespace Soenneker.Context7.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "confirmation", n => { Confirmation = n.GetStringValue(); } },
-                { "firstParseTokens", n => { FirstParseTokens = n.GetIntValue(); } },
+                { "firstParseUsd", n => { FirstParseUsd = n.GetDoubleValue(); } },
                 { "limits", n => { Limits = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.GitOpsLimits>(global::Soenneker.Context7.OpenApiClient.Models.GitOpsLimits.CreateFromDiscriminatorValue); } },
                 { "prune", n => { Prune = n.GetBoolValue(); } },
-                { "reparseTokens", n => { ReparseTokens = n.GetIntValue(); } },
-                { "usdPerMillionTokens", n => { UsdPerMillionTokens = n.GetDoubleValue(); } },
+                { "reparseUsd", n => { ReparseUsd = n.GetDoubleValue(); } },
+                { "usdPer100Pages", n => { UsdPer100Pages = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -106,11 +106,11 @@ namespace Soenneker.Context7.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("confirmation", Confirmation);
-            writer.WriteIntValue("firstParseTokens", FirstParseTokens);
+            writer.WriteDoubleValue("firstParseUsd", FirstParseUsd);
             writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.GitOpsLimits>("limits", Limits);
             writer.WriteBoolValue("prune", Prune);
-            writer.WriteIntValue("reparseTokens", ReparseTokens);
-            writer.WriteDoubleValue("usdPerMillionTokens", UsdPerMillionTokens);
+            writer.WriteDoubleValue("reparseUsd", ReparseUsd);
+            writer.WriteDoubleValue("usdPer100Pages", UsdPer100Pages);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

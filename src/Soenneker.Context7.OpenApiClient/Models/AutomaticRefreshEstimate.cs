@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
     /// <summary>
-    /// What automatic refresh of this library may cost. Parse tokens of private libraries are billed to the teamspace. A refresh runs, and is billed, only when the tracked branch has new documentation changes (an unchanged commit is skipped with no tokens), so the monthly figures are upper bounds, usually far above the real cost.
+    /// What automatic refresh of this library may cost. Parses of private libraries are billed to the teamspace. A refresh runs, and is billed, only when the tracked branch has new documentation changes (an unchanged commit is skipped and free), so the monthly figures are upper bounds, usually far above the real cost.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AutomaticRefreshEstimate : IAdditionalDataHolder, IParsable
@@ -24,17 +24,15 @@ namespace Soenneker.Context7.OpenApiClient.Models
             else if (parseNode.GetChildNode("modes") is { } nullNodeModes && nullNodeModes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Modes = null;
             if (parseNode.GetChildNode("recordedRuns") is null) { _explicitNullValueRecordedRuns = default!; _explicitNullProperties?.Remove("recordedRuns"); }
             else if (parseNode.GetChildNode("recordedRuns") is { } nullNodeRecordedRuns && nullNodeRecordedRuns.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecordedRuns = null;
-            if (parseNode.GetChildNode("typicalTokens") is null) { _explicitNullValueTypicalTokens = default!; _explicitNullProperties?.Remove("typicalTokens"); }
-            else if (parseNode.GetChildNode("typicalTokens") is { } nullNodeTypicalTokens && nullNodeTypicalTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TypicalTokens = null;
             if (parseNode.GetChildNode("typicalUsd") is null) { _explicitNullValueTypicalUsd = default!; _explicitNullProperties?.Remove("typicalUsd"); }
             else if (parseNode.GetChildNode("typicalUsd") is { } nullNodeTypicalUsd && nullNodeTypicalUsd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TypicalUsd = null;
-            if (parseNode.GetChildNode("usdPerMillionTokens") is null) { _explicitNullValueUsdPerMillionTokens = default!; _explicitNullProperties?.Remove("usdPerMillionTokens"); }
-            else if (parseNode.GetChildNode("usdPerMillionTokens") is { } nullNodeUsdPerMillionTokens && nullNodeUsdPerMillionTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsdPerMillionTokens = null;
+            if (parseNode.GetChildNode("usdPer100Pages") is null) { _explicitNullValueUsdPer100Pages = default!; _explicitNullProperties?.Remove("usdPer100Pages"); }
+            else if (parseNode.GetChildNode("usdPer100Pages") is { } nullNodeUsdPer100Pages && nullNodeUsdPer100Pages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsdPer100Pages = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>`history`: the median of the library&apos;s recorded parses (at least 3 of its newest 10). `recent_runs`: the library&apos;s newest recorded parse, when 1 or 2 are recorded (a first parse reads every page, so refreshes usually cost less). `similar_libraries`: a typical refresh of other private libraries (183,000 tokens), when none is recorded.</summary>
+        /// <summary>`history`: the median of the library&apos;s recorded parses (at least 3 of its newest 10). `recent_runs`: the library&apos;s newest recorded parse, when 1 or 2 are recorded (a first parse reads every page, so refreshes usually cost less). `similar_libraries`: a typical refresh of other private libraries ($0.32), when none is recorded.</summary>
         public global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimateBasis? Basis { get => _explicitNullValueBasis; set { _explicitNullValueBasis = value; AdditionalData?.Remove("basis"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("basis"); else _explicitNullProperties?.Remove("basis"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimateBasis? _explicitNullValueBasis = default!;
         /// <summary>The upper bound of each mode on the teamspace&apos;s tier (Pro&apos;s limits on Free).</summary>
@@ -50,15 +48,12 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>How many of the library&apos;s parses were recorded (the newest 10 are kept for 90 days).</summary>
         public int? RecordedRuns { get => _explicitNullValueRecordedRuns; set { _explicitNullValueRecordedRuns = value; AdditionalData?.Remove("recordedRuns"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("recordedRuns"); else _explicitNullProperties?.Remove("recordedRuns"); } }
         private int? _explicitNullValueRecordedRuns = default!;
-        /// <summary>Parse tokens of a typical refresh of this library.</summary>
-        public int? TypicalTokens { get => _explicitNullValueTypicalTokens; set { _explicitNullValueTypicalTokens = value; AdditionalData?.Remove("typicalTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("typicalTokens"); else _explicitNullProperties?.Remove("typicalTokens"); } }
-        private int? _explicitNullValueTypicalTokens = default!;
         /// <summary>The typical refresh&apos;s cost in US dollars.</summary>
         public double? TypicalUsd { get => _explicitNullValueTypicalUsd; set { _explicitNullValueTypicalUsd = value; AdditionalData?.Remove("typicalUsd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("typicalUsd"); else _explicitNullProperties?.Remove("typicalUsd"); } }
         private double? _explicitNullValueTypicalUsd = default!;
-        /// <summary>The parse token price in US dollars per 1M tokens.</summary>
-        public double? UsdPerMillionTokens { get => _explicitNullValueUsdPerMillionTokens; set { _explicitNullValueUsdPerMillionTokens = value; AdditionalData?.Remove("usdPerMillionTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usdPerMillionTokens"); else _explicitNullProperties?.Remove("usdPerMillionTokens"); } }
-        private double? _explicitNullValueUsdPerMillionTokens = default!;
+        /// <summary>The parsing price in US dollars per 100 pages. A page is up to 5 KB of content.</summary>
+        public double? UsdPer100Pages { get => _explicitNullValueUsdPer100Pages; set { _explicitNullValueUsdPer100Pages = value; AdditionalData?.Remove("usdPer100Pages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usdPer100Pages"); else _explicitNullProperties?.Remove("usdPer100Pages"); } }
+        private double? _explicitNullValueUsdPer100Pages = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimate"/> and sets the default values.
         /// </summary>
@@ -82,14 +77,13 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "basis", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimateBasis>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBasis = default; _explicitNullProperties?.Remove("basis"); AdditionalData["basis"] = unknown; } else { Basis = parsed; AdditionalData.Remove("basis"); } } },
                 { "modes", n => { Modes = n.GetObjectValue<global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimateModes>(global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimateModes.CreateFromDiscriminatorValue); } },
                 { "recordedRuns", n => { RecordedRuns = n.GetIntValue(); } },
-                { "typicalTokens", n => { TypicalTokens = n.GetIntValue(); } },
                 { "typicalUsd", n => { TypicalUsd = n.GetDoubleValue(); } },
-                { "usdPerMillionTokens", n => { UsdPerMillionTokens = n.GetDoubleValue(); } },
+                { "usdPer100Pages", n => { UsdPer100Pages = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -102,9 +96,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimateBasis>("basis", Basis);
             writer.WriteObjectValue<global::Soenneker.Context7.OpenApiClient.Models.AutomaticRefreshEstimateModes>("modes", Modes);
             writer.WriteIntValue("recordedRuns", RecordedRuns);
-            writer.WriteIntValue("typicalTokens", TypicalTokens);
             writer.WriteDoubleValue("typicalUsd", TypicalUsd);
-            writer.WriteDoubleValue("usdPerMillionTokens", UsdPerMillionTokens);
+            writer.WriteDoubleValue("usdPer100Pages", UsdPer100Pages);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

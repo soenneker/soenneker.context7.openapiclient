@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
     /// <summary>
-    /// Estimates: a new library uses a typical first parse (692,000 tokens), a re-parse the library&apos;s automatic refresh estimate (the median of at least 3 recorded runs, else 183,000 tokens). The real cost depends on the docs.
+    /// Estimates: a new library uses a typical first parse ($1), a re-parse the library&apos;s automatic refresh estimate (the median of at least 3 recorded runs, else $0.32). The real cost depends on the docs.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GitOpsSyncEstimate : IAdditionalDataHolder, IParsable
@@ -32,12 +32,10 @@ namespace Soenneker.Context7.OpenApiClient.Models
             else if (parseNode.GetChildNode("refreshUpperMonthlyUsd") is { } nullNodeRefreshUpperMonthlyUsd && nullNodeRefreshUpperMonthlyUsd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RefreshUpperMonthlyUsd = null;
             if (parseNode.GetChildNode("reparses") is null) { _explicitNullValueReparses = default!; _explicitNullProperties?.Remove("reparses"); }
             else if (parseNode.GetChildNode("reparses") is { } nullNodeReparses && nullNodeReparses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reparses = null;
-            if (parseNode.GetChildNode("totalTokens") is null) { _explicitNullValueTotalTokens = default!; _explicitNullProperties?.Remove("totalTokens"); }
-            else if (parseNode.GetChildNode("totalTokens") is { } nullNodeTotalTokens && nullNodeTotalTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalTokens = null;
             if (parseNode.GetChildNode("totalUsd") is null) { _explicitNullValueTotalUsd = default!; _explicitNullProperties?.Remove("totalUsd"); }
             else if (parseNode.GetChildNode("totalUsd") is { } nullNodeTotalUsd && nullNodeTotalUsd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalUsd = null;
-            if (parseNode.GetChildNode("usdPerMillionTokens") is null) { _explicitNullValueUsdPerMillionTokens = default!; _explicitNullProperties?.Remove("usdPerMillionTokens"); }
-            else if (parseNode.GetChildNode("usdPerMillionTokens") is { } nullNodeUsdPerMillionTokens && nullNodeUsdPerMillionTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsdPerMillionTokens = null;
+            if (parseNode.GetChildNode("usdPer100Pages") is null) { _explicitNullValueUsdPer100Pages = default!; _explicitNullProperties?.Remove("usdPer100Pages"); }
+            else if (parseNode.GetChildNode("usdPer100Pages") is { } nullNodeUsdPer100Pages && nullNodeUsdPer100Pages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsdPer100Pages = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -63,15 +61,12 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>The reparses property</summary>
         public int? Reparses { get => _explicitNullValueReparses; set { _explicitNullValueReparses = value; AdditionalData?.Remove("reparses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reparses"); else _explicitNullProperties?.Remove("reparses"); } }
         private int? _explicitNullValueReparses = default!;
-        /// <summary>Estimated parse tokens of this sync&apos;s parses.</summary>
-        public int? TotalTokens { get => _explicitNullValueTotalTokens; set { _explicitNullValueTotalTokens = value; AdditionalData?.Remove("totalTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("totalTokens"); else _explicitNullProperties?.Remove("totalTokens"); } }
-        private int? _explicitNullValueTotalTokens = default!;
         /// <summary>The totalUsd property</summary>
         public double? TotalUsd { get => _explicitNullValueTotalUsd; set { _explicitNullValueTotalUsd = value; AdditionalData?.Remove("totalUsd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("totalUsd"); else _explicitNullProperties?.Remove("totalUsd"); } }
         private double? _explicitNullValueTotalUsd = default!;
-        /// <summary>The usdPerMillionTokens property</summary>
-        public double? UsdPerMillionTokens { get => _explicitNullValueUsdPerMillionTokens; set { _explicitNullValueUsdPerMillionTokens = value; AdditionalData?.Remove("usdPerMillionTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usdPerMillionTokens"); else _explicitNullProperties?.Remove("usdPerMillionTokens"); } }
-        private double? _explicitNullValueUsdPerMillionTokens = default!;
+        /// <summary>The usdPer100Pages property</summary>
+        public double? UsdPer100Pages { get => _explicitNullValueUsdPer100Pages; set { _explicitNullValueUsdPer100Pages = value; AdditionalData?.Remove("usdPer100Pages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usdPer100Pages"); else _explicitNullProperties?.Remove("usdPer100Pages"); } }
+        private double? _explicitNullValueUsdPer100Pages = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Context7.OpenApiClient.Models.GitOpsSyncEstimate"/> and sets the default values.
         /// </summary>
@@ -95,7 +90,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "deferred", n => { Deferred = n.GetIntValue(); } },
                 { "maxParsesPerSync", n => { MaxParsesPerSync = n.GetIntValue(); } },
@@ -104,9 +99,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
                 { "refreshLibraries", n => { RefreshLibraries = n.GetIntValue(); } },
                 { "refreshUpperMonthlyUsd", n => { RefreshUpperMonthlyUsd = n.GetDoubleValue(); } },
                 { "reparses", n => { Reparses = n.GetIntValue(); } },
-                { "totalTokens", n => { TotalTokens = n.GetIntValue(); } },
                 { "totalUsd", n => { TotalUsd = n.GetDoubleValue(); } },
-                { "usdPerMillionTokens", n => { UsdPerMillionTokens = n.GetDoubleValue(); } },
+                { "usdPer100Pages", n => { UsdPer100Pages = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -123,9 +117,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteIntValue("refreshLibraries", RefreshLibraries);
             writer.WriteDoubleValue("refreshUpperMonthlyUsd", RefreshUpperMonthlyUsd);
             writer.WriteIntValue("reparses", Reparses);
-            writer.WriteIntValue("totalTokens", TotalTokens);
             writer.WriteDoubleValue("totalUsd", TotalUsd);
-            writer.WriteDoubleValue("usdPerMillionTokens", UsdPerMillionTokens);
+            writer.WriteDoubleValue("usdPer100Pages", UsdPer100Pages);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -71,7 +71,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>The entries property</summary>
         public int? Entries { get => _explicitNullValueEntries; set { _explicitNullValueEntries = value; AdditionalData?.Remove("entries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("entries"); else _explicitNullProperties?.Remove("entries"); } }
         private int? _explicitNullValueEntries = default!;
-        /// <summary>Estimates: a new library uses a typical first parse (692,000 tokens), a re-parse the library&apos;s automatic refresh estimate (the median of at least 3 recorded runs, else 183,000 tokens). The real cost depends on the docs.</summary>
+        /// <summary>Estimates: a new library uses a typical first parse ($1), a re-parse the library&apos;s automatic refresh estimate (the median of at least 3 recorded runs, else $0.32). The real cost depends on the docs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Context7.OpenApiClient.Models.GitOpsSyncEstimate? Estimate { get => _explicitNullValueEstimate; set { _explicitNullValueEstimate = value; AdditionalData?.Remove("estimate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("estimate"); else _explicitNullProperties?.Remove("estimate"); } }

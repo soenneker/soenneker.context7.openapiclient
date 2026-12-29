@@ -19,8 +19,6 @@ namespace Soenneker.Context7.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
-            if (parseNode.GetChildNode("tokens") is null) { _explicitNullValueTokens = default!; _explicitNullProperties?.Remove("tokens"); }
-            else if (parseNode.GetChildNode("tokens") is { } nullNodeTokens && nullNodeTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tokens = null;
             if (parseNode.GetChildNode("usd") is null) { _explicitNullValueUsd = default!; _explicitNullProperties?.Remove("usd"); }
             else if (parseNode.GetChildNode("usd") is { } nullNodeUsd && nullNodeUsd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Usd = null;
         }
@@ -30,9 +28,6 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>The kind property</summary>
         public global::Soenneker.Context7.OpenApiClient.Models.GitOpsItemEstimateParseKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.GitOpsItemEstimateParseKind? _explicitNullValueKind = default!;
-        /// <summary>The tokens property</summary>
-        public int? Tokens { get => _explicitNullValueTokens; set { _explicitNullValueTokens = value; AdditionalData?.Remove("tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokens"); else _explicitNullProperties?.Remove("tokens"); } }
-        private int? _explicitNullValueTokens = default!;
         /// <summary>The usd property</summary>
         public double? Usd { get => _explicitNullValueUsd; set { _explicitNullValueUsd = value; AdditionalData?.Remove("usd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usd"); else _explicitNullProperties?.Remove("usd"); } }
         private double? _explicitNullValueUsd = default!;
@@ -62,7 +57,6 @@ namespace Soenneker.Context7.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.GitOpsItemEstimateParseKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
-                { "tokens", n => { Tokens = n.GetIntValue(); } },
                 { "usd", n => { Usd = n.GetDoubleValue(); } },
             };
         }
@@ -74,7 +68,6 @@ namespace Soenneker.Context7.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.GitOpsItemEstimateParseKind>("kind", Kind);
-            writer.WriteIntValue("tokens", Tokens);
             writer.WriteDoubleValue("usd", Usd);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

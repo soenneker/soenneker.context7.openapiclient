@@ -11,7 +11,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
     /// Present when the request names a version that is not indexed, or whose documentation has no match for the question while the default documentation has one (`noMatchIn`). Says what was served instead, with the fields of each entry of the Search API&apos;s `version.libraries`. The text response states the same in a leading version note when the status is unverified.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ContextResponseVersion : IAdditionalDataHolder, IParsable
+    public partial class ContextVersion : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -74,7 +74,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Requested { get => _explicitNullValueRequested; set { _explicitNullValueRequested = value; AdditionalData?.Remove("requested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requested"); else _explicitNullProperties?.Remove("requested"); } }
         private string _explicitNullValueRequested = default!;
 #endif
-        /// <summary>The indexed version served, or the version of the current documentation when that is the requested version (`13.x` for 13 on a repository whose default branch is `13.x`). A branch is reported by its name (`12.x`). Null when other current documentation was served instead.</summary>
+        /// <summary>The indexed version served, or the version of the current documentation when that is the requested version (`13.x` for 13 on a repository whose default branch is `13.x`), or when it is an older patch of the requested minor on a library whose versions Context7 maintains (v16.5.1 for 16.5.3, with an unverified status). A branch is reported by its name (`12.x`). Null when other current documentation was served instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Served { get => _explicitNullValueServed; set { _explicitNullValueServed = value; AdditionalData?.Remove("served"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("served"); else _explicitNullProperties?.Remove("served"); } }
@@ -84,25 +84,25 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public string Served { get => _explicitNullValueServed; set { _explicitNullValueServed = value; AdditionalData?.Remove("served"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("served"); else _explicitNullProperties?.Remove("served"); } }
         private string _explicitNullValueServed = default!;
 #endif
-        /// <summary>verified when the served tag matches the requested version (`15` served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a tag of the requested minor (v16.2.9 for 16.2.10), or when a branch or website version named for the requested line was served (`12.x` for 12.3.1); unverified when another release or current documentation was served.</summary>
-        public global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersionStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
-        private global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersionStatus? _explicitNullValueStatus = default!;
+        /// <summary>verified when the served tag matches the requested version (`15` served by v15.1.11), or, on a library whose versions Context7 maintains (one version per minor line), when it is a newer patch of the requested minor (v16.2.9 for 16.2.4), or when a branch or website version named for the requested line was served (`12.x` for 12.3.1); unverified when another release or current documentation was served.</summary>
+        public global::Soenneker.Context7.OpenApiClient.Models.ContextVersionStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
+        private global::Soenneker.Context7.OpenApiClient.Models.ContextVersionStatus? _explicitNullValueStatus = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Context7.OpenApiClient.Models.ContextVersion"/> and sets the default values.
         /// </summary>
-        public ContextResponseVersion()
+        public ContextVersion()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Context7.OpenApiClient.Models.ContextVersion"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Context7.OpenApiClient.Models.ContextVersion CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersion(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Context7.OpenApiClient.Models.ContextVersion(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -117,7 +117,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
                 { "noMatchIn", n => { NoMatchIn = n.GetStringValue(); } },
                 { "requested", n => { Requested = n.GetStringValue(); } },
                 { "served", n => { Served = n.GetStringValue(); } },
-                { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersionStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
+                { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Context7.OpenApiClient.Models.ContextVersionStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
         }
         /// <summary>
@@ -132,7 +132,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteStringValue("noMatchIn", NoMatchIn);
             writer.WriteStringValue("requested", Requested);
             writer.WriteStringValue("served", Served);
-            writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.ContextResponseVersionStatus>("status", Status);
+            writer.WriteEnumValue<global::Soenneker.Context7.OpenApiClient.Models.ContextVersionStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

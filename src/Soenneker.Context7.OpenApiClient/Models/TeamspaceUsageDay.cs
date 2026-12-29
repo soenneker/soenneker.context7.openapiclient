@@ -28,6 +28,8 @@ namespace Soenneker.Context7.OpenApiClient.Models
             else if (parseNode.GetChildNode("memberCost") is { } nullNodeMemberCost && nullNodeMemberCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemberCost = null;
             if (parseNode.GetChildNode("memberCount") is null) { _explicitNullValueMemberCount = default!; _explicitNullProperties?.Remove("memberCount"); }
             else if (parseNode.GetChildNode("memberCount") is { } nullNodeMemberCount && nullNodeMemberCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemberCount = null;
+            if (parseNode.GetChildNode("parsePages") is null) { _explicitNullValueParsePages = default!; _explicitNullProperties?.Remove("parsePages"); }
+            else if (parseNode.GetChildNode("parsePages") is { } nullNodeParsePages && nullNodeParsePages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParsePages = null;
             if (parseNode.GetChildNode("parseTokens") is null) { _explicitNullValueParseTokens = default!; _explicitNullProperties?.Remove("parseTokens"); }
             else if (parseNode.GetChildNode("parseTokens") is { } nullNodeParseTokens && nullNodeParseTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParseTokens = null;
             if (parseNode.GetChildNode("parseTokensCost") is null) { _explicitNullValueParseTokensCost = default!; _explicitNullProperties?.Remove("parseTokensCost"); }
@@ -53,7 +55,10 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <summary>The memberCount property</summary>
         public int? MemberCount { get => _explicitNullValueMemberCount; set { _explicitNullValueMemberCount = value; AdditionalData?.Remove("memberCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("memberCount"); else _explicitNullProperties?.Remove("memberCount"); } }
         private int? _explicitNullValueMemberCount = default!;
-        /// <summary>The parseTokens property</summary>
+        /// <summary>Pages of private libraries parsed, the count private parsing is charged on. 0 on days before the page price.</summary>
+        public int? ParsePages { get => _explicitNullValueParsePages; set { _explicitNullValueParsePages = value; AdditionalData?.Remove("parsePages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parsePages"); else _explicitNullProperties?.Remove("parsePages"); } }
+        private int? _explicitNullValueParsePages = default!;
+        /// <summary>LLM tokens of the private parses. They set the price only on days before the page price and for parses reported without a page count.</summary>
         public int? ParseTokens { get => _explicitNullValueParseTokens; set { _explicitNullValueParseTokens = value; AdditionalData?.Remove("parseTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parseTokens"); else _explicitNullProperties?.Remove("parseTokens"); } }
         private int? _explicitNullValueParseTokens = default!;
         /// <summary>USD.</summary>
@@ -85,13 +90,14 @@ namespace Soenneker.Context7.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "apiUsageCost", n => { ApiUsageCost = n.GetDoubleValue(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
                 { "fetchDocsRequests", n => { FetchDocsRequests = n.GetIntValue(); } },
                 { "memberCost", n => { MemberCost = n.GetDoubleValue(); } },
                 { "memberCount", n => { MemberCount = n.GetIntValue(); } },
+                { "parsePages", n => { ParsePages = n.GetIntValue(); } },
                 { "parseTokens", n => { ParseTokens = n.GetIntValue(); } },
                 { "parseTokensCost", n => { ParseTokensCost = n.GetDoubleValue(); } },
                 { "searchRequests", n => { SearchRequests = n.GetIntValue(); } },
@@ -109,6 +115,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
             writer.WriteIntValue("fetchDocsRequests", FetchDocsRequests);
             writer.WriteDoubleValue("memberCost", MemberCost);
             writer.WriteIntValue("memberCount", MemberCount);
+            writer.WriteIntValue("parsePages", ParsePages);
             writer.WriteIntValue("parseTokens", ParseTokens);
             writer.WriteDoubleValue("parseTokensCost", ParseTokensCost);
             writer.WriteIntValue("searchRequests", SearchRequests);
