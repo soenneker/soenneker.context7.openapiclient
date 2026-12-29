@@ -15755,6 +15755,10 @@
           },
           "personalMembershipWaived": {
             "type": "boolean"
+          },
+          "parsingIncluded": {
+            "type": "boolean",
+            "description": "The teamspace's custom deal includes private parsing, so parsing costs $0."
           }
         }
       },
