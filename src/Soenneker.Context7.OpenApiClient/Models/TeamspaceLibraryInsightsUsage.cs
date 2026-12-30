@@ -49,7 +49,7 @@ namespace Soenneker.Context7.OpenApiClient.Models
         public global::Soenneker.Context7.OpenApiClient.Models.TeamspaceLibraryInsightsUsageMostShared MostShared { get => _explicitNullValueMostShared; set { _explicitNullValueMostShared = value; AdditionalData?.Remove("mostShared"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mostShared"); else _explicitNullProperties?.Remove("mostShared"); } }
         private global::Soenneker.Context7.OpenApiClient.Models.TeamspaceLibraryInsightsUsageMostShared _explicitNullValueMostShared = default!;
 #endif
-        /// <summary>Libraries the same clients ask about far more often than the average client.</summary>
+        /// <summary>Libraries the same clients ask about far more often than the average client. `pending` with `computedAt` set: this report has no such list; a later report may.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Context7.OpenApiClient.Models.TeamspaceLibraryInsightsUsageMostSpecific? MostSpecific { get => _explicitNullValueMostSpecific; set { _explicitNullValueMostSpecific = value; AdditionalData?.Remove("mostSpecific"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mostSpecific"); else _explicitNullProperties?.Remove("mostSpecific"); } }

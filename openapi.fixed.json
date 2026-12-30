@@ -17133,7 +17133,7 @@
             }
           }
         },
-        "description": "Libraries the same clients ask about far more often than the average client."
+        "description": "Libraries the same clients ask about far more often than the average client. \u0060pending\u0060 with \u0060computedAt\u0060 set: this report has no such list; a later report may."
       },
       "TeamspaceLibraryInsightsUsageNamed": {
         "required": [

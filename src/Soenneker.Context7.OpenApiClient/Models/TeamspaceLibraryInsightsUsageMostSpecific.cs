@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Context7.OpenApiClient.Models
 {
     /// <summary>
-    /// Libraries the same clients ask about far more often than the average client.
+    /// Libraries the same clients ask about far more often than the average client. `pending` with `computedAt` set: this report has no such list; a later report may.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TeamspaceLibraryInsightsUsageMostSpecific : IAdditionalDataHolder, IParsable

@@ -20928,7 +20928,7 @@
                 ]
               },
               "mostSpecific": {
-                "description": "Libraries the same clients ask about far more often than the average client.",
+                "description": "Libraries the same clients ask about far more often than the average client. `pending` with `computedAt` set: this report has no such list; a later report may.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/LibraryInsightsListMeta"
